@@ -2,7 +2,7 @@ package com.example.coffeeshop20.Presentador.AxelPresenter
 
 import com.example.coffeeshop20.Modelo.AxelModels.PreguntaFrecuente
 import com.example.coffeeshop20.Modelo.AxelModels.RespuestaApi
-import com.example.coffeeshop20.Redes.RetrofitClient
+import com.example.coffeeshop20.Redes.RetrofitCliente
 import com.example.coffeeshop20.Vista.AxelActivity.clsAyudaActivity
 import retrofit2.Call
 import retrofit2.Callback
