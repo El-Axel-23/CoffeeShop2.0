@@ -11,7 +11,7 @@ object RetrofitCliente {
 
     private val json = Json { ignoreUnknownKeys = true }
 
-    val apiService: ApiService by lazy {
+    val ApiService: ApiService by lazy {
         Retrofit.Builder()
             .baseUrl(BASE_URL)
             .addConverterFactory(json.asConverterFactory("application/json".toMediaType()))

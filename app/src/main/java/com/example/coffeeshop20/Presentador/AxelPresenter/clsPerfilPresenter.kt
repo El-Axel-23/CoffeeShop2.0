@@ -2,6 +2,7 @@ package com.example.coffeeshop20.Presentador.AxelPresenter
 
 import com.example.coffeeshop20.Modelo.AxelModels.RespuestaApi
 import com.example.coffeeshop20.Modelo.AxelModels.Usuario
+import com.example.coffeeshop20.Redes.RetrofitCliente
 import com.example.coffeeshop20.Vista.AxelActivity.clsPerfilActivity
 import retrofit2.Call
 import retrofit2.Callback
@@ -12,7 +13,7 @@ class clsPerfilPresenter(private val view: clsPerfilActivity) {
     fun cargarPerfil() {
         view.mostrarCargando()
 
-        RetrofitClient.api.obtenerPerfil().enqueue(object : Callback<RespuestaApi<Usuario>> {
+        RetrofitCliente.ApiService.obtenerPerfil().enqueue(object : Callback<RespuestaApi<Usuario>> {
 
             override fun onResponse(call: Call<RespuestaApi<Usuario>>, response: Response<RespuestaApi<Usuario>>) {
                 view.ocultarCargando()
