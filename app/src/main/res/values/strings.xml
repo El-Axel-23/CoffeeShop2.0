@@ -1,3 +1,31 @@
 <resources>
     <string name="app_name">CoffeeShop2.0</string>
+
+    // Strings de inicio de sesión
+    <string name="login_nombre_coffee">COFFEE SHOP</string>
+    <string name="login_bienvenida">Bienvenido de nuevo</string>
+    <string name="login_subtitulo">Inicia sesión para pedir tu café favorito</string>
+
+    <string name="login_correo">Correo electrónico</string>
+    <string name="login_hint_correo">Escribe tu correo electrónico</string>
+
+    <string name="login_contrasena">Contraseña</string>
+    <string name="login_hint_contrasena">••••••••</string>
+
+    <string name="login_recuperar">¿Olvidaste tu contraseña?</string>
+    <string name="login_iniciar_sesion">INICIAR SESIÓN</string>
+
+    <string name="login_separador">o</string>
+
+    <string name="login_letra_google">G</string>
+    <string name="login_google">Continuar con Google</string>
+    <string name="login_apple">Continuar con Apple</string>
+
+    <string name="login_sin_cuenta">¿No tienes cuenta?</string>
+    <string name="login_registrate">Regístrate</string>
+
+    <string name="login_mostrar_contrasena">Mostrar contraseña</string>
+    <string name="login_ocultar_contrasena">Ocultar contraseña</string>
+    //
+
 </resources>

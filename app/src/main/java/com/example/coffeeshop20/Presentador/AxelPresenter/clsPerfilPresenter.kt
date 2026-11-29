@@ -14,6 +14,7 @@ class clsPerfilPresenter(private val view: clsPerfilActivity) {
         view.mostrarCargando()
 
         RetrofitCliente.ApiService.obtenerPerfil().enqueue(object : Callback<RespuestaApi<Usuario>> {
+        RetrofitCliente.apiService.obtenerPerfil().enqueue(object : Callback<RespuestaApi<Usuario>> {
 
             override fun onResponse(call: Call<RespuestaApi<Usuario>>, response: Response<RespuestaApi<Usuario>>) {
                 view.ocultarCargando()
