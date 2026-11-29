@@ -9,12 +9,16 @@ import retrofit2.converter.kotlinx.serialization.asConverterFactory
 object RetrofitCliente {
     const val BASE_URL = "http://192.168.1.69/coffee_api/"
 
-    private val json = Json { ignoreUnknownKeys = true }
+    private val json = Json {
+        ignoreUnknownKeys = true
+    }
 
     val apiService: ApiService by lazy {
         Retrofit.Builder()
             .baseUrl(BASE_URL)
-            .addConverterFactory(json.asConverterFactory("application/json".toMediaType()))
+            .addConverterFactory(
+                json.asConverterFactory("application/json".toMediaType())
+            )
             .build()
             .create(ApiService::class.java)
     }
