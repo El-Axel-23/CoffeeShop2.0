@@ -12,23 +12,16 @@ object RetrofitCliente {
 
     const val BASE_URL = "https://madison.4buthh.com/coffee_shop_api/"
 
-    // Configuración del JSON
     private val json = Json {
         ignoreUnknownKeys = true
     }
-
 
     // Cliente para conservar la sesión
     private val cliente = OkHttpClient.Builder()
         .cookieJar(clsSesionModelo())
         .build()
 
-    // Configuración de Retrofit
     val apiService: ApiService by lazy {
-
-
-    val ApiService: ApiService by lazy {
-
         Retrofit.Builder()
             .baseUrl(BASE_URL)
             .client(cliente)
