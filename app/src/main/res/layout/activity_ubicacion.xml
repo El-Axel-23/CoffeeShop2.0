@@ -28,7 +28,7 @@
                     android:id="@+id/btnAtras"
                     android:layout_width="28dp"
                     android:layout_height="28dp"
-                    android:src="@drawable/ic_atras"
+                    android:src="@drawable/ic_arrow_back"
                     android:contentDescription="Regresar" />
 
                 <TextView
@@ -58,13 +58,14 @@
                 android:textColor="#B00020"
                 android:visibility="gone" />
 
-            <ImageView
+
+            <WebView
+                android:id="@+id/webMapa"
                 android:layout_width="match_parent"
                 android:layout_height="200dp"
                 android:layout_marginTop="16dp"
-                android:scaleType="centerCrop"
-                android:src="@drawable/mapa_cafeteria"
-                android:contentDescription="Mapa de ubicación de la cafetería" />
+                android:overScrollMode="never" />
+
 
             <TextView
                 android:id="@+id/tvNombreCafeteria"

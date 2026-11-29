@@ -13,7 +13,7 @@ object RetrofitCliente {
         ignoreUnknownKeys = true
     }
 
-    val apiService: ApiService by lazy {
+    val ApiService: ApiService by lazy {
         Retrofit.Builder()
             .baseUrl(BASE_URL)
             .addConverterFactory(

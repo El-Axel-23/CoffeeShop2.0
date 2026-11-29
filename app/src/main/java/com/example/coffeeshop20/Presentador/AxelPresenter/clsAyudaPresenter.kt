@@ -13,6 +13,7 @@ class clsAyudaPresenter(private val view: clsAyudaActivity) {
     fun cargarPreguntas() {
         view.mostrarCargando()
 
+        RetrofitCliente.ApiService.obtenerPreguntas().enqueue(object : Callback<RespuestaApi<List<PreguntaFrecuente>>> {
         RetrofitCliente.apiService.obtenerPreguntas().enqueue(object : Callback<RespuestaApi<List<PreguntaFrecuente>>> {
 
             override fun onResponse(
