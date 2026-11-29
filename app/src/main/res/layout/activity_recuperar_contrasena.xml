@@ -1,0 +1,321 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FDECDC"
+    tools:context=".Vista.MadisonView.recuperar_contrasena">
+
+    <!-- Encabezado -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/contenedorEncabezado"
+        android:layout_width="0dp"
+        android:layout_height="56dp"
+        android:layout_marginTop="12dp"
+        app:layout_constraintWidth_max="384dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <!-- Regresar -->
+        <ImageButton
+            android:id="@+id/btnRegresar"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginStart="12dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/m_reg_ic_flecha_atras"
+            android:padding="12dp"
+            android:contentDescription="@string/m_reg_volver"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"/>
+
+        <!-- Logo -->
+        <ImageView
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:src="@drawable/m_login_ic_coffee"
+            android:contentDescription="@string/m_reg_logo"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"/>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- Pantalla 1: Recuperar contraseña -->
+    <ScrollView
+        android:id="@+id/pantallaRecuperar"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        android:scrollbars="none"
+        android:visibility="visible"
+        app:layout_constraintWidth_max="384dp"
+        app:layout_constraintTop_toBottomOf="@id/contenedorEncabezado"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center_horizontal"
+            android:paddingStart="18dp"
+            android:paddingEnd="18dp"
+            android:paddingBottom="20dp">
+
+            <!-- Icono candado -->
+            <ImageView
+                android:layout_width="76dp"
+                android:layout_height="76dp"
+                android:layout_marginTop="25dp"
+                android:background="@drawable/m_rec_bg_circulo"
+                android:src="@drawable/m_rec_ic_candado"
+                android:padding="23dp"
+                android:contentDescription="@string/m_rec_icono_candado"/>
+
+            <!-- Título -->
+            <TextView
+                android:id="@+id/txtTituloRecuperar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:gravity="center"
+                android:text="@string/m_rec_titulo"
+                android:textColor="#422018"
+                android:textSize="21sp"
+                android:textStyle="bold"/>
+
+            <!-- Descripción -->
+            <TextView
+                android:id="@+id/txtDescripcionRecuperar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="15dp"
+                android:gravity="center"
+                android:text="@string/m_rec_descripcion"
+                android:textColor="#422018"
+                android:textSize="14sp"
+                android:lineSpacingExtra="3dp"/>
+
+            <!-- Campo correo -->
+            <LinearLayout
+                android:id="@+id/contenedorCorreo"
+                android:layout_width="match_parent"
+                android:layout_height="72dp"
+                android:layout_marginTop="25dp"
+                android:background="@drawable/m_login_bg_campo"
+                android:orientation="vertical"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:paddingTop="3dp"
+                android:paddingBottom="3dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:labelFor="@id/txtCorreoRecuperar"
+                    android:text="@string/login_correo"
+                    android:textColor="#422018"
+                    android:textSize="12sp"/>
+
+                <EditText
+                    android:id="@+id/txtCorreoRecuperar"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:background="@null"
+                    android:hint="@string/login_hint_correo"
+                    android:inputType="textEmailAddress"
+                    android:autofillHints="emailAddress"
+                    android:imeOptions="actionDone"
+                    android:singleLine="true"
+                    android:padding="0dp"
+                    android:textColor="#422018"
+                    android:textColorHint="#68483A"
+                    android:textSize="15sp"/>
+
+            </LinearLayout>
+
+            <!-- Mensaje de error -->
+            <TextView
+                android:id="@+id/txtErrorCorreo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="@string/m_rec_error_correo"
+                android:textColor="#B93826"
+                android:textSize="12sp"
+                android:visibility="gone"
+                tools:visibility="gone"/>
+
+            <!-- Enviar código -->
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnEnviarEnlace"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/m_login_bg_boton"
+                android:backgroundTint="#422018"
+                app:backgroundTint="#422018"
+                android:text="@string/m_rec_enviar_enlace"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFF"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:elevation="0dp"/>
+
+            <!-- Espacio inferior -->
+            <Space
+                android:layout_width="1dp"
+                android:layout_height="0dp"
+                android:layout_weight="1"/>
+
+            <!-- Volver al login -->
+            <TextView
+                android:id="@+id/txtVolverLogin"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="28dp"
+                android:gravity="center"
+                android:text="@string/m_rec_volver_login"
+                android:textColor="#422018"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:clickable="true"
+                android:focusable="true"/>
+
+        </LinearLayout>
+
+    </ScrollView>
+
+    <!-- Pantalla 2: Confirmación de solicitud -->
+    <ScrollView
+        android:id="@+id/pantallaCorreoEnviado"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        android:scrollbars="none"
+        android:visibility="gone"
+        app:layout_constraintWidth_max="384dp"
+        app:layout_constraintTop_toBottomOf="@id/contenedorEncabezado"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center_horizontal"
+            android:paddingStart="18dp"
+            android:paddingEnd="18dp"
+            android:paddingBottom="20dp">
+
+            <!-- Icono correo -->
+            <ImageView
+                android:layout_width="76dp"
+                android:layout_height="76dp"
+                android:layout_marginTop="25dp"
+                android:background="@drawable/m_rec_bg_circulo"
+                android:src="@drawable/m_rec_ic_sobre"
+                android:padding="23dp"
+                android:contentDescription="@string/m_rec_icono_correo"/>
+
+            <!-- Título -->
+            <TextView
+                android:id="@+id/txtTituloEnviado"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:gravity="center"
+                android:text="@string/m_rec_correo_enviado"
+                android:textColor="#422018"
+                android:textSize="21sp"
+                android:textStyle="bold"/>
+
+            <!-- Descripción -->
+            <TextView
+                android:id="@+id/txtDescripcionEnviado"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="15dp"
+                android:gravity="center"
+                android:text="@string/m_rec_descripcion_enviado"
+                android:textColor="#422018"
+                android:textSize="14sp"
+                android:lineSpacingExtra="3dp"/>
+
+            <!-- Ingresar código de recuperación -->
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnIngresarCodigo"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="22dp"
+                android:background="@drawable/m_login_bg_boton"
+                android:backgroundTint="#422018"
+                app:backgroundTint="#422018"
+                android:text="@string/m_res_ingresar_codigo"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFF"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:elevation="0dp"/>
+
+            <!-- Volver a iniciar sesión -->
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnVolverIniciarSesion"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/m_login_bg_social"
+                android:backgroundTint="@null"
+                app:backgroundTint="@null"
+                android:text="@string/m_rec_boton_volver"
+                android:textAllCaps="false"
+                android:textColor="#422018"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:elevation="0dp"/>
+
+            <!-- Reenviar correo -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:gravity="center"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/m_rec_no_llego"
+                    android:textColor="#422018"
+                    android:textSize="14sp"/>
+
+                <TextView
+                    android:id="@+id/txtReenviarCorreo"
+                    android:layout_width="wrap_content"
+                    android:layout_height="48dp"
+                    android:minWidth="48dp"
+                    android:layout_marginStart="6dp"
+                    android:gravity="center"
+                    android:text="@string/m_rec_reenviar"
+                    android:textColor="#422018"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:clickable="true"
+                    android:focusable="true"/>
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </ScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
