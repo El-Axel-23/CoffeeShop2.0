@@ -17,6 +17,7 @@ object RetrofitCliente {
         ignoreUnknownKeys = true
     }
 
+
     // Cliente para conservar la sesión
     private val cliente = OkHttpClient.Builder()
         .cookieJar(clsSesionModelo())
@@ -24,6 +25,9 @@ object RetrofitCliente {
 
     // Configuración de Retrofit
     val apiService: ApiService by lazy {
+
+
+    val ApiService: ApiService by lazy {
 
         Retrofit.Builder()
             .baseUrl(BASE_URL)

@@ -27,7 +27,7 @@
                     android:id="@+id/btnAtras"
                     android:layout_width="28dp"
                     android:layout_height="28dp"
-                    android:src="@drawable/ic_atras"
+                    android:src="@drawable/ic_arrow_back"
                     android:contentDescription="Regresar" />
 
                 <TextView
