@@ -14,9 +14,14 @@ class clsAyudaPresenter(private val view: clsAyudaActivity) {
         view.mostrarCargando()
 
         RetrofitCliente.ApiService.obtenerPreguntas().enqueue(object : Callback<RespuestaApi<List<PreguntaFrecuente>>> {
+        RetrofitCliente.apiService.obtenerPreguntas().enqueue(object : Callback<RespuestaApi<List<PreguntaFrecuente>>> {
 
-            override fun onResponse(call: Call<RespuestaApi<List<PreguntaFrecuente>>>, response: Response<RespuestaApi<List<PreguntaFrecuente>>>) {
+            override fun onResponse(
+                call: Call<RespuestaApi<List<PreguntaFrecuente>>>,
+                response: Response<RespuestaApi<List<PreguntaFrecuente>>>
+            ) {
                 view.ocultarCargando()
+
                 if (response.isSuccessful) {
                     procesarRespuesta(response.body())
                 } else {
@@ -24,7 +29,10 @@ class clsAyudaPresenter(private val view: clsAyudaActivity) {
                 }
             }
 
-            override fun onFailure(call: Call<RespuestaApi<List<PreguntaFrecuente>>>, t: Throwable) {
+            override fun onFailure(
+                call: Call<RespuestaApi<List<PreguntaFrecuente>>>,
+                t: Throwable
+            ) {
                 view.ocultarCargando()
                 view.mostrarError("Sin conexión. Revisa tu internet")
             }

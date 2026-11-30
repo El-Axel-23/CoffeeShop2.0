@@ -22,19 +22,10 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-
         <activity
-            android:name=".Vista.AxelActivity.clsPerfilActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".Vista.AxelActivity.clsUbicacionActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".Vista.AxelActivity.clsAyudaActivity"
-            android:exported="false" />
-
+            android:name=".Vista.Madison.iniciar_sesion"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>
