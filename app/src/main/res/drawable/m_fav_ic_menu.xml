@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+
+    <!-- Taza -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#422018"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M3,8H17V14A5,5 0,0 1,12 19H8A5,5 0,0 1,3 14Z"/>
+
+    <!-- Asa -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#422018"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:pathData="M17,9H19A3,3 0,0 1,19 15H17"/>
+
+    <!-- Vapor y base -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#422018"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:pathData="M7,2V5M11,2V5M15,2V5M2,22H19"/>
+
+</vector>
