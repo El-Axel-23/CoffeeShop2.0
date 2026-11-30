@@ -2,10 +2,13 @@ package com.example.coffeeshop20.Vista.YeseniaActivity
 
 import android.content.Intent
 import android.os.Bundle
+import android.view.View
 import android.view.inputmethod.EditorInfo
 import android.widget.EditText
+import android.widget.ImageButton
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.widget.doOnTextChanged
 import com.example.coffeeshop20.Modelo.YeseniaModelo.ProductoItem
 import com.example.coffeeshop20.Presentador.YeseniaPresenter.BuscarPresenter
 import com.example.coffeeshop20.R
@@ -14,7 +17,10 @@ import com.example.coffeeshop20.Redes.RetrofitCliente
 class BuscarActivity : AppCompatActivity() {
 
     private lateinit var presenter: BuscarPresenter
-    private lateinit var etBuscar: EditText
+    private lateinit var etBuscarProducto: EditText
+    private lateinit var btnLimpiarBusqueda: ImageButton
+    private lateinit var btnRegresar: ImageButton
+
     private val idUsuarioActual: Int = 1
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -26,15 +32,33 @@ class BuscarActivity : AppCompatActivity() {
             apiService = RetrofitCliente.apiService
         )
 
-        // Ajusta R.id.etBuscar al ID real de tu EditText en activity_busqueda.xml
-        etBuscar = findViewById(R.id.etBuscarProducto)
-        etBuscar.setOnEditorActionListener { _, actionId, _ ->
-            if (actionId == EditorInfo.IME_ACTION_SEARCH) {
-                val texto = etBuscar.text.toString().trim()
-                if (texto.isNotEmpty()) {
-                    presenter.buscar(texto, idUsuarioActual)
+        etBuscarProducto = findViewById(R.id.etBuscarProducto)
+        btnLimpiarBusqueda = findViewById(R.id.btnLimpiarBusqueda)
+        btnRegresar = findViewById(R.id.btnRegresar)
+
+        configurarListeners()
+    }
+
+    private fun configurarListeners() {
+        btnRegresar.setOnClickListener {
+            finish()
+        }
+
+        etBuscarProducto.doOnTextChanged { texto, _, _, _ ->
+            btnLimpiarBusqueda.visibility = if (texto.isNullOrEmpty()) View.GONE else View.VISIBLE
+        }
+
+        btnLimpiarBusqueda.setOnClickListener {
+            etBuscarProducto.text.clear()
+        }
+
+        etBuscarProducto.setOnEditorActionListener { _, actionId, _ ->
+            if (actionId == EditorInfo.IME_ACTION_SEARCH || actionId == EditorInfo.IME_ACTION_DONE) {
+                val termino = etBuscarProducto.text.toString().trim()
+                if (termino.isEmpty()) {
+                    mostrarMensaje("Escribe un producto para buscar")
                 } else {
-                    mostrarMensaje("Escribe algo para buscar")
+                    presenter.buscar(termino, idUsuarioActual)
                 }
                 true
             } else {

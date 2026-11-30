@@ -42,6 +42,22 @@
             android:name=".Vista.MadisonView.favoritos"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
-    </application>
 
+        <activity
+            android:name=".Vista.YeseniaActivity.InicioActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".Vista.YeseniaActivity.BuscarActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".Vista.YeseniaActivity.NotificacionesActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".Vista.YeseniaActivity.Sin_ResultadosActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+    </application>
 </manifest>

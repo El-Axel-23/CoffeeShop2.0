@@ -6,7 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#FAFAFA"
-    tools:context=".Vista.NotificacionActivity">
+    tools:context=".Vista.YeseniaActivity.NotificacionesActivity">
 
     <!-- ENCABEZADO -->
     <ImageButton
@@ -29,7 +29,7 @@
         android:layout_marginStart="20dp"
         android:layout_marginTop="48dp"
         android:contentDescription="Notificaciones"
-        android:src="@drawable/ic_notification"
+        android:src="@drawable/ic_reloj"
         app:layout_constraintStart_toEndOf="@id/ivVolver"
         app:layout_constraintTop_toTopOf="parent" />
 

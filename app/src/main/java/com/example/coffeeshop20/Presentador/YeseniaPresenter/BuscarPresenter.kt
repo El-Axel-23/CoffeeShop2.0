@@ -13,7 +13,13 @@ class BuscarPresenter(
 ) {
 
     fun buscar(texto: String, idUsuario: Int = 1) {
-        apiService.buscarProductos(query = texto.trim(), idUsuario = idUsuario)
+        val terminoLimpio = texto.trim()
+        if (terminoLimpio.isEmpty()) {
+            vista.mostrarMensaje("Escribe algo para buscar")
+            return
+        }
+
+        apiService.buscarProductos(query = terminoLimpio, idUsuario = idUsuario)
             .enqueue(object : Callback<BusquedaRespuesta> {
                 override fun onResponse(
                     call: Call<BusquedaRespuesta>,
@@ -23,13 +29,13 @@ class BuscarPresenter(
                     if (response.isSuccessful && body != null && body.success) {
                         vista.mostrarResultados(body.resultados.orEmpty())
                     } else {
-                        vista.mostrarMensaje(body?.error ?: "No se encontraron resultados")
+                        vista.mostrarMensaje(body?.error ?: "No se pudo realizar la búsqueda")
                         vista.mostrarResultados(emptyList())
                     }
                 }
 
                 override fun onFailure(call: Call<BusquedaRespuesta>, t: Throwable) {
-                    vista.mostrarMensaje("Error al buscar: ${t.localizedMessage ?: "sin red"}")
+                    vista.mostrarMensaje("Error de conexión: ${t.localizedMessage ?: "sin red"}")
                 }
             })
     }
