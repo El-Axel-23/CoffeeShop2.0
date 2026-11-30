@@ -10,7 +10,6 @@ import retrofit2.Response
 class clsFavoritosModelo {
 
     private val api = RetrofitCliente.apiService
-
     private var peticionLista: Call<clsRespuestaFavoritosModelo>? = null
     private var peticionAccion: Call<clsRespuestaFavoritoModelo>? = null
 
@@ -21,12 +20,9 @@ class clsFavoritosModelo {
 
     // Obtener favoritos
     fun obtenerFavoritos(respuesta: Respuesta<clsRespuestaFavoritosModelo>) {
-
         peticionLista?.cancel()
-
         val peticion = api.obtenerFavoritos()
         peticionLista = peticion
-
         ejecutarPeticion(peticion, respuesta)
     }
 
@@ -37,9 +33,7 @@ class clsFavoritosModelo {
     ) {
         val datos = clsDatosFavoritoModelo(idProducto)
         val peticion = api.agregarFavorito(datos)
-
         peticionAccion = peticion
-
         ejecutarPeticion(peticion, respuesta)
     }
 
@@ -50,9 +44,7 @@ class clsFavoritosModelo {
     ) {
         val datos = clsDatosFavoritoModelo(idProducto)
         val peticion = api.eliminarFavorito(datos)
-
         peticionAccion = peticion
-
         ejecutarPeticion(peticion, respuesta)
     }
 
@@ -62,15 +54,12 @@ class clsFavoritosModelo {
         respuesta: Respuesta<T>
     ) {
         peticion.enqueue(object : Callback<T> {
-
             override fun onResponse(
                 call: Call<T>,
                 response: Response<T>
             ) {
                 if (call.isCanceled) return
-
                 val datos = response.body()
-
                 if (response.isSuccessful && datos != null) {
                     respuesta.respuestaCorrecta(datos)
                 } else {
@@ -80,7 +69,6 @@ class clsFavoritosModelo {
                     )
                 }
             }
-
             override fun onFailure(call: Call<T>, t: Throwable) {
                 if (!call.isCanceled) {
                     respuesta.respuestaIncorrecta(
@@ -90,7 +78,6 @@ class clsFavoritosModelo {
             }
         })
     }
-
     // Obtener mensaje de error
     private fun obtenerError(response: Response<*>): String {
 
