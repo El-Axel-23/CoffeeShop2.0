@@ -1,0 +1,5 @@
+<resources>
+    <!--  Borde de las opciones de pago: la elegida y las demás  -->
+    <color name="carrito_borde_activo">#3B1F14</color>
+    <color name="carrito_borde_normal">#EBD8C3</color>
+</resources>
