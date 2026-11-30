@@ -1,21 +1,30 @@
 package com.example.coffeeshop20.Redes
 
 import com.example.coffeeshop20.Interface.ApiService
+import com.example.coffeeshop20.Modelo.MadisonModel.clsSesionModelo
 import kotlinx.serialization.json.Json
 import okhttp3.MediaType.Companion.toMediaType
+import okhttp3.OkHttpClient
 import retrofit2.Retrofit
 import retrofit2.converter.kotlinx.serialization.asConverterFactory
 
 object RetrofitCliente {
-    const val BASE_URL = "http://192.168.1.69/coffee_api/"
+
+    const val BASE_URL = "https://madison.4buthh.com/coffee_shop_api/"
 
     private val json = Json {
         ignoreUnknownKeys = true
     }
 
-    val ApiService: ApiService by lazy {
+    // Cliente para conservar la sesión
+    private val cliente = OkHttpClient.Builder()
+        .cookieJar(clsSesionModelo())
+        .build()
+
+    val apiService: ApiService by lazy {
         Retrofit.Builder()
             .baseUrl(BASE_URL)
+            .client(cliente)
             .addConverterFactory(
                 json.asConverterFactory("application/json".toMediaType())
             )

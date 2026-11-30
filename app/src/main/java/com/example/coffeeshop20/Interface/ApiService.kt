@@ -1,23 +1,73 @@
 package com.example.coffeeshop20.Interface
 
-import com.example.coffeeshop20.Modelo.AxelModels.Cafeteria
-import com.example.coffeeshop20.Modelo.AxelModels.Direccion
-import com.example.coffeeshop20.Modelo.AxelModels.PreguntaFrecuente
-import com.example.coffeeshop20.Modelo.AxelModels.RespuestaApi
-import com.example.coffeeshop20.Modelo.AxelModels.Usuario
-import retrofit2.Call
+import com.example.coffeeshop20.Modelo.javi.dataBusquedas
+import com.example.coffeeshop20.Modelo.javi.dataCarritoDetalle
+import com.example.coffeeshop20.Modelo.javi.dataCarritoRespuesta
+import com.example.coffeeshop20.Modelo.javi.dataCategoria
+import com.example.coffeeshop20.Modelo.javi.dataFavoritoRespuesta
+import com.example.coffeeshop20.Modelo.javi.dataOk
+import com.example.coffeeshop20.Modelo.javi.dataPedido
+import com.example.coffeeshop20.Modelo.javi.dataPedidoCreado
+import com.example.coffeeshop20.Modelo.javi.dataProducto
+import com.example.coffeeshop20.Modelo.javi.dataProductoDetalle
+import retrofit2.http.Field
+import retrofit2.http.FormUrlEncoded
 import retrofit2.http.GET
+import retrofit2.http.POST
+import retrofit2.http.Query
 
 interface ApiService {
-    @GET("perfil/obtener_perfil.php")
-    fun obtenerPerfil(): Call<RespuestaApi<Usuario>>
+    @GET("obtener_categorias.php")
+    suspend fun obtenerCategorias(): List<dataCategoria>
 
-    @GET("ubicacion/obtener_ubicacion.php")
-    fun obtenerCafeteria(): Call<RespuestaApi<List<Cafeteria>>>
+    @GET("obtener_productos.php")
+    suspend fun obtenerProductos(
+        @Query("categoria_id") categoriaId: Int,
+        @Query("buscar") buscar: String,
+        @Query("id_usuario") idUsuario: Int
+    ): List<dataProducto>
+    @GET("obtener_producto.php")
+    suspend fun obtenerProducto(
+        @Query("id_producto") idProducto: Int,
+        @Query("id_usuario") idUsuario: Int
+    ): dataProductoDetalle
+    @GET("obtener_busquedas.php")
+    suspend fun obtenerBusquedas(@Query("id_usuario") idUsuario: Int): dataBusquedas
 
-    @GET("ayuda/obtener_preguntas.php")
-    fun obtenerPreguntas(): Call<RespuestaApi<List<PreguntaFrecuente>>>
+    @FormUrlEncoded
+    @POST("guardar_busqueda.php")
+    suspend fun guardarBusqueda(
+        @Field("id_usuario") idUsuario: Int,
+        @Field("termino") termino: String
+    ): dataOk
+    @FormUrlEncoded
+    @POST("alternar_favorito.php")
+    suspend fun alternarFavorito(
+        @Field("id_usuario") idUsuario: Int,
+        @Field("id_producto") idProducto: Int
+    ): dataFavoritoRespuesta
+    @FormUrlEncoded
+    @POST("agregar_carrito.php")
+    suspend fun agregarAlCarrito(
+        @Field("id_usuario") idUsuario: Int,
+        @Field("id_producto") idProducto: Int,
+        @Field("cantidad") cantidad: Int,
+        @Field("opciones") opciones: String
+    ): dataCarritoRespuesta
 
-    @GET("perfil/obtener_direcciones.php")
-    fun obtenerDirecciones(): Call<RespuestaApi<List<Direccion>>>
+    @GET("contar_carrito.php")
+    suspend fun contarCarrito(@Query("id_usuario") idUsuario: Int): dataCarritoRespuesta
+
+    @GET("obtener_carrito.php")
+    suspend fun obtenerCarrito(@Query("id_usuario") idUsuario: Int): dataCarritoDetalle
+    @FormUrlEncoded
+    @POST("crear_pedido.php")
+    suspend fun crearPedido(
+        @Field("id_usuario") idUsuario: Int,
+        @Field("tipo_entrega") tipoEntrega: String,
+        @Field("direccion") direccion: String,
+        @Field("referencias") referencias: String
+    ): dataPedidoCreado
+    @GET("obtener_pedidos.php")
+    suspend fun obtenerPedidos(@Query("id_usuario") idUsuario: Int): List<dataPedido>
 }

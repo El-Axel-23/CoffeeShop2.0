@@ -7,7 +7,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#FDECDC"
-    tools:context=".Vista.Madison.iniciar_sesion">
+    tools:context=".Vista.MadisonView.iniciar_sesion">
 
     <ScrollView
         android:layout_width="0dp"

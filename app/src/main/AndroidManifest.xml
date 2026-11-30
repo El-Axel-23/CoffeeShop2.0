@@ -13,7 +13,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.CoffeeShop20">
         <activity
-            android:name=".Vista.MainActivity"
+            android:name=".Vista.javi.BusquedaActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
@@ -23,7 +23,23 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".Vista.Madison.iniciar_sesion"
+            android:name=".Vista.MadisonView.iniciar_sesion"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".Vista.MadisonView.crear_cuenta"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".Vista.MadisonView.recuperar_contrasena"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".Vista.MadisonView.restablecer_contrasena"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".Vista.MadisonView.favoritos"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
     </application>
