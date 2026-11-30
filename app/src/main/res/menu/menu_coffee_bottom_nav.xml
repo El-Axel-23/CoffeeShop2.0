@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_home"
+        android:icon="@drawable/m_fav_ic_inicio"
+        android:title="Inicio" />
+    <item
+        android:id="@+id/nav_menu"
+        android:icon="@drawable/m_fav_ic_menu"
+        android:title="Menú" />
+    <item
+        android:id="@+id/nav_cart"
+        android:icon="@drawable/m_fav_ic_carrito"
+        android:title="Carrito" />
+    <item
+        android:id="@+id/nav_favorites"
+        android:icon="@drawable/m_fav_ic_corazon"
+        android:title="Favoritos" />
+    <item
+        android:id="@+id/nav_profile"
+        android:icon="@drawable/m_fav_ic_perfil"
+        android:title="Perfil" />
+</menu>
