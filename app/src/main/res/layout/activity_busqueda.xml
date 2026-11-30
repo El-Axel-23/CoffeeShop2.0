@@ -6,7 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#FFF6EC"
-    tools:context=".BusquedaActivity">
+    tools:context=".Vista.YeseniaActivity.BuscarActivity">
 
     <!-- ENCABEZADO DE BUSQUEDA -->
 
@@ -141,7 +141,7 @@
                     <ImageView
                         android:layout_width="17dp"
                         android:layout_height="17dp"
-                        android:src="@drawable/ic_history"
+                        android:src="@drawable/ic_reloj"
                         app:tint="#3B1F14"
                         android:contentDescription="Historial"/>
 
@@ -166,7 +166,7 @@
                     <ImageView
                         android:layout_width="17dp"
                         android:layout_height="17dp"
-                        android:src="@drawable/ic_history"
+                        android:src="@drawable/ic_reloj"
                         app:tint="#3B1F14"
                         android:contentDescription="Historial"/>
 
@@ -191,7 +191,7 @@
                     <ImageView
                         android:layout_width="17dp"
                         android:layout_height="17dp"
-                        android:src="@drawable/ic_history"
+                        android:src="@drawable/ic_reloj"
                         app:tint="#3B1F14"
                         android:contentDescription="Historial"/>
 

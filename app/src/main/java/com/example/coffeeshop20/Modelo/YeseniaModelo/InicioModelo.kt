@@ -1,61 +1,71 @@
 package com.example.coffeeshop20.Modelo.YeseniaModelo
 
-import com.google.gson.annotations.SerializedName
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
 
+@Serializable
 data class CategoriaItem(
-    @SerializedName("id_categoria") val idCategoria: Int = 0,
+    @SerialName("id_categoria") val idCategoria: Int = 0,
     val nombre: String = ""
 )
 
+@Serializable
 data class ProductoItem(
-    @SerializedName("id_producto") val idProducto: Int = 0,
+    @SerialName("id_producto") val idProducto: Int = 0,
     val nombre: String = "",
     val descripcion: String? = null,
     val precio: Double = 0.0,
-    @SerializedName("imagen_url") val imagenUrl: String? = null,
-    @SerializedName("id_categoria") val idCategoria: Int = 0,
+    @SerialName("imagen_url") val imagenUrl: String? = null,
+    @SerialName("id_categoria") val idCategoria: Int = 0,
     val destacado: Int = 0,
     val disponible: Int = 1,
-    @SerializedName("es_favorito") var esFavorito: Int = 0
+    @SerialName("es_favorito") var esFavorito: Int = 0
 )
 
+@Serializable
 data class InicioRespuesta(
     val success: Boolean = false,
     val categorias: List<CategoriaItem> = emptyList(),
     val destacados: List<ProductoItem> = emptyList(),
-    @SerializedName("menu_completo") val menuCompleto: List<ProductoItem> = emptyList(),
+    @SerialName("menu_completo") val menuCompleto: List<ProductoItem> = emptyList(),
     val error: String? = null
 )
 
+@Serializable
 data class CategoriaRespuesta(
     val success: Boolean = false,
     val productos: List<ProductoItem> = emptyList(),
     val error: String? = null
 )
 
+@Serializable
 data class FavoritoToggleRequest(
-    @SerializedName("id_usuario") val idUsuario: Int,
-    @SerializedName("id_producto") val idProducto: Int
+    @SerialName("id_usuario") val idUsuario: Int,
+    @SerialName("id_producto") val idProducto: Int
 )
 
+@Serializable
 data class FavoritoToggleRespuesta(
     val success: Boolean = false,
     val accion: String? = null
 )
 
+@Serializable
 data class CarritoPostRequest(
-    @SerializedName("id_usuario") val idUsuario: Int,
-    @SerializedName("id_producto") val idProducto: Int,
+    @SerialName("id_usuario") val idUsuario: Int,
+    @SerialName("id_producto") val idProducto: Int,
     val cantidad: Int = 1
 )
 
+@Serializable
 data class CarritoPostRespuesta(
     val success: Boolean = false,
     val mensaje: String? = null
 )
 
+@Serializable
 data class CarritoGetRespuesta(
     val success: Boolean = false,
-    @SerializedName("cantidad_badge") val cantidadBadge: Int = 0,
-    @SerializedName("total_pagar") val totalPagar: Double = 0.0
+    @SerialName("cantidad_badge") val cantidadBadge: Int = 0,
+    @SerialName("total_pagar") val totalPagar: Double = 0.0
 )
