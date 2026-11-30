@@ -1,5 +1,10 @@
 package com.example.coffeeshop20.Interface
 
+import com.example.coffeeshop20.Modelo.AxelModels.Cafeteria
+import com.example.coffeeshop20.Modelo.AxelModels.Direccion
+import com.example.coffeeshop20.Modelo.AxelModels.PreguntaFrecuente
+import com.example.coffeeshop20.Modelo.AxelModels.RespuestaApi
+import com.example.coffeeshop20.Modelo.AxelModels.Usuario
 import com.example.coffeeshop20.Modelo.MadisonModel.clsDatosFavoritoModelo
 import com.example.coffeeshop20.Modelo.MadisonModel.clsDatosLoginModelo
 import com.example.coffeeshop20.Modelo.MadisonModel.clsDatosRecuperarModelo
@@ -112,5 +117,17 @@ interface ApiService {
     // Eliminar favorito
     @POST("favoritos/eliminar_favoritos.php")
     fun eliminarFavorito(@Body datos: clsDatosFavoritoModelo): Call<clsRespuestaFavoritoModelo>
+
+    @GET("obtener_perfil.php")
+    fun obtenerPerfil(): Call<RespuestaApi<Usuario>>
+
+    @GET("obtener_ubicacion.php")
+    fun obtenerCafeteria(): Call<RespuestaApi<List<Cafeteria>>>
+
+    @GET("obtener_preguntas.php")
+    fun obtenerPreguntas(): Call<RespuestaApi<List<PreguntaFrecuente>>>
+
+    @GET("obtener_direcciones.php")
+    fun obtenerDirecciones(): Call<RespuestaApi<List<Direccion>>>
 
 }
