@@ -1,0 +1,7 @@
+<resources>
+    <string name="btn_confirmar_pedido">CONFIRMAR PEDIDO</string>
+    <string name="btn_enviando">ENVIANDO…</string>
+    <string name="confirmado_cafeteria">Recoge tu pedido en la cafetería y paga en efectivo.</string>
+    <string name="confirmado_domicilio">Tu pedido va en camino. Ten listo el efectivo al recibirlo.</string>
+    <string name="confirmado_total">Total: %1$s</string>
+</resources>

@@ -1,0 +1,11 @@
+<resources>
+    <string name="pedido_titulo">Pedido #%1$d - %2$s</string>
+    <string name="pedido_total">Total: %1$s</string>
+    <!--  Estados del pedido (columna estado de la tabla pedidos)  -->
+    <string name="estado_pendiente">Pendiente</string>
+    <string name="estado_en_preparacion">En preparación</string>
+    <string name="estado_listo">Listo</string>
+    <string name="estado_en_camino">En camino</string>
+    <string name="estado_entregado">Entregado</string>
+    <string name="estado_cancelado">Cancelado</string>
+</resources>

@@ -1,0 +1,10 @@
+<resources>
+    <string name="menu_vacio_categoria">Pronto tendremos productos en esta categoría</string>
+    <string name="menu_vacio_busqueda">No encontramos productos con esa búsqueda</string>
+    <string name="detalle_titulo">Producto: %1$s</string>
+    <string name="detalle_seccion_tamano">Tamaño</string>
+    <string name="detalle_seccion_leche">Leche</string>
+    <string name="detalle_seccion_extra">Extra</string>
+    <string name="detalle_seccion_preparacion">Preparación</string>
+    <string name="detalle_agregado">%1$s agregado al carrito</string>
+</resources>

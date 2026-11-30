@@ -1,126 +1,108 @@
-<?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#FFF6EC">
+    android:background="#FFF6EC"
+    tools:context=".Vista.javi.PedidoConfirmadoActivity">
+    <!--  ScrollView: si el pedido trae muchos productos, la pantalla se puede deslizar  -->
+    <ScrollView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        android:scrollbars="none"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
 
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:gravity="center_horizontal"
-        android:paddingHorizontal="16dp"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintBottom_toBottomOf="parent">
-
-        <!-- ICONO DE CONFIRMACION -->
-
-        <FrameLayout
-            android:layout_width="60dp"
-            android:layout_height="60dp"
-            android:background="@drawable/bg_success_circle">
-
-            <ImageView
-                android:layout_width="36dp"
-                android:layout_height="36dp"
-                android:layout_gravity="center"
-                android:src="@drawable/ic_check"
-                app:tint="#FFFFFF"
-                android:contentDescription="Pedido confirmado"/>
-
-        </FrameLayout>
-
-
-        <!-- TITULO -->
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
-            android:text="¡Pedido confirmado!"
-            android:textColor="#3B1F14"
-            android:textSize="18sp"
-            android:textStyle="bold"/>
-
-
-        <!-- MENSAJE -->
-
-        <TextView
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
+            android:layout_height="match_parent"
             android:gravity="center"
-            android:text="Recoge tu pedido en la cafetería y paga en efectivo."
-            android:textColor="#6B5144"
-            android:textSize="12sp"/>
+            android:orientation="vertical"
+            android:paddingHorizontal="16dp">
+            <!--  ICONO DE CONFIRMACION  -->
+            <FrameLayout
+                android:layout_width="60dp"
+                android:layout_height="60dp"
+                android:background="@drawable/bg_success_circle">
 
-
-        <!-- RESUMEN DEL PEDIDO -->
-
-        <com.google.android.material.card.MaterialCardView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
-            app:cardBackgroundColor="#F7E9DA"
-            app:cardCornerRadius="12dp"
-            app:cardElevation="0dp">
-
-            <LinearLayout
+                <ImageView
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:layout_gravity="center"
+                    android:contentDescription="Pedido confirmado"
+                    android:src="@drawable/ic_check"
+                    app:tint="#FFFFFF" />
+            </FrameLayout>
+            <!--  TITULO  -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="¡Pedido confirmado!"
+                android:textColor="#3B1F14"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+            <!--  MENSAJE (cambia si es en la cafetería o a domicilio)  -->
+            <TextView
+                android:id="@+id/tvMensajeConfirmacion"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="10dp">
+                android:layout_marginTop="14dp"
+                android:gravity="center"
+                android:textColor="#6B5144"
+                android:textSize="12sp" />
+            <!--  RESUMEN DEL PEDIDO  -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                app:cardBackgroundColor="#F7E9DA"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="0dp">
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="1 Cappuccino Clásico"
-                    android:textColor="#4A2E22"
-                    android:textSize="11sp"/>
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:text="1 Croissant Mantequilla"
-                    android:textColor="#4A2E22"
-                    android:textSize="11sp"/>
-
-                <View
+                <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:layout_marginTop="12dp"
-                    android:background="#EBD8C3"/>
-
-                <TextView
-                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:text="Total: $103"
-                    android:textColor="#3B1F14"
-                    android:textSize="13sp"
-                    android:textStyle="bold"/>
+                    android:orientation="vertical"
+                    android:padding="10dp">
+                    <!--  Una línea por producto (vienen del pedido)  -->
+                    <LinearLayout
+                        android:id="@+id/contenedorLineas"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" />
 
-            </LinearLayout>
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="2dp"
+                        android:background="#EBD8C3" />
 
-        </com.google.android.material.card.MaterialCardView>
-
-
-        <!-- VOLVER AL INICIO -->
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnVolverInicio"
-            android:layout_width="match_parent"
-            android:layout_height="44dp"
-            android:layout_marginTop="14dp"
-            android:text="VOLVER AL INICIO"
-            android:textColor="#FFFFFF"
-            android:textSize="12sp"
-            android:backgroundTint="#3B1F14"
-            app:cornerRadius="10dp"/>
-
-    </LinearLayout>
-
+                    <TextView
+                        android:id="@+id/tvTotalConfirmado"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:textColor="#3B1F14"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+            <!--  VOLVER AL INICIO  -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnVolverInicio"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:layout_marginTop="14dp"
+                android:backgroundTint="#3B1F14"
+                android:text="VOLVER AL INICIO"
+                android:textColor="#FFFFFF"
+                android:textSize="12sp"
+                app:cornerRadius="10dp" />
+        </LinearLayout>
+    </ScrollView>
 </androidx.constraintlayout.widget.ConstraintLayout>
