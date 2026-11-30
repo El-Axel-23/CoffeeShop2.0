@@ -13,7 +13,6 @@ class clsUbicacionPresenter(private val view: clsUbicacionActivity) {
     fun cargarCafeteria() {
         view.mostrarCargando()
 
-        RetrofitCliente.ApiService.obtenerCafeteria().enqueue(object : Callback<RespuestaApi<List<Cafeteria>>> {
         RetrofitCliente.apiService.obtenerCafeteria().enqueue(object : Callback<RespuestaApi<List<Cafeteria>>> {
 
             override fun onResponse(call: Call<RespuestaApi<List<Cafeteria>>>, response: Response<RespuestaApi<List<Cafeteria>>>) {
