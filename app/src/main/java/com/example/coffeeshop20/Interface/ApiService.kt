@@ -118,7 +118,7 @@ interface ApiService {
     @POST("favoritos/eliminar_favoritos.php")
     fun eliminarFavorito(@Body datos: clsDatosFavoritoModelo): Call<clsRespuestaFavoritoModelo>
 
-    //YA PORFA
+    //YA PORFA 2.0
     @GET("obtener_perfil.php")
     fun obtenerPerfil(): Call<RespuestaApi<Usuario>>
 
