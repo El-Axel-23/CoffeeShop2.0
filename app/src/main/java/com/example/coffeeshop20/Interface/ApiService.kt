@@ -1,6 +1,5 @@
 package com.example.coffeeshop20.Interface
 
-<<<<<<< HEAD
 import com.example.coffeeshop20.Modelo.javi.dataBusquedas
 import com.example.coffeeshop20.Modelo.javi.dataCarritoDetalle
 import com.example.coffeeshop20.Modelo.javi.dataCarritoRespuesta
@@ -11,10 +10,28 @@ import com.example.coffeeshop20.Modelo.javi.dataPedido
 import com.example.coffeeshop20.Modelo.javi.dataPedidoCreado
 import com.example.coffeeshop20.Modelo.javi.dataProducto
 import com.example.coffeeshop20.Modelo.javi.dataProductoDetalle
-import retrofit2.http.Field
-import retrofit2.http.FormUrlEncoded
+import com.example.coffeeshop20.Modelo.AxelModels.Cafeteria
+import com.example.coffeeshop20.Modelo.AxelModels.Direccion
+import com.example.coffeeshop20.Modelo.AxelModels.PreguntaFrecuente
+import com.example.coffeeshop20.Modelo.AxelModels.RespuestaApi
+import com.example.coffeeshop20.Modelo.AxelModels.Usuario
+import com.example.coffeeshop20.Modelo.MadisonModel.clsDatosLoginModelo
+import com.example.coffeeshop20.Modelo.MadisonModel.clsRespuestaLoginModelo
+import com.example.coffeeshop20.Modelo.MadisonModel.clsDatosRegistroModelo
+import com.example.coffeeshop20.Modelo.MadisonModel.clsRespuestaRegistroModelo
+import com.example.coffeeshop20.Modelo.MadisonModel.clsDatosRecuperarModelo
+import com.example.coffeeshop20.Modelo.MadisonModel.clsRespuestaRecuperarModelo
+import com.example.coffeeshop20.Modelo.MadisonModel.clsDatosRestablecerModelo
+import com.example.coffeeshop20.Modelo.MadisonModel.clsRespuestaRestablecerModelo
+import com.example.coffeeshop20.Modelo.MadisonModel.clsDatosFavoritoModelo
+import com.example.coffeeshop20.Modelo.MadisonModel.clsRespuestaFavoritoModelo
+import com.example.coffeeshop20.Modelo.MadisonModel.clsRespuestaFavoritosModelo
+import retrofit2.Call
+import retrofit2.http.Body
 import retrofit2.http.GET
 import retrofit2.http.POST
+import retrofit2.http.Field
+import retrofit2.http.FormUrlEncoded
 import retrofit2.http.Query
 
 interface ApiService {
@@ -71,30 +88,7 @@ interface ApiService {
     ): dataPedidoCreado
     @GET("obtener_pedidos.php")
     suspend fun obtenerPedidos(@Query("id_usuario") idUsuario: Int): List<dataPedido>
-=======
-import com.example.coffeeshop20.Modelo.AxelModels.Cafeteria
-import com.example.coffeeshop20.Modelo.AxelModels.Direccion
-import com.example.coffeeshop20.Modelo.AxelModels.PreguntaFrecuente
-import com.example.coffeeshop20.Modelo.AxelModels.RespuestaApi
-import com.example.coffeeshop20.Modelo.AxelModels.Usuario
-import com.example.coffeeshop20.Modelo.MadisonModel.clsDatosLoginModelo
-import com.example.coffeeshop20.Modelo.MadisonModel.clsRespuestaLoginModelo
-import com.example.coffeeshop20.Modelo.MadisonModel.clsDatosRegistroModelo
-import com.example.coffeeshop20.Modelo.MadisonModel.clsRespuestaRegistroModelo
-import com.example.coffeeshop20.Modelo.MadisonModel.clsDatosRecuperarModelo
-import com.example.coffeeshop20.Modelo.MadisonModel.clsRespuestaRecuperarModelo
-import com.example.coffeeshop20.Modelo.MadisonModel.clsDatosRestablecerModelo
-import com.example.coffeeshop20.Modelo.MadisonModel.clsRespuestaRestablecerModelo
-import com.example.coffeeshop20.Modelo.MadisonModel.clsDatosFavoritoModelo
-import com.example.coffeeshop20.Modelo.MadisonModel.clsRespuestaFavoritoModelo
-import com.example.coffeeshop20.Modelo.MadisonModel.clsRespuestaFavoritosModelo
-import retrofit2.Call
-import retrofit2.http.Body
-import retrofit2.http.GET
-import retrofit2.http.POST
 
-
-interface ApiService {
     @GET("perfil.php")
     fun obtenerPerfil(): Call<RespuestaApi<Usuario>>
 
@@ -136,5 +130,4 @@ interface ApiService {
     @POST("favoritos/eliminar_favoritos.php")
     fun eliminarFavorito(@Body datos: clsDatosFavoritoModelo): Call<clsRespuestaFavoritoModelo>
 
->>>>>>> origin/Madison
 }
