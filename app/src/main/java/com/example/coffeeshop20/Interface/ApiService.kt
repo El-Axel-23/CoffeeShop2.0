@@ -186,17 +186,6 @@ interface ApiService {
 
     @POST("carrito.php")
     fun agregarProductoAlCarrito(@Body request: CarritoPostRequest): Call<CarritoPostRespuesta>
-    //YA PORFA 2.0
-    @GET("obtener_perfil.php")
-    fun obtenerPerfil(): Call<RespuestaApi<Usuario>>
 
-    @GET("obtener_ubicacion.php")
-    fun obtenerCafeteria(): Call<RespuestaApi<List<Cafeteria>>>
-
-    @GET("obtener_preguntas.php")
-    fun obtenerPreguntas(): Call<RespuestaApi<List<PreguntaFrecuente>>>
-
-    @GET("obtener_direcciones.php")
-    fun obtenerDirecciones(): Call<RespuestaApi<List<Direccion>>>
 
 }
