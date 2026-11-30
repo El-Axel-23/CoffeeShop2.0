@@ -1,0 +1,11 @@
+<com.google.android.material.chip.Chip xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="wrap_content"
+    android:layout_height="32dp"
+    android:checkable="false"
+    android:textColor="#3B1F14"
+    android:textSize="10sp"
+    app:chipBackgroundColor="#F7E9DA"
+    app:chipCornerRadius="18dp"
+    app:chipStrokeWidth="0dp"
+    app:ensureMinTouchTargetSize="false" />

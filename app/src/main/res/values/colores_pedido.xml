@@ -1,0 +1,7 @@
+<resources>
+    <!--  Etiqueta de estado de "Mis pedidos": en curso (oscura) y terminado (clara)  -->
+    <color name="pedido_estado_activo_fondo">#3B1F14</color>
+    <color name="pedido_estado_activo_texto">#FFFFFF</color>
+    <color name="pedido_estado_fin_fondo">#EBD8C3</color>
+    <color name="pedido_estado_fin_texto">#4A2E22</color>
+</resources>
