@@ -106,7 +106,7 @@ interface ApiService {
     @GET("obtener_pedidos.php")
     suspend fun obtenerPedidos(@Query("id_usuario") idUsuario: Int): List<dataPedido>
 
-    // ==================== ENDPOINTS AXEL ====================
+    // ==================== ENDPOINTS AXEL ===================
     @GET("perfil.php")
     fun obtenerPerfil(): Call<RespuestaApi<Usuario>>
 
