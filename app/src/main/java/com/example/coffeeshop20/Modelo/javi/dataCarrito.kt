@@ -3,6 +3,7 @@ package com.example.coffeeshop20.Modelo.javi
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
+@Serializable
 data class dataCarritoItem(
     @SerialName("id_item") val idItem: Int,
     @SerialName("id_producto") val idProducto: Int,
