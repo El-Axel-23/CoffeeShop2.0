@@ -36,10 +36,16 @@ class CategoriasAdaptador(
         holder.txtChip.text = categoria.nombre
         // Activo: fondo café oscuro con texto blanco. Normal: fondo beige con texto café oscuro
         holder.cardChip.setCardBackgroundColor(
-            ContextCompat.getColor(contexto, if (activa) R.color.menu_chip_activo else R.color.menu_chip_inactivo)
+            ContextCompat.getColor(
+                contexto,
+                if (activa) R.color.menu_chip_activo else R.color.menu_chip_inactivo
+            )
         )
         holder.txtChip.setTextColor(
-            ContextCompat.getColor(contexto, if (activa) R.color.menu_texto_claro else R.color.menu_texto_oscuro)
+            ContextCompat.getColor(
+                contexto,
+                if (activa) R.color.menu_texto_claro else R.color.menu_texto_oscuro
+            )
         )
 
         holder.cardChip.setOnClickListener {
@@ -50,9 +56,11 @@ class CategoriasAdaptador(
             }
         }
     }
+
     override fun getItemCount(): Int {
         return listaCategorias.size
     }
+
     fun actualizarLista(nuevaLista: List<dataCategoria>) {
         listaCategorias = nuevaLista
         notifyDataSetChanged()

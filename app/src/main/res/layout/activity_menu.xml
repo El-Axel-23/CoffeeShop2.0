@@ -1,118 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#FFF6EC"
+    android:background="@color/fondo"
     tools:context=".Vista.javi.MenuActivity">
-    <!--  ============ HEADER ============  -->
+
+    <!-- Encabezado -->
     <LinearLayout
         android:id="@+id/header"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingHorizontal="16dp"
-        android:paddingTop="16dp"
-        android:paddingBottom="8dp"
+        android:paddingHorizontal="12dp"
+        android:paddingVertical="8dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
         <ImageView
             android:id="@+id/btnAtras"
-            android:layout_width="24dp"
-            android:layout_height="24dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:clickable="true"
             android:contentDescription="Regresar"
             android:focusable="true"
+            android:padding="12dp"
             android:src="@drawable/ic_arrow_back"
-            app:tint="#3B1F14" />
+            app:tint="@color/cafe" />
 
         <TextView
+            style="@style/CoffeeTitulo"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="16dp"
             android:layout_weight="1"
-            android:fontFamily="sans-serif-medium"
-            android:text="Nuestro menú"
-            android:textColor="#3B1F14"
-            android:textSize="24sp"
-            android:textStyle="bold" />
+            android:text="Nuestro menú" />
 
         <FrameLayout
             android:id="@+id/flCarrito"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:clickable="true"
             android:focusable="true">
 
             <ImageView
-                android:layout_width="24dp"
-                android:layout_height="24dp"
+                android:layout_width="26dp"
+                android:layout_height="26dp"
                 android:layout_gravity="center"
                 android:contentDescription="Carrito"
                 android:src="@drawable/ic_shopping_cart"
-                app:tint="#3B1F14" />
+                app:tint="@color/cafe" />
 
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/cardBadgeCarrito"
-                android:layout_width="16dp"
-                android:layout_height="16dp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
                 android:layout_gravity="top|end"
                 android:visibility="gone"
-                app:cardBackgroundColor="#3B1F14"
-                app:cardCornerRadius="8dp"
-                app:cardElevation="0dp">
+                app:cardBackgroundColor="@color/cafe"
+                app:cardCornerRadius="10dp"
+                app:cardElevation="0dp"
+                app:strokeWidth="0dp">
 
                 <TextView
                     android:id="@+id/txtBadgeCarrito"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
                     android:gravity="center"
-                    android:textColor="#FFFFFF"
+                    android:minWidth="16dp"
+                    android:minHeight="16dp"
+                    android:paddingHorizontal="2dp"
+                    android:textColor="@color/white"
                     android:textSize="10sp"
                     android:textStyle="bold" />
+
             </com.google.android.material.card.MaterialCardView>
+
         </FrameLayout>
+
     </LinearLayout>
-    <!--  ============ CONTENIDO ============  -->
+
+    <!-- Contenido -->
     <androidx.core.widget.NestedScrollView
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:fillViewport="true"
         android:scrollbars="none"
-        app:layout_constraintBottom_toTopOf="@+id/bottomNav"
+        app:layout_constraintBottom_toTopOf="@id/bottomNav"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/header">
+        app:layout_constraintTop_toBottomOf="@id/header">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:paddingBottom="16dp">
-            <!--  Buscador: al tocarlo se abre la pantalla de búsqueda  -->
+
+            <!-- Buscador -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/cardBuscador"
                 android:layout_width="match_parent"
-                android:layout_height="48dp"
+                android:layout_height="wrap_content"
                 android:layout_marginHorizontal="16dp"
-                android:layout_marginTop="8dp"
                 android:clickable="true"
                 android:focusable="true"
-                app:cardBackgroundColor="#F7E9DA"
+                app:cardBackgroundColor="@color/tarjeta"
                 app:cardCornerRadius="16dp"
                 app:cardElevation="0dp"
-                app:strokeColor="#5A3A2A"
+                app:strokeColor="@color/gris"
                 app:strokeWidth="1dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent"
+                    android:layout_height="wrap_content"
                     android:gravity="center_vertical"
+                    android:minHeight="48dp"
                     android:orientation="horizontal"
                     android:paddingHorizontal="12dp">
 
@@ -121,12 +128,12 @@
                         android:layout_height="24dp"
                         android:contentDescription="Buscar"
                         android:src="@drawable/ic_search"
-                        app:tint="#3B1F14" />
+                        app:tint="@color/cafe" />
 
                     <EditText
                         android:id="@+id/etBuscar"
                         android:layout_width="0dp"
-                        android:layout_height="match_parent"
+                        android:layout_height="wrap_content"
                         android:layout_marginStart="8dp"
                         android:layout_weight="1"
                         android:background="@null"
@@ -137,26 +144,28 @@
                         android:importantForAutofill="no"
                         android:inputType="text"
                         android:maxLines="1"
-                        android:textColor="#3B1F14"
-                        android:textColorHint="#4A2E22"
+                        android:textColor="@color/cafe"
+                        android:textColorHint="@color/gris"
                         android:textSize="15sp" />
-                    <!--  Quita la búsqueda activa; solo se ve cuando hay una  -->
+
                     <ImageView
                         android:id="@+id/btnLimpiarMenu"
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
-                        android:layout_marginStart="8dp"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
                         android:background="?attr/selectableItemBackgroundBorderless"
                         android:clickable="true"
                         android:contentDescription="Borrar búsqueda"
                         android:focusable="true"
-                        android:padding="2dp"
+                        android:padding="14dp"
                         android:src="@drawable/ic_close"
                         android:visibility="gone"
-                        app:tint="#3B1F14" />
+                        app:tint="@color/cafe" />
+
                 </LinearLayout>
+
             </com.google.android.material.card.MaterialCardView>
-            <!--  Chips de categorías (vienen de la BD)  -->
+
+            <!-- Categorías -->
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rvCategorias"
                 android:layout_width="match_parent"
@@ -165,34 +174,37 @@
                 android:clipToPadding="false"
                 android:overScrollMode="never"
                 android:paddingHorizontal="16dp" />
-            <!--  Título sección  -->
+
             <TextView
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="16dp"
-                android:layout_marginTop="24dp"
+                android:layout_marginHorizontal="16dp"
+                android:layout_marginTop="20dp"
                 android:text="Hecho para tu antojo"
-                android:textColor="#3B1F14"
+                android:textColor="@color/cafe"
                 android:textSize="18sp"
                 android:textStyle="bold" />
-            <!--  Productos en cuadrícula de 2 columnas (vienen de la BD)  -->
+
+            <!-- Productos -->
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rvProductos"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
+                android:clipToPadding="false"
                 android:nestedScrollingEnabled="false"
                 android:overScrollMode="never"
-                android:paddingHorizontal="10dp" />
-            <!--  Estado vacío  -->
+                android:paddingHorizontal="10dp"
+                tools:listitem="@layout/item_producto" />
+
+            <!-- Sin productos -->
             <LinearLayout
                 android:id="@+id/layoutVacio"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="center"
                 android:orientation="vertical"
-                android:paddingHorizontal="32dp"
-                android:paddingVertical="48dp"
+                android:padding="32dp"
                 android:visibility="gone">
 
                 <ImageView
@@ -200,195 +212,31 @@
                     android:layout_height="56dp"
                     android:contentDescription="Sin productos"
                     android:src="@drawable/ic_coffee"
-                    app:tint="#3B1F14" />
+                    app:tint="@color/cafe" />
 
                 <TextView
                     android:id="@+id/txtVacio"
-                    android:layout_width="wrap_content"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
                     android:gravity="center"
-                    android:textColor="#4A2E22"
+                    android:textColor="@color/cafe"
                     android:textSize="16sp" />
+
             </LinearLayout>
+
         </LinearLayout>
+
     </androidx.core.widget.NestedScrollView>
-    <!--  ============ BOTTOM NAV ============  -->
-    <LinearLayout
+
+    <!-- Navegación compartida -->
+    <include
         android:id="@+id/bottomNav"
+        layout="@layout/barra_inferior"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:background="#F7E9DA"
-        android:orientation="horizontal"
-        android:paddingVertical="8dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent">
-        <!--  Inicio  -->
-        <LinearLayout
-            android:id="@+id/navInicio"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:clickable="true"
-            android:focusable="true"
-            android:gravity="center"
-            android:orientation="vertical">
+        app:layout_constraintStart_toStartOf="parent" />
 
-            <ImageView
-                android:layout_width="24dp"
-                android:layout_height="24dp"
-                android:layout_marginVertical="4dp"
-                android:contentDescription="Inicio"
-                android:src="@drawable/ic_home"
-                app:tint="#3B1F14" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Inicio"
-                android:textColor="#3B1F14"
-                android:textSize="12sp" />
-        </LinearLayout>
-        <!--  Menú (activo)  -->
-        <LinearLayout
-            android:id="@+id/navMenu"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:clickable="true"
-            android:focusable="true"
-            android:gravity="center"
-            android:orientation="vertical">
-
-            <com.google.android.material.card.MaterialCardView
-                android:layout_width="56dp"
-                android:layout_height="32dp"
-                app:cardBackgroundColor="#EBD8C3"
-                app:cardCornerRadius="16dp"
-                app:cardElevation="0dp">
-
-                <ImageView
-                    android:layout_width="24dp"
-                    android:layout_height="24dp"
-                    android:layout_gravity="center"
-                    android:contentDescription="Menú"
-                    android:src="@drawable/ic_coffee"
-                    app:tint="#3B1F14" />
-            </com.google.android.material.card.MaterialCardView>
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Menú"
-                android:textColor="#3B1F14"
-                android:textSize="12sp"
-                android:textStyle="bold" />
-        </LinearLayout>
-        <!--  Carrito  -->
-        <LinearLayout
-            android:id="@+id/navCarrito"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:clickable="true"
-            android:focusable="true"
-            android:gravity="center"
-            android:orientation="vertical">
-
-            <FrameLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginVertical="4dp">
-
-                <ImageView
-                    android:layout_width="24dp"
-                    android:layout_height="24dp"
-                    android:layout_marginEnd="4dp"
-                    android:contentDescription="Carrito"
-                    android:src="@drawable/ic_shopping_cart"
-                    app:tint="#3B1F14" />
-
-                <com.google.android.material.card.MaterialCardView
-                    android:id="@+id/cardBadgeNav"
-                    android:layout_width="16dp"
-                    android:layout_height="16dp"
-                    android:layout_gravity="top|end"
-                    android:layout_marginTop="-6dp"
-                    android:visibility="gone"
-                    app:cardBackgroundColor="#3B1F14"
-                    app:cardCornerRadius="8dp"
-                    app:cardElevation="0dp">
-
-                    <TextView
-                        android:id="@+id/txtBadgeNav"
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:gravity="center"
-                        android:textColor="#FFFFFF"
-                        android:textSize="10sp"
-                        android:textStyle="bold" />
-                </com.google.android.material.card.MaterialCardView>
-            </FrameLayout>
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Carrito"
-                android:textColor="#3B1F14"
-                android:textSize="12sp" />
-        </LinearLayout>
-        <!--  Favoritos  -->
-        <LinearLayout
-            android:id="@+id/navFavoritos"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:clickable="true"
-            android:focusable="true"
-            android:gravity="center"
-            android:orientation="vertical">
-
-            <ImageView
-                android:layout_width="24dp"
-                android:layout_height="24dp"
-                android:layout_marginVertical="4dp"
-                android:contentDescription="Favoritos"
-                android:src="@drawable/ic_favorite_border"
-                app:tint="#3B1F14" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Favoritos"
-                android:textColor="#3B1F14"
-                android:textSize="12sp" />
-        </LinearLayout>
-        <!--  Perfil  -->
-        <LinearLayout
-            android:id="@+id/navPerfil"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:clickable="true"
-            android:focusable="true"
-            android:gravity="center"
-            android:orientation="vertical">
-
-            <ImageView
-                android:layout_width="24dp"
-                android:layout_height="24dp"
-                android:layout_marginVertical="4dp"
-                android:contentDescription="Perfil"
-                android:src="@drawable/ic_person"
-                app:tint="#3B1F14" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Perfil"
-                android:textColor="#3B1F14"
-                android:textSize="12sp" />
-        </LinearLayout>
-    </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

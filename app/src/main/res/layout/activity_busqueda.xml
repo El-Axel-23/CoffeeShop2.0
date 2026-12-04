@@ -1,40 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#FFF6EC"
+    android:background="@color/fondo"
     tools:context=".Vista.javi.BusquedaActivity">
-    <!--  ENCABEZADO DE BUSQUEDA  -->
+
+    <!-- Encabezado de búsqueda -->
     <LinearLayout
         android:id="@+id/headerBusqueda"
-        android:layout_width="match_parent"
-        android:layout_height="52dp"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:paddingHorizontal="12dp"
+        android:paddingVertical="8dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
-        <!--  REGRESAR  -->
+
+        <!-- Regresar -->
         <ImageButton
             android:id="@+id/btnRegresar"
-            android:layout_width="28dp"
-            android:layout_height="28dp"
-            android:background="@android:color/transparent"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="Regresar"
-            android:padding="4dp"
+            android:padding="12dp"
             android:src="@drawable/ic_arrow_back"
-            app:tint="#3B1F14" />
-        <!--  BARRA DE BUSQUEDA  -->
+            app:tint="@color/cafe" />
+
+        <!-- Buscador -->
         <com.google.android.material.card.MaterialCardView
             android:layout_width="0dp"
-            android:layout_height="36dp"
-            android:layout_marginStart="10dp"
+            android:layout_height="52dp"
+            android:layout_marginStart="6dp"
             android:layout_weight="1"
-            app:cardBackgroundColor="#F7E9DA"
-            app:cardCornerRadius="12dp"
+            app:cardBackgroundColor="@color/tarjeta"
+            app:cardCornerRadius="16dp"
             app:cardElevation="0dp"
-            app:strokeColor="#5A3A2A"
+            app:strokeColor="@color/linea"
             app:strokeWidth="1dp">
 
             <LinearLayout
@@ -42,93 +49,259 @@
                 android:layout_height="match_parent"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
-                android:paddingHorizontal="8dp">
+                android:paddingStart="12dp">
 
                 <ImageView
-                    android:layout_width="17dp"
-                    android:layout_height="17dp"
-                    android:contentDescription="Buscar"
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:contentDescription="@null"
                     android:src="@drawable/ic_search"
-                    app:tint="#3B1F14" />
+                    app:tint="@color/cafe" />
 
                 <EditText
                     android:id="@+id/etBuscarProducto"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
-                    android:layout_marginStart="7dp"
+                    android:layout_marginStart="10dp"
                     android:layout_weight="1"
                     android:background="@null"
                     android:hint="Buscar productos..."
                     android:imeOptions="actionSearch"
                     android:importantForAutofill="no"
                     android:inputType="text"
+                    android:maxLength="60"
                     android:singleLine="true"
-                    android:textColor="#3B1F14"
-                    android:textColorHint="#7B6255"
-                    android:textSize="12sp" />
-                <!--  BORRAR (solo se ve cuando hay texto)  -->
+                    android:textColor="@color/cafe"
+                    android:textColorHint="@color/gris"
+                    android:textSize="16sp" />
+
+                <!-- Limpiar búsqueda -->
                 <ImageButton
                     android:id="@+id/btnLimpiarBusqueda"
-                    android:layout_width="22dp"
-                    android:layout_height="22dp"
-                    android:background="@android:color/transparent"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
                     android:contentDescription="Borrar búsqueda"
-                    android:padding="4dp"
+                    android:padding="14dp"
                     android:src="@drawable/ic_close"
                     android:visibility="gone"
-                    app:tint="#3B1F14" />
+                    app:tint="@color/cafe" />
+
             </LinearLayout>
+
         </com.google.android.material.card.MaterialCardView>
+
     </LinearLayout>
-    <!--  CONTENIDO  -->
-    <ScrollView
-        android:layout_width="match_parent"
+
+    <!-- Contenido de búsqueda -->
+    <FrameLayout
+        android:layout_width="0dp"
         android:layout_height="0dp"
-        android:fillViewport="true"
-        android:scrollbars="none"
         app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/headerBusqueda">
 
+        <!-- Búsquedas recientes y populares -->
+        <androidx.core.widget.NestedScrollView
+            android:id="@+id/layoutSugerencias"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fillViewport="true"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <!-- Búsquedas recientes -->
+                <LinearLayout
+                    android:id="@+id/layoutRecientes"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Búsquedas recientes"
+                        android:textColor="@color/cafe"
+                        android:textSize="18sp"
+                        android:textStyle="bold" />
+
+                    <LinearLayout
+                        android:id="@+id/contenedorRecientes"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:orientation="vertical" />
+
+                    <TextView
+                        android:id="@+id/txtSinRecientes"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="Todavía no tienes búsquedas recientes."
+                        android:textColor="@color/gris"
+                        android:textSize="14sp"
+                        android:visibility="gone" />
+
+                </LinearLayout>
+
+                <!-- Búsquedas populares -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="24dp"
+                    android:text="Búsquedas populares"
+                    android:textColor="@color/cafe"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+
+                <com.google.android.material.chip.ChipGroup
+                    android:id="@+id/chipGroupPopulares"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    app:chipSpacingHorizontal="8dp"
+                    app:chipSpacingVertical="8dp"
+                    app:singleLine="false"
+                    app:singleSelection="false" />
+
+                <TextView
+                    android:id="@+id/txtSinPopulares"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="Todavía no hay búsquedas populares."
+                    android:textColor="@color/gris"
+                    android:textSize="14sp"
+                    android:visibility="gone" />
+
+            </LinearLayout>
+
+        </androidx.core.widget.NestedScrollView>
+
+        <!-- Resultados de búsqueda -->
         <LinearLayout
+            android:id="@+id/layoutResultados"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/txtCantidadResultados"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingHorizontal="16dp"
+                android:paddingVertical="12dp"
+                android:textColor="@color/cafe"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                tools:text="Resultados (4)" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvResultadosBusqueda"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:clipToPadding="false"
+                android:paddingHorizontal="6dp"
+                android:paddingBottom="16dp"
+                tools:listitem="@layout/item_producto" />
+
+        </LinearLayout>
+
+        <!-- Indicador de carga -->
+        <ProgressBar
+            android:id="@+id/progresoBusqueda"
+            android:layout_width="42dp"
+            android:layout_height="42dp"
+            android:layout_gravity="center"
+            android:indeterminateTint="@color/cafe"
+            android:visibility="gone" />
+
+        <!-- Sin resultados -->
+        <ScrollView
+            android:id="@+id/layoutSinResultados"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fillViewport="true"
+            android:scrollbars="none"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:padding="24dp">
+
+                <ImageView
+                    android:layout_width="64dp"
+                    android:layout_height="64dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_search"
+                    app:tint="@color/cafe" />
+
+                <TextView
+                    android:id="@+id/txtSinResultados"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="18dp"
+                    android:gravity="center"
+                    android:text="No encontramos productos"
+                    android:textColor="@color/cafe"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/txtDescripcionSinResultados"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:gravity="center"
+                    android:text="Prueba con otra palabra o explora el menú."
+                    android:textColor="@color/gris"
+                    android:textSize="15sp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnVerMenuBusqueda"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="24dp"
+                    android:minHeight="48dp"
+                    android:text="Ver menú"
+                    android:textAllCaps="false"
+                    android:textColor="@color/white"
+                    android:textSize="16sp"
+                    app:backgroundTint="@color/cafe"
+                    app:cornerRadius="16dp" />
+
+            </LinearLayout>
+
+        </ScrollView>
+
+        <!-- Error de conexión -->
+        <TextView
+            android:id="@+id/txtErrorBusqueda"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:paddingHorizontal="12dp"
-            android:paddingTop="10dp"
-            android:paddingBottom="20dp">
-            <!--  BUSQUEDAS RECIENTES  -->
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Búsquedas recientes"
-                android:textColor="#3B1F14"
-                android:textSize="11sp"
-                android:textStyle="bold" />
-            <!--  HISTORIAL (las filas vienen de la BD)  -->
-            <LinearLayout
-                android:id="@+id/contenedorRecientes"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:orientation="vertical" />
-            <!--  POPULARES  -->
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="18dp"
-                android:text="Populares"
-                android:textColor="#3B1F14"
-                android:textSize="11sp"
-                android:textStyle="bold" />
-            <!--  Los chips vienen de la BD  -->
-            <com.google.android.material.chip.ChipGroup
-                android:id="@+id/chipGroupPopulares"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                app:chipSpacingHorizontal="5dp"
-                app:chipSpacingVertical="4dp"
-                app:singleSelection="false" />
-        </LinearLayout>
-    </ScrollView>
+            android:layout_gravity="center"
+            android:layout_margin="24dp"
+            android:background="?attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:minHeight="48dp"
+            android:padding="16dp"
+            android:textColor="@color/coffee_error"
+            android:textSize="15sp"
+            android:visibility="gone" />
+
+    </FrameLayout>
+
 </androidx.constraintlayout.widget.ConstraintLayout>

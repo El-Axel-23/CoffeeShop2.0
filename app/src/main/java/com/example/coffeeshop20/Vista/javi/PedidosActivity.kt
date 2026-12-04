@@ -1,5 +1,7 @@
 package com.example.coffeeshop20.Vista.javi
 
+import com.example.coffeeshop20.Modelo.MadisonModel.clsUsuarioSesionModelo
+import com.example.coffeeshop20.Vista.MadisonView.clsAccesoVista
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
@@ -64,23 +66,17 @@ class PedidosActivity : AppCompatActivity() {
     // Se recarga cada vez que la pantalla vuelve a verse (así el estado del pedido siempre está al día)
     override fun onResume() {
         super.onResume()
+        if (!clsUsuarioSesionModelo.sesionActiva()) {
+            finish(); return
+        }
         presenter.cargarPedidos()
     }
 
     private fun configurarListeners() {
+        clsAccesoVista.conectarBarra(this)
         findViewById<ImageButton>(R.id.btnRegresar).setOnClickListener { finish() }
 
         // Barra inferior (Perfil es la pestaña activa porque Mis pedidos se abre desde ahí)
-        findViewById<View>(R.id.navInicio).setOnClickListener { proximamente("Inicio") }
-        findViewById<View>(R.id.navMenu).setOnClickListener { irAMenu() }
-        findViewById<View>(R.id.navCarrito).setOnClickListener { startActivity(
-            Intent(
-                this,
-                CarritoActivity::class.java
-            )
-        ) }
-        findViewById<View>(R.id.navFavoritos).setOnClickListener { proximamente("Favoritos") }
-        findViewById<View>(R.id.navPerfil).setOnClickListener { /* ya estás en Perfil */ }
     }
 
     // Regresa al menú que ya estaba abierto (o lo abre si no estaba)
@@ -90,9 +86,6 @@ class PedidosActivity : AppCompatActivity() {
         startActivity(intent)
     }
 
-    private fun proximamente(pantalla: String) {
-        Toast.makeText(this, pantalla + ": próximamente", Toast.LENGTH_SHORT).show()
-    }
 
     // ---------- Métodos que llama el presentador ----------
     fun mostrarPedidos(pedidos: List<dataPedido>) {

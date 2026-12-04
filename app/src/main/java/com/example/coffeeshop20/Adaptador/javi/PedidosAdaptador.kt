@@ -22,36 +22,64 @@ class PedidosAdaptador(
         val estadoPedido: MaterialCardView = itemView.findViewById(R.id.estadoPedido)
         val tvEstadoPedido: TextView = itemView.findViewById(R.id.tvEstadoPedido)
     }
+
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): PedidoViewHolder {
         val view = LayoutInflater.from(parent.context)
             .inflate(R.layout.item_pedido, parent, false)
         return PedidoViewHolder(view)
     }
+
     override fun onBindViewHolder(holder: PedidoViewHolder, position: Int) {
         val pedido = listaPedidos[position]
         val contexto = holder.itemView.context
 
-        holder.tvNumeroPedido.text = contexto.getString(R.string.pedido_titulo, pedido.idPedido, pedido.fecha)
+        holder.tvNumeroPedido.text =
+            contexto.getString(R.string.pedido_titulo, pedido.idPedido, pedido.fecha)
         holder.tvProductosPedido.text = pedido.resumen
-        holder.tvProductosPedido.visibility = if (pedido.resumen.isEmpty()) View.GONE else View.VISIBLE
-        holder.tvTotalPedido.text = contexto.getString(R.string.pedido_total, Formato.precio(pedido.total))
+        holder.tvProductosPedido.visibility =
+            if (pedido.resumen.isEmpty()) View.GONE else View.VISIBLE
+        holder.tvTotalPedido.text =
+            contexto.getString(R.string.pedido_total, Formato.precio(pedido.total))
 
         holder.tvEstadoPedido.setText(textoEstado(pedido.estado))
         if (estaFinalizado(pedido.estado)) {
-            holder.estadoPedido.setCardBackgroundColor(ContextCompat.getColor(contexto, R.color.pedido_estado_fin_fondo))
-            holder.tvEstadoPedido.setTextColor(ContextCompat.getColor(contexto, R.color.pedido_estado_fin_texto))
+            holder.estadoPedido.setCardBackgroundColor(
+                ContextCompat.getColor(
+                    contexto,
+                    R.color.pedido_estado_fin_fondo
+                )
+            )
+            holder.tvEstadoPedido.setTextColor(
+                ContextCompat.getColor(
+                    contexto,
+                    R.color.pedido_estado_fin_texto
+                )
+            )
         } else {
-            holder.estadoPedido.setCardBackgroundColor(ContextCompat.getColor(contexto, R.color.pedido_estado_activo_fondo))
-            holder.tvEstadoPedido.setTextColor(ContextCompat.getColor(contexto, R.color.pedido_estado_activo_texto))
+            holder.estadoPedido.setCardBackgroundColor(
+                ContextCompat.getColor(
+                    contexto,
+                    R.color.pedido_estado_activo_fondo
+                )
+            )
+            holder.tvEstadoPedido.setTextColor(
+                ContextCompat.getColor(
+                    contexto,
+                    R.color.pedido_estado_activo_texto
+                )
+            )
         }
     }
+
     override fun getItemCount(): Int {
         return listaPedidos.size
     }
+
     fun actualizarLista(nuevaLista: List<dataPedido>) {
         listaPedidos = nuevaLista
         notifyDataSetChanged()
     }
+
     private fun textoEstado(estado: String): Int {
         return when (estado) {
             "pendiente" -> R.string.estado_pendiente
@@ -63,6 +91,7 @@ class PedidosAdaptador(
             else -> R.string.estado_pendiente
         }
     }
+
     private fun estaFinalizado(estado: String): Boolean {
         return estado == "entregado" || estado == "cancelado"
     }

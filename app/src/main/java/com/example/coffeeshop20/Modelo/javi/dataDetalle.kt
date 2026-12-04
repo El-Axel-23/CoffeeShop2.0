@@ -10,6 +10,7 @@ data class dataOpcion(
     val nombre: String,
     @SerialName("precio_extra") val precioExtra: Double = 0.0
 )
+
 @Serializable
 data class dataProductoDetalle(
     @SerialName("id_producto") val idProducto: Int,

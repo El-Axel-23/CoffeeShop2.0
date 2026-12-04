@@ -1,12 +1,16 @@
 package com.example.coffeeshop20.Modelo.AxelModels
 
+import kotlinx.serialization.Serializable
+
+@Serializable
 data class Usuario(
     val id_usuario: Int,
     val nombre_completo: String,
     val correo: String,
-    val telefono: String
+    val telefono: String? = null
 )
 
+@Serializable
 data class Cafeteria(
     val nombre: String,
     val direccion: String,
@@ -19,12 +23,10 @@ data class Cafeteria(
     val hora_cierre: String
 )
 
-data class PreguntaFrecuente(
-    val id_pregunta: Int,
-    val pregunta: String,
-    val respuesta: String
-)
+@Serializable
+data class PreguntaFrecuente(val id_pregunta: Int, val pregunta: String, val respuesta: String)
 
+@Serializable
 data class Direccion(
     val id_direccion: Int,
     val alias: String,

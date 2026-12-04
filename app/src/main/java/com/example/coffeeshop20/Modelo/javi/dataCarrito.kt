@@ -13,6 +13,7 @@ data class dataCarritoItem(
     val opciones: String = "",
     @SerialName("precio_total") val precioTotal: Double
 )
+
 //todo de la pantalla carrito
 @Serializable
 data class dataCarritoDetalle(
@@ -22,6 +23,7 @@ data class dataCarritoDetalle(
     val impuestos: Double = 0.0,
     val total: Double = 0.0
 )
+
 @Serializable
 data class dataPedidoCreado(
     @SerialName("id_pedido") val idPedido: Int,

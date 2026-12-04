@@ -2,80 +2,91 @@ package com.example.coffeeshop20.Vista.YeseniaActivity
 
 import android.content.Intent
 import android.os.Bundle
-import android.view.View
-import android.view.inputmethod.EditorInfo
-import android.widget.EditText
-import android.widget.ImageButton
-import android.widget.Toast
+import androidx.activity.result.ActivityResult
+import androidx.activity.result.ActivityResultCallback
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.widget.doOnTextChanged
-import com.example.coffeeshop20.Modelo.YeseniaModelo.ProductoItem
 import com.example.coffeeshop20.Presentador.YeseniaPresenter.BuscarPresenter
-import com.example.coffeeshop20.R
-import com.example.coffeeshop20.Redes.RetrofitCliente
+import com.example.coffeeshop20.Vista.javi.BusquedaActivity
+import com.example.coffeeshop20.Vista.javi.MenuActivity
 
 class BuscarActivity : AppCompatActivity() {
 
     private lateinit var presenter: BuscarPresenter
-    private lateinit var etBuscarProducto: EditText
-    private lateinit var btnLimpiarBusqueda: ImageButton
-    private lateinit var btnRegresar: ImageButton
 
-    private val idUsuarioActual: Int = 1
+    // Recibir el resultado del buscador compartido
+    private val lanzadorBusqueda = registerForActivityResult(
+        ActivityResultContracts.StartActivityForResult(),
+        object : ActivityResultCallback<ActivityResult> {
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_busqueda)
+            override fun onActivityResult(resultado: ActivityResult) {
 
-        presenter = BuscarPresenter(
-            vista = this,
-            apiService = RetrofitCliente.apiService
-        )
+                if (resultado.resultCode == RESULT_OK) {
 
-        etBuscarProducto = findViewById(R.id.etBuscarProducto)
-        btnLimpiarBusqueda = findViewById(R.id.btnLimpiarBusqueda)
-        btnRegresar = findViewById(R.id.btnRegresar)
+                    val termino = resultado.data
+                        ?.getStringExtra(BusquedaActivity.EXTRA_TERMINO)
+                        .orEmpty()
 
-        configurarListeners()
-    }
+                    abrirMenu(termino)
 
-    private fun configurarListeners() {
-        btnRegresar.setOnClickListener {
-            finish()
-        }
-
-        etBuscarProducto.doOnTextChanged { texto, _, _, _ ->
-            btnLimpiarBusqueda.visibility = if (texto.isNullOrEmpty()) View.GONE else View.VISIBLE
-        }
-
-        btnLimpiarBusqueda.setOnClickListener {
-            etBuscarProducto.text.clear()
-        }
-
-        etBuscarProducto.setOnEditorActionListener { _, actionId, _ ->
-            if (actionId == EditorInfo.IME_ACTION_SEARCH || actionId == EditorInfo.IME_ACTION_DONE) {
-                val termino = etBuscarProducto.text.toString().trim()
-                if (termino.isEmpty()) {
-                    mostrarMensaje("Escribe un producto para buscar")
                 } else {
-                    presenter.buscar(termino, idUsuarioActual)
+
+                    finish()
                 }
-                true
-            } else {
-                false
             }
         }
-    }
+    )
 
-    fun mostrarResultados(resultados: List<ProductoItem>) {
-        if (resultados.isEmpty()) {
-            startActivity(Intent(this, Sin_ResultadosActivity::class.java))
-        } else {
-            mostrarMensaje("Resultados encontrados: ${resultados.size}")
+    override fun onCreate(savedInstanceState: Bundle?) {
+
+        super.onCreate(savedInstanceState)
+
+        presenter = BuscarPresenter(this)
+
+        if (savedInstanceState == null) {
+
+            val termino = intent.getStringExtra(
+                BusquedaActivity.EXTRA_TERMINO
+            ).orEmpty()
+
+            presenter.buscar(termino)
         }
     }
 
-    fun mostrarMensaje(mensaje: String) {
-        Toast.makeText(this, mensaje, Toast.LENGTH_SHORT).show()
+    // Abrir el buscador compartido
+    fun abrirBuscador(termino: String) {
+
+        val intent = Intent(
+            this,
+            BusquedaActivity::class.java
+        )
+
+        intent.putExtra(
+            BusquedaActivity.EXTRA_TERMINO,
+            termino
+        )
+
+        lanzadorBusqueda.launch(intent)
+    }
+
+    // Mostrar la búsqueda confirmada en Menú
+    private fun abrirMenu(termino: String) {
+
+        val intent = Intent(
+            this,
+            MenuActivity::class.java
+        )
+
+        intent.putExtra(
+            BusquedaActivity.EXTRA_TERMINO,
+            termino
+        )
+
+        intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or
+                Intent.FLAG_ACTIVITY_SINGLE_TOP
+
+        startActivity(intent)
+
+        finish()
     }
 }

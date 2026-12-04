@@ -1,7 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.CoffeeShop20" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your dark theme here. -->
-        <!-- <item name="colorPrimary">@color/my_dark_primary</item> -->
+
+    <style name="Base.Theme.CoffeeShop20"
+        parent="Theme.Material3.Light.NoActionBar">
+
+        <item name="colorPrimary">@color/cafe</item>
+        <item name="colorOnPrimary">@color/white</item>
+
+        <item name="colorSecondaryContainer">@color/nav_activo</item>
+        <item name="colorOnSecondaryContainer">@color/cafe</item>
+
+        <item name="colorSurface">@color/fondo</item>
+        <item name="colorOnSurface">@color/cafe</item>
+
+        <item name="android:windowBackground">@color/fondo</item>
+
+        <item name="android:forceDarkAllowed"
+            tools:targetApi="29">false</item>
+
     </style>
+
 </resources>

@@ -1,5 +1,6 @@
 package com.example.coffeeshop20.Vista.javi
 
+import com.example.coffeeshop20.Vista.YeseniaActivity.InicioActivity
 import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -20,6 +21,7 @@ class PedidoConfirmadoActivity : AppCompatActivity() {
         const val EXTRA_TOTAL = "total"
         const val EXTRA_LINEAS = "lineas"
     }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -51,7 +53,7 @@ class PedidoConfirmadoActivity : AppCompatActivity() {
 
         findViewById<View>(R.id.btnVolverInicio).setOnClickListener {
             // Cuando exista la pantalla de Inicio, cambia MenuActivity por ella
-            val intentInicio = Intent(this, MenuActivity::class.java)
+            val intentInicio = Intent(this, InicioActivity::class.java)
             intentInicio.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
             startActivity(intentInicio)
             finish()

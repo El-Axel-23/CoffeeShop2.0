@@ -6,18 +6,18 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#FFF9F2"
+    android:background="@color/fondo"
     tools:context=".Vista.MadisonView.favoritos">
 
-    <!-- Barra superior -->
+    <!-- Encabezado -->
     <LinearLayout
         android:id="@+id/barraSuperior"
         android:layout_width="0dp"
-        android:layout_height="65dp"
+        android:layout_height="wrap_content"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingStart="14dp"
-        android:paddingEnd="18dp"
+        android:paddingHorizontal="12dp"
+        android:paddingVertical="8dp"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
@@ -26,28 +26,26 @@
             android:id="@+id/btnRegresarFavoritos"
             android:layout_width="48dp"
             android:layout_height="48dp"
+            android:padding="12dp"
             android:gravity="center"
-            android:text="@string/m_fav_flecha"
-            android:textSize="27sp"
-            android:textColor="#422018"
+            android:drawableStart="@drawable/ic_arrow_back"
+            android:drawableTint="@color/cafe"
             android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/m_reg_volver"
             android:clickable="true"
-            android:focusable="true"
-            android:contentDescription="@string/m_reg_volver"/>
+            android:focusable="true"/>
 
         <TextView
             android:id="@+id/txtTituloFavoritos"
-            android:layout_width="wrap_content"
+            style="@style/CoffeeTitulo"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="2dp"
-            android:text="@string/m_fav_titulo"
-            android:textColor="#422018"
-            android:textSize="20sp"
-            android:textStyle="bold"/>
+            android:layout_weight="1"
+            android:text="@string/m_fav_titulo"/>
 
     </LinearLayout>
 
-    <!-- Contenido principal -->
+    <!-- Contenido -->
     <FrameLayout
         android:id="@+id/contenedorFavoritos"
         android:layout_width="0dp"
@@ -57,81 +55,86 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
-        <!-- Lista de favoritos -->
+        <!-- Lista -->
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/rvFavoritos"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:padding="14dp"
+            android:padding="16dp"
             android:clipToPadding="false"
             android:visibility="gone"
             tools:listitem="@layout/item_favorito"/>
 
-        <!-- Pantalla sin favoritos -->
-        <LinearLayout
-            android:id="@+id/layoutSinFavoritos"
+        <!-- Favoritos vacíos -->
+        <ScrollView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
-            android:orientation="vertical"
-            android:gravity="center"
-            android:paddingStart="14dp"
-            android:paddingEnd="14dp"
-            android:translationY="-20dp"
-            android:visibility="gone"
-            tools:visibility="visible">
+            android:scrollbars="none">
 
-            <FrameLayout
-                android:layout_width="96dp"
-                android:layout_height="96dp"
-                android:background="@drawable/m_fav_bg_circulo">
-
-                <ImageView
-                    android:layout_width="48dp"
-                    android:layout_height="48dp"
-                    android:layout_gravity="center"
-                    android:src="@drawable/m_fav_ic_corazon"
-                    android:contentDescription="@string/m_fav_icono_corazon"/>
-
-            </FrameLayout>
-
-            <TextView
-                android:id="@+id/txtSinFavoritos"
+            <LinearLayout
+                android:id="@+id/layoutSinFavoritos"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="19dp"
+                android:orientation="vertical"
                 android:gravity="center"
-                android:text="@string/m_fav_sin_favoritos"
-                android:textColor="#422018"
-                android:textSize="17sp"
-                android:textStyle="bold"/>
+                android:padding="24dp"
+                android:visibility="gone"
+                tools:visibility="visible">
 
-            <TextView
-                android:id="@+id/txtDescripcionFavoritos"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="23dp"
-                android:gravity="center"
-                android:lineSpacingExtra="3dp"
-                android:text="@string/m_fav_descripcion"
-                android:textColor="#58382E"
-                android:textSize="14sp"/>
+                <FrameLayout
+                    android:layout_width="96dp"
+                    android:layout_height="96dp"
+                    android:background="@drawable/m_fav_bg_circulo">
 
-            <androidx.appcompat.widget.AppCompatButton
-                android:id="@+id/btnVerMenu"
-                android:layout_width="match_parent"
-                android:layout_height="50dp"
-                android:layout_marginTop="21dp"
-                android:background="@drawable/m_login_bg_boton"
-                android:backgroundTint="@null"
-                app:backgroundTint="@null"
-                android:text="@string/m_fav_ver_menu"
-                android:textAllCaps="false"
-                android:textColor="#FFFFFF"
-                android:textSize="13sp"
-                android:textStyle="bold"/>
+                    <ImageView
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:layout_gravity="center"
+                        android:src="@drawable/ic_favorite_border"
+                        android:contentDescription="@string/m_fav_icono_corazon"
+                        app:tint="@color/cafe"/>
 
-        </LinearLayout>
+                </FrameLayout>
+
+                <TextView
+                    android:id="@+id/txtSinFavoritos"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:gravity="center"
+                    android:text="@string/m_fav_sin_favoritos"
+                    android:textColor="@color/cafe"
+                    android:textSize="18sp"
+                    android:textStyle="bold"/>
+
+                <TextView
+                    android:id="@+id/txtDescripcionFavoritos"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:gravity="center"
+                    android:text="@string/m_fav_descripcion"
+                    android:textColor="@color/gris"
+                    android:textSize="14sp"/>
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btnVerMenu"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="48dp"
+                    android:layout_marginTop="24dp"
+                    android:background="@drawable/m_login_bg_boton"
+                    android:backgroundTint="@color/cafe"
+                    android:text="@string/m_fav_ver_menu"
+                    android:textColor="@color/white"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:textAllCaps="false"/>
+
+            </LinearLayout>
+
+        </ScrollView>
 
         <!-- Indicador de carga -->
         <ProgressBar
@@ -139,7 +142,7 @@
             android:layout_width="40dp"
             android:layout_height="40dp"
             android:layout_gravity="center"
-            android:indeterminateTint="#8B4513"
+            android:indeterminateTint="@color/cafe"
             android:visibility="gone"/>
 
         <!-- Mensaje de error -->
@@ -150,7 +153,7 @@
             android:layout_gravity="center"
             android:gravity="center"
             android:padding="24dp"
-            android:textColor="#8B4513"
+            android:textColor="@color/coffee_error"
             android:textSize="15sp"
             android:clickable="true"
             android:focusable="true"
@@ -158,159 +161,14 @@
 
     </FrameLayout>
 
-    <!-- Barra de navegación -->
-    <LinearLayout
+    <!-- Navegación compartida -->
+    <include
         android:id="@+id/barraNavegacion"
+        layout="@layout/barra_inferior"
         android:layout_width="0dp"
-        android:layout_height="80dp"
-        android:background="#F5E5D5"
-        android:orientation="horizontal"
-        android:gravity="center_vertical"
-        android:paddingStart="5dp"
-        android:paddingEnd="5dp"
+        android:layout_height="wrap_content"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
-
-        <!-- Inicio -->
-        <LinearLayout
-            android:id="@+id/navInicio"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:orientation="vertical"
-            android:gravity="center"
-            android:clickable="true"
-            android:focusable="true">
-
-            <ImageView
-                android:layout_width="25dp"
-                android:layout_height="36dp"
-                android:src="@drawable/m_fav_ic_inicio"
-                android:contentDescription="@string/m_fav_nav_inicio"/>
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/m_fav_nav_inicio"
-                android:textSize="12sp"
-                android:textColor="#422018"/>
-
-        </LinearLayout>
-
-        <!-- Menú -->
-        <LinearLayout
-            android:id="@+id/navMenu"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:orientation="vertical"
-            android:gravity="center"
-            android:clickable="true"
-            android:focusable="true">
-
-            <ImageView
-                android:layout_width="25dp"
-                android:layout_height="36dp"
-                android:src="@drawable/m_fav_ic_menu"
-                android:contentDescription="@string/m_fav_nav_menu"/>
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/m_fav_nav_menu"
-                android:textSize="12sp"
-                android:textColor="#422018"/>
-
-        </LinearLayout>
-
-        <!-- Carrito -->
-        <LinearLayout
-            android:id="@+id/navCarrito"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:orientation="vertical"
-            android:gravity="center"
-            android:clickable="true"
-            android:focusable="true">
-
-            <ImageView
-                android:layout_width="25dp"
-                android:layout_height="36dp"
-                android:src="@drawable/m_fav_ic_carrito"
-                android:contentDescription="@string/m_fav_nav_carrito"/>
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/m_fav_nav_carrito"
-                android:textSize="12sp"
-                android:textColor="#422018"/>
-
-        </LinearLayout>
-
-        <!-- Favoritos -->
-        <LinearLayout
-            android:id="@+id/navFavoritos"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:orientation="vertical"
-            android:gravity="center"
-            android:clickable="true"
-            android:focusable="true">
-
-            <FrameLayout
-                android:layout_width="54dp"
-                android:layout_height="36dp"
-                android:background="@drawable/m_fav_bg_nav_activo">
-
-                <ImageView
-                    android:layout_width="25dp"
-                    android:layout_height="25dp"
-                    android:layout_gravity="center"
-                    android:src="@drawable/m_fav_ic_corazon"
-                    android:contentDescription="@string/m_fav_nav_favoritos"/>
-
-            </FrameLayout>
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/m_fav_nav_favoritos"
-                android:textSize="12sp"
-                android:textStyle="bold"
-                android:textColor="#422018"/>
-
-        </LinearLayout>
-
-        <!-- Perfil -->
-        <LinearLayout
-            android:id="@+id/navPerfil"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:orientation="vertical"
-            android:gravity="center"
-            android:clickable="true"
-            android:focusable="true">
-
-            <ImageView
-                android:layout_width="25dp"
-                android:layout_height="36dp"
-                android:src="@drawable/m_fav_ic_perfil"
-                android:contentDescription="@string/m_fav_nav_perfil"/>
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/m_fav_nav_perfil"
-                android:textSize="12sp"
-                android:textColor="#422018"/>
-
-        </LinearLayout>
-
-    </LinearLayout>
+        app:layout_constraintEnd_toEndOf="parent"/>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

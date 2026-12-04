@@ -3,123 +3,114 @@ package com.example.coffeeshop20.Modelo.MadisonModel
 import com.example.coffeeshop20.Redes.RetrofitCliente
 import kotlinx.serialization.json.Json
 import retrofit2.Call
-import retrofit2.Callback
 import retrofit2.Response
 
 class clsLoginModelo {
-
-    private var peticion: Call<clsRespuestaLoginModelo>? = null
-
-    private val json = Json {
-        ignoreUnknownKeys = true
-    }
-
+    private val api = RetrofitCliente.apiService
+    private var peticion: Call<*>? = null
     interface RespuestaLogin {
-
         fun loginCorrecto(respuesta: clsRespuestaLoginModelo)
-
         fun loginIncorrecto(mensaje: String)
     }
-
-    // Enviar los datos a la API
-    fun iniciarSesion(
-        correo: String,
-        contrasena: String,
-        respuestaLogin: RespuestaLogin
-    ) {
-
-        val datos = clsDatosLoginModelo(
-            correo,
-            contrasena
+    interface RespuestaNonce {
+        fun nonceCorrecto(nonce: String)
+        fun nonceIncorrecto(mensaje: String)
+    }
+    interface RespuestaTerminos {
+        fun solicitarTerminos(perfil: clsPerfilGoogleModelo)
+    }
+    // Inicio de sesión tradicional
+    fun iniciarSesion(correo: String, contrasena: String, respuestaLogin: RespuestaLogin) {
+        enviar(
+            api.iniciarSesion(
+                clsDatosLoginModelo(correo, contrasena)
+            ),
+            respuestaLogin
         )
-
-        val llamada = RetrofitCliente.apiService.iniciarSesion(datos)
-
+    }
+    // Iniciar sesión o completar perfil con Google
+    fun iniciarGoogle(
+        datos: clsGoogleModelo,
+        respuestaLogin: RespuestaLogin,
+        respuestaTerminos: RespuestaTerminos? = null
+    ) {
+        enviar(
+            api.iniciarGoogle(datos),
+            respuestaLogin,
+            respuestaTerminos
+        )
+    }
+    // Procesar autenticación
+    private fun enviar(
+        llamada: Call<clsRespuestaLoginModelo>,
+        respuestaLogin: RespuestaLogin,
+        respuestaTerminos: RespuestaTerminos? = null
+    ) {
+        cancelarPeticion()
         peticion = llamada
-
-        llamada.enqueue(object : Callback<clsRespuestaLoginModelo> {
-
-            override fun onResponse(
-                call: Call<clsRespuestaLoginModelo>,
-                response: Response<clsRespuestaLoginModelo>
-            ) {
-
-                if (call.isCanceled) {
-                    return
+        ejecutarPeticion(llamada, object : RespuestaPeticion<clsUsuarioLoginModelo> {
+                override fun correcta(datos: clsRespuestaLoginModelo) {
+                    peticion = null
+                    respuestaLogin.loginCorrecto(datos)
                 }
-
-                // Verificar la respuesta
-                if (response.isSuccessful) {
-
-                    val respuesta = response.body()
-
-                    if (respuesta != null) {
-
-                        if (respuesta.status && respuesta.data != null) {
-
-                            respuestaLogin.loginCorrecto(respuesta)
-
-                        } else {
-
-                            respuestaLogin.loginIncorrecto(
-                                respuesta.message
-                            )
-                        }
-
-                    } else {
-
-                        respuestaLogin.loginIncorrecto(
-                            "No se recibió una respuesta válida."
-                        )
-                    }
-
-                } else {
-
-                    var mensaje = "No fue posible iniciar sesión."
-
-                    // Obtener el mensaje de error
-                    try {
-
-                        val error = response.errorBody()?.string()
-
-                        if (error != null) {
-
-                            val respuestaError = json.decodeFromString(
-                                clsRespuestaLoginModelo.serializer(),
-                                error
-                            )
-
-                            mensaje = respuestaError.message
-                        }
-
-                    } catch (e: Exception) {
-
-                        mensaje = "Error del servidor."
-                    }
-
+                override fun incorrecta(mensaje: String, codigo: Int) {
+                    peticion = null
                     respuestaLogin.loginIncorrecto(mensaje)
                 }
-            }
-
-            // Error de conexión
-            override fun onFailure(
-                call: Call<clsRespuestaLoginModelo>,
-                t: Throwable
-            ) {
-
-                if (!call.isCanceled) {
-
-                    respuestaLogin.loginIncorrecto(
-                        "No fue posible conectar con el servidor."
-                    )
+                // Recuperar datos personales pendientes
+                override fun pendiente(response: Response<clsRespuestaLoginModelo>): Boolean {
+                    if (response.code() != 428 || respuestaTerminos == null) {
+                        return false
+                    }
+                    peticion = null
+                    val perfil = try {
+                        val contenido = response.errorBody()?.string() ?: ""
+                        Json.decodeFromString(
+                            clsRespuestaModelo.serializer(
+                                clsPerfilGoogleModelo.serializer()
+                            ),
+                            contenido
+                        ).data
+                    } catch (e: Exception) {
+                        null
+                    }
+                    if (perfil == null) {
+                        respuestaLogin.loginIncorrecto("No fue posible obtener tus datos personales.")
+                    } else {
+                        respuestaTerminos.solicitarTerminos(perfil)
+                    }
+                    return true
                 }
-            }
-        })
+            },
+            requiereDatos = true
+        )
     }
-
-    // Cancelar la petición
+    // Solicitar código de seguridad de Google
+    fun solicitarNonceGoogle(respuestaNonce: RespuestaNonce) {
+        cancelarPeticion()
+        val llamada = api.solicitarNonceGoogle(clsSolicitudNonceModelo("nonce"))
+        peticion = llamada
+        ejecutarPeticion(llamada, object : RespuestaPeticion<clsNonceModelo> {
+                override fun correcta(datos: clsRespuestaNonceModelo) {
+                    peticion = null
+                    val nonce = datos.data?.nonce
+                    if (nonce.isNullOrBlank()) {
+                        respuestaNonce.nonceIncorrecto("No se recibió el código de seguridad.")
+                    } else {
+                        respuestaNonce.nonceCorrecto(nonce)
+                    }
+                }
+                override fun incorrecta(mensaje: String, codigo: Int) {
+                    peticion = null
+                    respuestaNonce.nonceIncorrecto(mensaje)
+                }
+            },
+            requiereDatos = true
+        )
+    }
+    // Cancelar petición activa
     fun cancelarPeticion() {
-
         peticion?.cancel()
+        peticion = null
     }
 }

@@ -29,7 +29,7 @@
             android:paddingTop="28dp"
             android:paddingBottom="16dp">
 
-            <!-- Logo de la cafetería -->
+            <!-- Logo -->
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="30dp"
@@ -51,7 +51,6 @@
                 android:textSize="24sp"
                 android:textStyle="bold"/>
 
-            <!-- Subtítulo -->
             <TextView
                 android:id="@+id/txtSubtitulo"
                 android:layout_width="match_parent"
@@ -137,7 +136,6 @@
                     app:layout_constraintEnd_toStartOf="@id/btnVerContrasena"
                     app:layout_constraintBottom_toBottomOf="parent"/>
 
-                <!-- Mostrar u ocultar contraseña -->
                 <androidx.appcompat.widget.AppCompatImageButton
                     android:id="@+id/btnVerContrasena"
                     android:layout_width="48dp"
@@ -167,7 +165,7 @@
                 android:clickable="true"
                 android:focusable="true"/>
 
-            <!-- Botón iniciar sesión -->
+            <!-- Iniciar sesión -->
             <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/btnIniciarSesion"
                 android:layout_width="match_parent"
@@ -247,35 +245,6 @@
 
             </FrameLayout>
 
-            <!-- Continuar con Apple -->
-            <FrameLayout
-                android:id="@+id/btnApple"
-                android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:layout_marginTop="10dp"
-                android:background="@drawable/m_login_bg_social"
-                android:clickable="true"
-                android:focusable="true"
-                android:contentDescription="@string/login_apple">
-
-                <ImageView
-                    android:layout_width="22dp"
-                    android:layout_height="22dp"
-                    android:layout_gravity="start|center_vertical"
-                    android:layout_marginStart="22dp"
-                    android:src="@drawable/m_login_ic_apple"
-                    android:contentDescription="@null"/>
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center"
-                    android:text="@string/login_apple"
-                    android:textColor="#422018"
-                    android:textSize="14sp"/>
-
-            </FrameLayout>
-
             <!-- Registrar una cuenta -->
             <LinearLayout
                 android:layout_width="match_parent"
@@ -306,6 +275,16 @@
                     android:focusable="true"/>
 
             </LinearLayout>
+
+            <!-- Continuar como invitado -->
+            <Button
+                android:id="@+id/btnInvitado"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:backgroundTint="@color/cafe"
+                android:textColor="@android:color/white"
+                android:text="Continuar como invitado"/>
 
         </LinearLayout>
 

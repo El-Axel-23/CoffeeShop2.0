@@ -1,304 +1,180 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app2="http://schemas.android.com/apk/res-auto"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#FFF6E9"
+    android:background="@color/fondo"
     tools:context=".Vista.YeseniaActivity.Sin_ResultadosActivity">
 
-    <!-- Barra superior de búsqueda -->
+    <!-- Encabezado de búsqueda -->
     <LinearLayout
         android:id="@+id/topSearchBar"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:gravity="center_vertical"
-        android:paddingStart="12dp"
-        android:paddingEnd="16dp"
-        android:paddingTop="14dp"
-        android:paddingBottom="10dp"
-        app2:layout_constraintTop_toTopOf="parent"
-        app2:layout_constraintStart_toStartOf="parent"
-        app2:layout_constraintEnd_toEndOf="parent">
+        android:paddingHorizontal="12dp"
+        android:paddingVertical="8dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
 
+        <!-- Regresar -->
         <ImageButton
             android:id="@+id/btnBack"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="Regresar"
+            android:padding="12dp"
             android:src="@drawable/ic_arrow_back"
-            app2:tint="#2C221E" />
+            app:tint="@color/cafe"/>
 
-        <LinearLayout
+        <!-- Buscador -->
+        <com.google.android.material.card.MaterialCardView
             android:id="@+id/searchBox"
             android:layout_width="0dp"
-            android:layout_height="46dp"
+            android:layout_height="52dp"
             android:layout_weight="1"
             android:layout_marginStart="6dp"
-            android:background="@drawable/bg_search_box"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:paddingStart="14dp"
-            android:paddingEnd="10dp">
+            android:clickable="true"
+            android:focusable="true"
+            app:cardBackgroundColor="@color/tarjeta"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="0dp"
+            app:strokeColor="@color/linea"
+            app:strokeWidth="1dp">
 
-            <ImageView
-                android:layout_width="20dp"
-                android:layout_height="20dp"
-                android:contentDescription="Buscar"
-                android:src="@drawable/ic_search"
-                app2:tint="#4A3E39" />
-
-            <EditText
-                android:id="@+id/etSearchQuery"
-                android:layout_width="0dp"
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:layout_marginStart="10dp"
-                android:layout_marginEnd="6dp"
-                android:background="@android:color/transparent"
-                android:hint="Buscar"
-                android:imeOptions="actionSearch"
-                android:inputType="text"
-                android:maxLines="1"
-                android:singleLine="true"
-                android:text="Chai"
-                android:textColor="#2C221E"
-                android:textColorHint="#8C7E77"
-                android:textSize="15sp" />
-
-            <ImageButton
-                android:id="@+id/btnClearQuery"
-                android:layout_width="28dp"
-                android:layout_height="28dp"
-                android:background="?attr/selectableItemBackgroundBorderless"
-                android:contentDescription="Limpiar búsqueda"
-                android:src="@drawable/ic_close"
-                app2:tint="#3B2314" />
-        </LinearLayout>
-    </LinearLayout>
-
-    <!-- Contenido central (Sin resultados) -->
-    <LinearLayout
-        android:id="@+id/emptyStateContainer"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:gravity="center_horizontal"
-        android:orientation="vertical"
-        android:paddingHorizontal="28dp"
-        app2:layout_constraintTop_toBottomOf="@id/topSearchBar"
-        app2:layout_constraintBottom_toTopOf="@id/bottomNavContainer"
-        app2:layout_constraintStart_toStartOf="parent"
-        app2:layout_constraintEnd_toEndOf="parent"
-        app2:layout_constraintVertical_bias="0.44">
-
-        <ImageView
-            android:id="@+id/ivEmptySearch"
-            android:layout_width="54dp"
-            android:layout_height="54dp"
-            android:contentDescription="Sin resultados"
-            android:src="@drawable/ic_search"
-            app2:tint="#3B2314" />
-
-        <TextView
-            android:id="@+id/tvNoResultsTitle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:gravity="center"
-            android:text="No encontramos 'Chai'"
-            android:textColor="#2C221E"
-            android:textSize="16sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:id="@+id/tvNoResultsSubtitle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:gravity="center"
-            android:lineSpacingExtra="2dp"
-            android:text="Prueba con otra palabra o explora el\nmenú"
-            android:textColor="#5C504A"
-            android:textSize="13.5sp" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnVerMenu"
-            android:layout_width="match_parent"
-            android:layout_height="48dp"
-            android:layout_marginTop="24dp"
-            android:letterSpacing="0.06"
-            android:text="VER MENÚ"
-            android:textColor="#FFFFFF"
-            android:textSize="13sp"
-            android:textStyle="bold"
-            app2:backgroundTint="#3B2314"
-            app2:cornerRadius="8dp" />
-    </LinearLayout>
-
-    <!-- Barra de navegación inferior -->
-    <LinearLayout
-        android:id="@+id/bottomNavContainer"
-        android:layout_width="0dp"
-        android:layout_height="68dp"
-        android:background="#F5E8D3"
-        android:elevation="4dp"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        app2:layout_constraintBottom_toBottomOf="parent"
-        app2:layout_constraintStart_toStartOf="parent"
-        app2:layout_constraintEnd_toEndOf="parent">
-
-        <!-- Inicio (activo) -->
-        <LinearLayout
-            android:id="@+id/navInicio"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:background="?attr/selectableItemBackground"
-            android:gravity="center"
-            android:orientation="vertical">
-
-            <ImageView
-                android:layout_width="22dp"
-                android:layout_height="22dp"
-                android:contentDescription="Inicio"
-                android:src="@drawable/ic_home"
-                app2:tint="#3B2314" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="3dp"
-                android:text="Inicio"
-                android:textColor="#3B2314"
-                android:textSize="11.5sp"
-                android:textStyle="bold" />
-        </LinearLayout>
-
-        <!-- Menú -->
-        <LinearLayout
-            android:id="@+id/navMenu"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:background="?attr/selectableItemBackground"
-            android:gravity="center"
-            android:orientation="vertical">
-
-            <ImageView
-                android:layout_width="22dp"
-                android:layout_height="22dp"
-                android:contentDescription="Menú"
-                android:src="@drawable/ic_coffee"
-                app2:tint="#5C504A" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="3dp"
-                android:text="Menú"
-                android:textColor="#5C504A"
-                android:textSize="11.5sp" />
-        </LinearLayout>
-
-        <!-- Carrito con badge -->
-        <LinearLayout
-            android:id="@+id/navCarrito"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:background="?attr/selectableItemBackground"
-            android:gravity="center"
-            android:orientation="vertical">
-
-            <FrameLayout
-                android:layout_width="32dp"
-                android:layout_height="24dp">
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingStart="12dp">
 
                 <ImageView
                     android:layout_width="22dp"
                     android:layout_height="22dp"
-                    android:layout_gravity="bottom|start"
-                    android:contentDescription="Carrito"
-                    android:src="@drawable/ic_shopping_cart"
-                    app2:tint="#5C504A" />
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_search"
+                    app:tint="@color/cafe"/>
 
-                <TextView
-                    android:id="@+id/tvCartBadge"
-                    android:layout_width="16dp"
-                    android:layout_height="16dp"
-                    android:layout_gravity="top|end"
-                    android:gravity="center"
-                    android:text="2"
-                    android:textColor="#FFFFFF"
-                    android:textSize="10sp"
-                    android:textStyle="bold" />
-            </FrameLayout>
+                <EditText
+                    android:id="@+id/etSearchQuery"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:layout_marginStart="10dp"
+                    android:background="@null"
+                    android:hint="Buscar productos..."
+                    android:inputType="none"
+                    android:focusable="false"
+                    android:cursorVisible="false"
+                    android:clickable="true"
+                    android:singleLine="true"
+                    android:textColor="@color/cafe"
+                    android:textColorHint="@color/gris"
+                    android:textSize="16sp"/>
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
-                android:text="Carrito"
-                android:textColor="#5C504A"
-                android:textSize="11.5sp" />
-        </LinearLayout>
+                <!-- Limpiar búsqueda -->
+                <ImageButton
+                    android:id="@+id/btnClearQuery"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="Limpiar búsqueda"
+                    android:padding="14dp"
+                    android:src="@drawable/ic_close"
+                    android:visibility="gone"
+                    app:tint="@color/cafe"/>
 
-        <!-- Favoritos -->
-        <LinearLayout
-            android:id="@+id/navFavoritos"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:background="?attr/selectableItemBackground"
-            android:gravity="center"
-            android:orientation="vertical">
+            </LinearLayout>
 
-            <ImageView
-                android:layout_width="22dp"
-                android:layout_height="22dp"
-                android:contentDescription="Favoritos"
-                android:src="@drawable/ic_favorite_border"
-                app2:tint="#5C504A" />
+        </com.google.android.material.card.MaterialCardView>
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="3dp"
-                android:text="Favoritos"
-                android:textColor="#5C504A"
-                android:textSize="11.5sp" />
-        </LinearLayout>
-
-        <!-- Perfil -->
-        <LinearLayout
-            android:id="@+id/navPerfil"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:background="?attr/selectableItemBackground"
-            android:gravity="center"
-            android:orientation="vertical">
-
-            <ImageView
-                android:layout_width="22dp"
-                android:layout_height="22dp"
-                android:contentDescription="Perfil"
-                android:src="@drawable/ic_person"
-                app2:tint="#5C504A" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="3dp"
-                android:text="Perfil"
-                android:textColor="#5C504A"
-                android:textSize="11.5sp" />
-        </LinearLayout>
     </LinearLayout>
+
+    <!-- Contenido central -->
+    <ScrollView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        android:scrollbars="none"
+        app:layout_constraintTop_toBottomOf="@id/topSearchBar"
+        app:layout_constraintBottom_toTopOf="@id/bottomNavContainer"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <LinearLayout
+            android:id="@+id/emptyStateContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:padding="24dp">
+
+            <!-- Icono -->
+            <ImageView
+                android:id="@+id/ivEmptySearch"
+                android:layout_width="64dp"
+                android:layout_height="64dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_search"
+                app:tint="@color/cafe"/>
+
+            <!-- Mensaje -->
+            <TextView
+                android:id="@+id/tvNoResultsTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:gravity="center"
+                android:text="No encontramos productos"
+                android:textColor="@color/cafe"
+                android:textSize="20sp"
+                android:textStyle="bold"/>
+
+            <!-- Descripción -->
+            <TextView
+                android:id="@+id/tvNoResultsSubtitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="center"
+                android:text="Prueba con otra palabra o explora el menú."
+                android:textColor="@color/gris"
+                android:textSize="15sp"/>
+
+            <!-- Ver menú -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnVerMenu"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:layout_marginTop="24dp"
+                android:text="Ver menú"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                app:backgroundTint="@color/cafe"
+                app:cornerRadius="16dp"/>
+
+        </LinearLayout>
+
+    </ScrollView>
+
+    <!-- Barra inferior compartida -->
+    <include
+        android:id="@+id/bottomNavContainer"
+        layout="@layout/barra_inferior"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"/>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

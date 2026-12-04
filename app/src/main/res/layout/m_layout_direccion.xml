@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <TextView
+        android:id="@+id/txtTituloDomicilio"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/m_direccion_titulo"
+        android:textColor="#422018"
+        android:textSize="18sp"
+        android:textStyle="bold"/>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:labelFor="@id/txtDatosDireccion"
+        android:text="@string/m_direccion_campo"
+        android:textColor="#422018"
+        android:textSize="14sp"
+        android:textStyle="bold"/>
+
+    <EditText
+        android:id="@+id/txtDatosDireccion"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:minHeight="76dp"
+        android:background="@drawable/m_login_bg_campo"
+        android:hint="@string/m_direccion_hint"
+        android:inputType="textPostalAddress|textCapSentences|textMultiLine"
+        android:autofillHints="postalAddress"
+        android:maxLength="200"
+        android:maxLines="4"
+        android:gravity="top|start"
+        android:padding="12dp"
+        android:textColor="#422018"
+        android:textColorHint="#68483A"
+        android:textSize="14sp"/>
+
+    <TextView
+        android:id="@+id/txtErrorDireccion"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:textColor="#B93826"
+        android:textSize="12sp"
+        android:visibility="gone"/>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:labelFor="@id/txtDatosReferencias"
+        android:text="@string/m_direccion_referencias"
+        android:textColor="#422018"
+        android:textSize="14sp"
+        android:textStyle="bold"/>
+
+    <EditText
+        android:id="@+id/txtDatosReferencias"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:minHeight="76dp"
+        android:background="@drawable/m_login_bg_campo"
+        android:hint="@string/m_direccion_referencias_hint"
+        android:inputType="textCapSentences|textMultiLine"
+        android:maxLength="200"
+        android:maxLines="4"
+        android:gravity="top|start"
+        android:padding="12dp"
+        android:textColor="#422018"
+        android:textColorHint="#68483A"
+        android:textSize="14sp"/>
+
+    <TextView
+        android:id="@+id/txtErrorReferencias"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:textColor="#B93826"
+        android:textSize="12sp"
+        android:visibility="gone"/>
+
+    <TextView
+        android:id="@+id/txtDescripcionDomicilio"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:text="@string/m_direccion_descripcion"
+        android:textColor="#68483A"
+        android:textSize="12sp"/>
+
+</LinearLayout>

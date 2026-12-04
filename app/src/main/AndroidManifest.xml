@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
     <uses-permission android:name="android.permission.INTERNET" />
 
     <application
@@ -12,52 +12,129 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.CoffeeShop20">
+
+        <!-- ==================== INICIO ==================== -->
+
         <activity
-            android:name=".Vista.javi.BusquedaActivity"
+            android:name=".Vista.YeseniaActivity.InicioActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
+
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+
         </activity>
+
+        <!-- ==================== AUTENTICACIÓN ==================== -->
+
         <activity
             android:name=".Vista.MadisonView.iniciar_sesion"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+
         <activity
             android:name=".Vista.MadisonView.crear_cuenta"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+
         <activity
             android:name=".Vista.MadisonView.recuperar_contrasena"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+
         <activity
             android:name=".Vista.MadisonView.restablecer_contrasena"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+
+        <!-- ==================== MENÚ Y PRODUCTOS ==================== -->
+
+        <activity
+            android:name=".Vista.javi.MenuActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".Vista.javi.ProductoDetalleActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- ==================== BÚSQUEDA ==================== -->
+
+        <activity
+            android:name=".Vista.javi.BusquedaActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".Vista.YeseniaActivity.BuscarActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".Vista.YeseniaActivity.Sin_ResultadosActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- ==================== FAVORITOS ==================== -->
+
         <activity
             android:name=".Vista.MadisonView.favoritos"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
+        <!-- ==================== CARRITO Y PEDIDOS ==================== -->
+
         <activity
-            android:name=".Vista.YeseniaActivity.InicioActivity"
+            android:name=".Vista.javi.CarritoActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+
         <activity
-            android:name=".Vista.YeseniaActivity.BuscarActivity"
+            android:name=".Vista.javi.PedidoConfirmadoActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".Vista.javi.PedidosActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- ==================== PERFIL ==================== -->
+
+        <activity
+            android:name=".Vista.AxelActivity.clsPerfilActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- ==================== NOTIFICACIONES ==================== -->
+
         <activity
             android:name=".Vista.YeseniaActivity.NotificacionesActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+
+        <!-- ==================== INFORMACIÓN ==================== -->
+
         <activity
-            android:name=".Vista.YeseniaActivity.Sin_ResultadosActivity"
+            android:name=".Vista.AxelActivity.clsUbicacionActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".Vista.AxelActivity.clsAyudaActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- ==================== ACTIVIDADES ADICIONALES ==================== -->
+
+        <activity
+            android:name=".Vista.MainActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
     </application>
+
 </manifest>
