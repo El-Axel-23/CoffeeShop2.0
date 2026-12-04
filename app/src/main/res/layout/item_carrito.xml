@@ -1,4 +1,7 @@
-<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+<?xml version="1.0" encoding="utf-8"?>
+
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -16,13 +19,15 @@
         android:orientation="horizontal"
         android:padding="8dp">
 
+        <!-- Imagen del producto -->
         <ImageView
             android:id="@+id/imgProducto"
             android:layout_width="48dp"
             android:layout_height="48dp"
-            android:contentDescription="Foto del producto"
-            android:scaleType="centerCrop" />
+            android:contentDescription="@string/m_carrito_foto_producto"
+            android:scaleType="centerCrop"/>
 
+        <!-- Información del producto -->
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
@@ -36,7 +41,7 @@
                 android:layout_height="wrap_content"
                 android:textColor="#3B1F14"
                 android:textSize="12sp"
-                android:textStyle="bold" />
+                android:textStyle="bold"/>
 
             <TextView
                 android:id="@+id/tvOpciones"
@@ -44,7 +49,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
                 android:textColor="#4A2E22"
-                android:textSize="10sp" />
+                android:textSize="10sp"/>
 
             <TextView
                 android:id="@+id/tvPrecio"
@@ -53,7 +58,23 @@
                 android:layout_marginTop="4dp"
                 android:textColor="#3B1F14"
                 android:textSize="12sp"
-                android:textStyle="bold" />
+                android:textStyle="bold"/>
+
         </LinearLayout>
+
+        <!-- Eliminar producto -->
+        <androidx.appcompat.widget.AppCompatImageButton
+            android:id="@+id/btnEliminarProducto"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginStart="4dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/m_carrito_eliminar"
+            android:padding="12dp"
+            android:scaleType="fitCenter"
+            app:srcCompat="@drawable/m_carrito_ic_eliminar"
+            app:tint="#B93826"/>
+
     </LinearLayout>
+
 </com.google.android.material.card.MaterialCardView>

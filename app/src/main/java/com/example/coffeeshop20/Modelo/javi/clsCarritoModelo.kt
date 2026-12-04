@@ -1,13 +1,35 @@
 package com.example.coffeeshop20.Modelo.javi
 
 import com.example.coffeeshop20.Redes.RetrofitCliente
+import retrofit2.Call
 
 class clsCarritoModelo {
 
-    suspend fun obtenerCarrito(idUsuario: Int): dataCarritoDetalle {
-        return RetrofitCliente.apiService.obtenerCarrito(idUsuario)
+    private val api = RetrofitCliente.apiService
+
+    // Obtener productos del carrito
+    fun obtenerCarrito(
+        idUsuario: Int
+    ): Call<dataCarritoDetalle> {
+
+        return api.obtenerCarrito(idUsuario)
     }
-    suspend fun crearPedido(idUsuario: Int, tipoEntrega: String, direccion: String, referencias: String): dataPedidoCreado {
-        return RetrofitCliente.apiService.crearPedido(idUsuario, tipoEntrega, direccion, referencias)
+
+    // Crear pedido
+    fun crearPedido(
+        datos: dataSolicitudPedido
+    ): Call<dataPedidoCreado> {
+
+        return api.crearPedido(datos)
+    }
+
+    // Eliminar producto del carrito
+    fun eliminarProducto(
+        idItem: Int
+    ): Call<Void> {
+
+        return api.eliminarProductoCarrito(
+            dataEliminarCarrito(idItem)
+        )
     }
 }

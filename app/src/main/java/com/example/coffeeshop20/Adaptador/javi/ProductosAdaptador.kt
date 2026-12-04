@@ -1,5 +1,6 @@
 package com.example.coffeeshop20.Adaptador.javi
 
+import com.example.coffeeshop20.Redes.Imagenes
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -16,7 +17,8 @@ import kotlin.collections.indexOfFirst
 class ProductosAdaptador(
     private var listaProductos: List<dataProducto>,
     private val alAbrir: (dataProducto) -> Unit,
-    private val alFavorito: (dataProducto) -> Unit
+    private val alFavorito: (dataProducto) -> Unit,
+    private val alAgregar: (dataProducto) -> Unit = alAbrir
 ) : RecyclerView.Adapter<ProductosAdaptador.ProductoViewHolder>() {
 
     class ProductoViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
@@ -28,11 +30,13 @@ class ProductosAdaptador(
         val txtPrecio: TextView = itemView.findViewById(R.id.txtPrecio)
         val btnAgregar: View = itemView.findViewById(R.id.btnAgregar)
     }
+
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ProductoViewHolder {
         val view = LayoutInflater.from(parent.context)
             .inflate(R.layout.item_producto, parent, false)
         return ProductoViewHolder(view)
     }
+
     override fun onBindViewHolder(holder: ProductoViewHolder, position: Int) {
         val producto = listaProductos[position]
 
@@ -41,26 +45,24 @@ class ProductosAdaptador(
         holder.txtPrecio.text = Formato.precio(producto.precio)
 
         holder.imgFavorito.setImageResource(
-            if (producto.esFavorito) R.drawable.ic_favorite_filled else R.drawable.ic_favorite_border
+            if (producto.esFavorito && com.example.coffeeshop20.Modelo.MadisonModel.clsUsuarioSesionModelo.sesionActiva()) R.drawable.ic_favorite_filled else R.drawable.ic_favorite_border
         )
-        Glide.with(holder.itemView.context)
-            .load(RetrofitCliente.BASE_URL + producto.imagenUrl)
-            .centerCrop()
-            .placeholder(R.drawable.placeholder_producto)
-            .error(R.drawable.placeholder_producto)
-            .into(holder.imgProducto)
+        Imagenes.cargar(holder.imgProducto, producto.imagenUrl)
 
         holder.itemView.setOnClickListener { alAbrir(producto) }
-        holder.btnAgregar.setOnClickListener { alAbrir(producto) }
+        holder.btnAgregar.setOnClickListener { alAgregar(producto) }
         holder.btnFavorito.setOnClickListener { alFavorito(producto) }
     }
+
     override fun getItemCount(): Int {
         return listaProductos.size
     }
+
     fun actualizarLista(nuevaLista: List<dataProducto>) {
         listaProductos = nuevaLista
         notifyDataSetChanged()
     }
+
     fun actualizarFavorito(idProducto: Int, esFavorito: Boolean) {
         val posicion = listaProductos.indexOfFirst { it.idProducto == idProducto }
         if (posicion >= 0) {

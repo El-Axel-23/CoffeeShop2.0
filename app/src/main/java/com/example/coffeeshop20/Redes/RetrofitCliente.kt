@@ -17,8 +17,11 @@ object RetrofitCliente {
     }
 
     // Cliente para conservar la sesión
+    private val cookies = clsSesionModelo()
+    fun limpiarSesion() { cookies.limpiar() }
+
     private val cliente = OkHttpClient.Builder()
-        .cookieJar(clsSesionModelo())
+        .cookieJar(cookies)
         .build()
 
     val apiService: ApiService by lazy {

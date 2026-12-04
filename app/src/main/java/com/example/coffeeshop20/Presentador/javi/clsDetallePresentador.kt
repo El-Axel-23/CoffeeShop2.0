@@ -1,63 +1,177 @@
 package com.example.coffeeshop20.Presentador.javi
 
+import com.example.coffeeshop20.Modelo.MadisonModel.clsUsuarioSesionModelo
 import com.example.coffeeshop20.Modelo.javi.clsDetalleModelo
 import com.example.coffeeshop20.Modelo.javi.dataProductoDetalle
 import com.example.coffeeshop20.Redes.ErroresApi
 import com.example.coffeeshop20.Vista.javi.ProductoDetalleActivity
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 
-class clsDetallePresentador(private val vista: ProductoDetalleActivity) {
+class clsDetallePresentador(
+    private val vista: ProductoDetalleActivity
+) {
 
     private val modelo = clsDetalleModelo()
-    private val idUsuario = 1
+
+    private val scope = CoroutineScope(Dispatchers.Main)
+
+    private val idUsuario: Int
+        get() = clsUsuarioSesionModelo.obtenerIdUsuario()
+
     private var producto: dataProductoDetalle? = null
+
     private var agregando = false
 
+    // Consultar información del producto
     fun cargarProducto(idProducto: Int) {
-        CoroutineScope(Dispatchers.Main).launch {
+
+        if (idProducto <= 0) return
+
+        producto = null
+
+        scope.launch {
+
             try {
-                val detalle = modelo.obtenerProducto(idProducto, idUsuario)
+
+                val detalle = modelo.obtenerProducto(
+                    idProducto,
+                    idUsuario
+                )
+
                 producto = detalle
+
                 vista.mostrarProducto(detalle)
+
+            } catch (e: CancellationException) {
+
+                throw e
+
             } catch (e: Exception) {
-                vista.mostrarError(ErroresApi.mensaje(e))
+
+                vista.mostrarError(
+                    ErroresApi.mensaje(e)
+                )
             }
         }
     }
+
+    // Calcular precio con las personalizaciones
     fun cambioSeleccion(idsSeleccionados: List<Int>) {
+
         val detalle = producto ?: return
-        val extras = detalle.opciones
-            .filter { idsSeleccionados.contains(it.idOpcion) }
-            .sumOf { it.precioExtra }
-        vista.mostrarPrecio(detalle.precio + extras)
+
+        var extras = 0.0
+
+        for (opcion in detalle.opciones) {
+
+            if (idsSeleccionados.contains(opcion.idOpcion)) {
+
+                extras += opcion.precioExtra
+            }
+        }
+
+        vista.mostrarPrecio(
+            detalle.precio + extras
+        )
     }
+
+    // Agregar o eliminar producto de favoritos
     fun alternarFavorito() {
+
+        if (idUsuario <= 0) return
+
         val detalle = producto ?: return
-        CoroutineScope(Dispatchers.Main).launch {
+
+        scope.launch {
+
             try {
-                val esFavorito = modelo.alternarFavorito(idUsuario, detalle.idProducto)
+
+                val esFavorito = modelo.alternarFavorito(
+                    idUsuario,
+                    detalle.idProducto
+                )
+
                 detalle.esFavorito = esFavorito
+
                 vista.mostrarFavorito(esFavorito)
+
+            } catch (e: CancellationException) {
+
+                throw e
+
             } catch (e: Exception) {
-                vista.mostrarError(ErroresApi.mensaje(e))
+
+                vista.mostrarError(
+                    ErroresApi.mensaje(e)
+                )
             }
         }
     }
-    fun agregarAlCarrito(idsSeleccionados: List<Int>) {
+
+    // Agregar productos al carrito
+    fun agregarAlCarrito(
+        idsSeleccionados: List<Int>,
+        cantidad: Int
+    ) {
+
+        if (idUsuario <= 0 || agregando) return
+
         val detalle = producto ?: return
-        if (agregando) return // evita agregar dos veces
+
+        // Validar cantidad seleccionada
+        if (cantidad !in 1..99) {
+
+            vista.mostrarError(
+                "La cantidad debe estar entre 1 y 99."
+            )
+
+            return
+        }
+
+        // Evitar agregar productos dos veces
         agregando = true
-        CoroutineScope(Dispatchers.Main).launch {
+
+        vista.mostrarAgregando(true)
+
+        scope.launch {
+
             try {
-                modelo.agregarAlCarrito(idUsuario, detalle.idProducto, 1, idsSeleccionados.joinToString(","))
+
+                modelo.agregarAlCarrito(
+                    idUsuario,
+                    detalle.idProducto,
+                    cantidad,
+                    idsSeleccionados.joinToString(",")
+                )
+
                 vista.productoAgregado(detalle.nombre)
+
+            } catch (e: CancellationException) {
+
+                throw e
+
             } catch (e: Exception) {
-                vista.mostrarError(ErroresApi.mensaje(e))
+
+                vista.mostrarError(
+                    ErroresApi.mensaje(e)
+                )
+
             } finally {
+
                 agregando = false
+
+                vista.mostrarAgregando(false)
             }
         }
+    }
+
+    // Cancelar tareas al cerrar la pantalla
+    fun cancelarPeticiones() {
+
+        scope.cancel()
     }
 }

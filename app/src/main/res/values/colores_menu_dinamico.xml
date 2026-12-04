@@ -1,7 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!--  Colores de tu diseño que usa el adaptador de los chips de categorías  -->
-    <color name="menu_chip_activo">#3B1F14</color>
-    <color name="menu_chip_inactivo">#F7E9DA</color>
-    <color name="menu_texto_oscuro">#3B1F14</color>
-    <color name="menu_texto_claro">#FFFFFF</color>
+
+    <!-- Colores de las categorías -->
+    <color name="menu_chip_activo">@color/cafe</color>
+    <color name="menu_chip_inactivo">@color/tarjeta</color>
+    <color name="menu_texto_oscuro">@color/cafe</color>
+    <color name="menu_texto_claro">@color/white</color>
+
 </resources>

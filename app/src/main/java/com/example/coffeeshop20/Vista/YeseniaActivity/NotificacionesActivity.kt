@@ -1,5 +1,10 @@
 package com.example.coffeeshop20.Vista.YeseniaActivity
 
+import com.example.coffeeshop20.Adaptador.YeseniaAdapter.NotificacionAdapter
+import androidx.recyclerview.widget.RecyclerView
+import com.example.coffeeshop20.Vista.MadisonView.clsPantallaVista
+import androidx.activity.enableEdgeToEdge
+import com.example.coffeeshop20.Modelo.MadisonModel.clsUsuarioSesionModelo
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
@@ -15,13 +20,16 @@ import com.example.coffeeshop20.Redes.RetrofitCliente
 class NotificacionesActivity : AppCompatActivity() {
 
     private lateinit var presenter: NotificacionesPresenter
-    private val idUsuarioActual: Int = 1
+    private val idUsuarioActual: Int
+        get() = clsUsuarioSesionModelo.obtenerIdUsuario()
 
     private var tvMensajeVacio: TextView? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
         setContentView(R.layout.activity_notificaciones)
+        clsPantallaVista.ajustar(this)
 
         presenter = NotificacionesPresenter(
             vista = this,
@@ -34,13 +42,14 @@ class NotificacionesActivity : AppCompatActivity() {
             finish()
         }
 
+        if (idUsuarioActual <= 0) { finish(); return }
         presenter.cargarNotificaciones(idUsuarioActual)
     }
 
     fun mostrarNotificaciones(lista: List<NotificacionItem>) {
         tvMensajeVacio?.visibility = View.GONE
-        // Aquí puedes conectar tu RecyclerView o mostrar los elementos recibidos
-        mostrarMensaje("Notificaciones recibidas: ${lista.size}")
+        findViewById<RecyclerView>(R.id.rvNotificaciones).adapter = NotificacionAdapter(lista)
+        if (lista.isEmpty()) mostrarEstadoVacio("No tienes notificaciones por ahora")
     }
 
     fun mostrarEstadoVacio(mensaje: String) {

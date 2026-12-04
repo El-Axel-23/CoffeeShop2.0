@@ -1,0 +1,364 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="#FFF4EA"
+    android:clipToPadding="false">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp"
+        android:focusableInTouchMode="true">
+
+        <!-- Encabezado -->
+        <ImageView
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:layout_gravity="center_horizontal"
+            android:src="@drawable/m_datos_ic_usuario"
+            android:contentDescription="@null"/>
+
+        <TextView
+            android:id="@+id/txtDatosTitulo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:gravity="center"
+            android:text="@string/m_datos_titulo"
+            android:textColor="#422018"
+            android:textSize="24sp"
+            android:textStyle="bold"/>
+
+        <TextView
+            android:id="@+id/txtDatosDescripcion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:layout_marginBottom="20dp"
+            android:gravity="center"
+            android:text="@string/m_datos_descripcion"
+            android:textColor="#68483A"
+            android:textSize="14sp"/>
+
+        <!-- Nombre completo -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:labelFor="@id/txtDatosNombre"
+            android:text="@string/m_datos_nombre"
+            android:textColor="#422018"
+            android:textSize="14sp"
+            android:textStyle="bold"/>
+
+        <EditText
+            android:id="@+id/txtDatosNombre"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/m_login_bg_campo"
+            android:hint="@string/m_reg_hint_nombre"
+            android:inputType="textPersonName|textCapWords"
+            android:autofillHints="name"
+            android:imeOptions="actionNext"
+            android:maxLength="120"
+            android:singleLine="true"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp"
+            android:textColor="#422018"
+            android:textColorHint="#68483A"
+            android:textSize="14sp"/>
+
+        <!-- Correo electrónico -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:labelFor="@id/txtDatosCorreo"
+            android:text="@string/m_datos_correo"
+            android:textColor="#422018"
+            android:textSize="14sp"
+            android:textStyle="bold"/>
+
+        <EditText
+            android:id="@+id/txtDatosCorreo"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/m_login_bg_campo"
+            android:inputType="textEmailAddress"
+            android:focusable="false"
+            android:cursorVisible="false"
+            android:longClickable="false"
+            android:importantForAutofill="no"
+            android:singleLine="true"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp"
+            android:textColor="#68483A"
+            android:textSize="14sp"
+            tools:text="usuario@gmail.com"/>
+
+        <TextView
+            android:id="@+id/txtCorreoVerificado"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="@string/m_datos_correo_verificado"
+            android:textColor="#68483A"
+            android:textSize="12sp"/>
+
+        <!-- Número de teléfono -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:labelFor="@id/txtDatosTelefono"
+            android:text="@string/m_datos_telefono"
+            android:textColor="#422018"
+            android:textSize="14sp"
+            android:textStyle="bold"/>
+
+        <EditText
+            android:id="@+id/txtDatosTelefono"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/m_login_bg_campo"
+            android:hint="@string/m_datos_telefono"
+            android:inputType="phone"
+            android:autofillHints="phone"
+            android:imeOptions="actionNext"
+            android:maxLength="10"
+            android:singleLine="true"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp"
+            android:textColor="#422018"
+            android:textColorHint="#68483A"
+            android:textSize="14sp"/>
+
+        <!-- Domicilio principal -->
+        <include
+            android:id="@+id/layoutDomicilio"
+            layout="@layout/m_layout_direccion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:layout_marginBottom="12dp"/>
+
+        <!-- Grupo de contraseñas -->
+        <LinearLayout
+            android:id="@+id/grupoDatosContrasena"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- Crear contraseña -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:labelFor="@id/txtDatosContrasena"
+                android:text="@string/m_datos_contrasena"
+                android:textColor="#422018"
+                android:textSize="14sp"
+                android:textStyle="bold"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/m_datos_bg_campo"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="14dp">
+
+                <EditText
+                    android:id="@+id/txtDatosContrasena"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@null"
+                    android:hint="@string/m_datos_contrasena"
+                    android:inputType="textPassword"
+                    android:autofillHints="newPassword"
+                    android:imeOptions="actionNext"
+                    android:saveEnabled="false"
+                    android:singleLine="true"
+                    android:padding="0dp"
+                    android:textColor="#422018"
+                    android:textColorHint="#68483A"
+                    android:textSize="14sp"/>
+
+                <androidx.appcompat.widget.AppCompatImageButton
+                    android:id="@+id/btnDatosVerContrasena"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:padding="13dp"
+                    android:scaleType="fitCenter"
+                    android:contentDescription="@string/m_datos_mostrar"
+                    app:srcCompat="@drawable/m_login_ic_ojo_cerrado"
+                    app:tint="#422018"/>
+
+            </LinearLayout>
+
+            <!-- Requisitos de contraseña -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="@string/m_datos_requisitos"
+                android:textColor="#68483A"
+                android:textSize="12sp"/>
+
+            <!-- Confirmar contraseña -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:labelFor="@id/txtDatosConfirmar"
+                android:text="@string/m_datos_confirmar"
+                android:textColor="#422018"
+                android:textSize="14sp"
+                android:textStyle="bold"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/m_datos_bg_campo"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="14dp">
+
+                <EditText
+                    android:id="@+id/txtDatosConfirmar"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@null"
+                    android:hint="@string/m_datos_confirmar"
+                    android:inputType="textPassword"
+                    android:autofillHints="newPassword"
+                    android:imeOptions="actionDone"
+                    android:saveEnabled="false"
+                    android:singleLine="true"
+                    android:padding="0dp"
+                    android:textColor="#422018"
+                    android:textColorHint="#68483A"
+                    android:textSize="14sp"/>
+
+                <androidx.appcompat.widget.AppCompatImageButton
+                    android:id="@+id/btnDatosVerConfirmar"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:padding="13dp"
+                    android:scaleType="fitCenter"
+                    android:contentDescription="@string/m_datos_mostrar"
+                    app:srcCompat="@drawable/m_login_ic_ojo_cerrado"
+                    app:tint="#422018"/>
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <!-- Separador -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="18dp"
+            android:layout_marginBottom="6dp"
+            android:background="#D9BDA6"/>
+
+        <!-- Documentos legales -->
+        <TextView
+            android:id="@+id/txtDatosTerminos"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:gravity="center_vertical"
+            android:text="@string/m_datos_terminos"
+            android:textColor="#422018"
+            android:textStyle="bold"
+            android:textSize="14sp"
+            android:clickable="true"
+            android:focusable="true"/>
+
+        <TextView
+            android:id="@+id/txtDatosPrivacidad"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:gravity="center_vertical"
+            android:text="@string/m_datos_privacidad"
+            android:textColor="#422018"
+            android:textStyle="bold"
+            android:textSize="14sp"
+            android:clickable="true"
+            android:focusable="true"/>
+
+        <!-- Aceptación de documentos -->
+        <LinearLayout
+            android:id="@+id/grupoDatosTerminos"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <CheckBox
+                android:id="@+id/chkDatosTerminos"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:buttonTint="#422018"
+                android:text="@string/m_datos_aceptar"
+                android:textColor="#422018"
+                android:textSize="13sp"/>
+
+            <CheckBox
+                android:id="@+id/chkDatosPrivacidad"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:buttonTint="#422018"
+                android:text="@string/m_datos_leer_privacidad"
+                android:textColor="#422018"
+                android:textSize="13sp"/>
+
+        </LinearLayout>
+
+        <!-- Guardar y continuar -->
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnDatosGuardar"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/m_login_bg_boton"
+            app:backgroundTint="#422018"
+            android:text="@string/m_datos_guardar"
+            android:textColor="#FFFFFF"
+            android:textAllCaps="false"
+            android:textSize="15sp"
+            android:textStyle="bold"/>
+
+        <!-- Cancelar -->
+        <TextView
+            android:id="@+id/btnDatosCancelar"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="4dp"
+            android:gravity="center"
+            android:text="@string/m_datos_cancelar"
+            android:textColor="#422018"
+            android:textStyle="bold"
+            android:textSize="14sp"
+            android:clickable="true"
+            android:focusable="true"/>
+
+    </LinearLayout>
+
+</ScrollView>

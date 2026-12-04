@@ -158,15 +158,101 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="#FFF6EC"
+        android:orientation="vertical"
         android:paddingHorizontal="12dp"
         android:paddingTop="8dp"
         android:paddingBottom="12dp"
         app:layout_constraintBottom_toBottomOf="parent">
 
+        <!-- Selector de cantidad -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/m_producto_cantidad"
+                android:textColor="#3B1F14"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnDisminuirCantidad"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:contentDescription="@string/m_producto_disminuir"
+                android:enabled="false"
+                android:padding="0dp"
+                android:text="−"
+                android:textColor="#3B1F14"
+                android:textSize="22sp"
+                app:backgroundTint="#EBD8C3"
+                app:cornerRadius="12dp" />
+
+            <TextView
+                android:id="@+id/tvCantidadProducto"
+                android:layout_width="48dp"
+                android:layout_height="wrap_content"
+                android:accessibilityLiveRegion="polite"
+                android:gravity="center"
+                android:text="1"
+                android:textColor="#3B1F14"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnAumentarCantidad"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:contentDescription="@string/m_producto_aumentar"
+                android:enabled="false"
+                android:padding="0dp"
+                android:text="+"
+                android:textColor="#3B1F14"
+                android:textSize="22sp"
+                app:backgroundTint="#EBD8C3"
+                app:cornerRadius="12dp" />
+
+        </LinearLayout>
+
+        <!-- Importe del producto -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/m_producto_total"
+                android:textColor="#3B1F14"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvTotalProducto"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:accessibilityLiveRegion="polite"
+                android:textColor="#3B1F14"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnAgregarCarrito"
             android:layout_width="match_parent"
             android:layout_height="48dp"
+            android:enabled="false"
             android:text="AGREGAR AL CARRITO"
             android:textColor="#FFFFFF"
             android:textSize="12sp"

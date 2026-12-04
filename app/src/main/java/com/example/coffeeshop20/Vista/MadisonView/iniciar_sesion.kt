@@ -1,20 +1,21 @@
 package com.example.coffeeshop20.Vista.MadisonView
 
 import android.content.Intent
+import android.graphics.Paint
 import android.os.Bundle
-import android.text.method.HideReturnsTransformationMethod
-import android.text.method.PasswordTransformationMethod
 import android.view.View
 import android.widget.Button
 import android.widget.EditText
 import android.widget.ImageButton
 import android.widget.TextView
 import android.widget.Toast
+import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import com.example.coffeeshop20.R
 import com.example.coffeeshop20.Modelo.MadisonModel.clsUsuarioLoginModelo
+import com.example.coffeeshop20.Modelo.MadisonModel.clsUsuarioSesionModelo
 import com.example.coffeeshop20.Presentador.MadisonPresenter.clsLoginPresentador
-import com.example.coffeeshop20.Vista.MainActivity
+import com.example.coffeeshop20.Vista.YeseniaActivity.InicioActivity
 
 class iniciar_sesion : AppCompatActivity(),
     clsLoginPresentador.VistaLogin,
@@ -27,172 +28,137 @@ class iniciar_sesion : AppCompatActivity(),
     private lateinit var txtOlvidasteContrasena: TextView
     private lateinit var txtRegistrate: TextView
     private lateinit var btnGoogle: View
-    private lateinit var btnApple: View
+    private lateinit var btnInvitado: View
 
     private lateinit var presentador: clsLoginPresentador
-
-    private var contrasenaVisible = false
+    private lateinit var google: clsGoogleVista
 
     override fun onCreate(savedInstanceState: Bundle?) {
 
         super.onCreate(savedInstanceState)
 
+        enableEdgeToEdge()
+
         setContentView(R.layout.activity_iniciar_sesion)
 
-        // Inicializar el presentador
+        clsPantallaVista.ajustar(this)
+
         presentador = clsLoginPresentador(this)
+
+        google = clsGoogleVista(this, presentador)
 
         inicializarComponentes()
 
         configurarEventos()
     }
 
-    // Obtener los componentes del XML
+    // Inicializar componentes
     private fun inicializarComponentes() {
 
         txtCorreo = findViewById(R.id.txtCorreo)
-
         txtContrasena = findViewById(R.id.txtContrasena)
-
-        btnVerContrasena = findViewById(
-            R.id.btnVerContrasena
-        )
-
-        btnIniciarSesion = findViewById(
-            R.id.btnIniciarSesion
-        )
-
-        txtOlvidasteContrasena = findViewById(
-            R.id.txtOlvidasteContrasena
-        )
-
+        btnVerContrasena = findViewById(R.id.btnVerContrasena)
+        btnIniciarSesion = findViewById(R.id.btnIniciarSesion)
+        txtOlvidasteContrasena = findViewById(R.id.txtOlvidasteContrasena)
         txtRegistrate = findViewById(R.id.txtRegistrate)
-
         btnGoogle = findViewById(R.id.btnGoogle)
-
-        btnApple = findViewById(R.id.btnApple)
+        btnInvitado = findViewById(R.id.btnInvitado)
     }
 
-    // Configurar los eventos
+    // Configurar eventos
     private fun configurarEventos() {
 
-        btnIniciarSesion.setOnClickListener(this)
+        clsPantallaVista.configurarContrasena(
+            txtContrasena,
+            btnVerContrasena
+        )
 
-        btnVerContrasena.setOnClickListener(this)
+        txtRegistrate.paintFlags =
+            txtRegistrate.paintFlags or Paint.UNDERLINE_TEXT_FLAG
 
-        txtOlvidasteContrasena.setOnClickListener(this)
+        txtOlvidasteContrasena.paintFlags =
+            txtOlvidasteContrasena.paintFlags or Paint.UNDERLINE_TEXT_FLAG
 
-        txtRegistrate.setOnClickListener(this)
+        for (componente in arrayOf(
+            btnIniciarSesion,
+            txtOlvidasteContrasena,
+            txtRegistrate,
+            btnGoogle,
+            btnInvitado
+        )) {
 
-        btnGoogle.setOnClickListener(this)
-
-        btnApple.setOnClickListener(this)
+            componente.setOnClickListener(this)
+        }
     }
 
-    // Eventos de los botones
     override fun onClick(v: View) {
 
         when (v.id) {
 
-            R.id.btnIniciarSesion -> {
+            R.id.btnIniciarSesion -> iniciarSesion()
 
-                iniciarSesion()
-            }
+            R.id.btnGoogle -> google.iniciar()
 
-            R.id.btnVerContrasena -> {
+            R.id.btnInvitado -> {
 
-                mostrarOcultarContrasena()
+                if (!intent.getBooleanExtra(
+                        "desde_navegacion",
+                        false
+                    )
+                ) {
+
+                    clsAccesoVista.abrir(
+                        this,
+                        InicioActivity::class.java
+                    )
+                }
+
+                finish()
             }
 
             R.id.txtOlvidasteContrasena -> {
 
-                val intent = Intent(
-                    this,
-                    recuperar_contrasena::class.java
+                startActivity(
+                    Intent(
+                        this,
+                        recuperar_contrasena::class.java
+                    )
                 )
-
-                startActivity(intent)
             }
+
             R.id.txtRegistrate -> {
 
-                val intent = Intent(
+                val registro = Intent(
                     this,
                     crear_cuenta::class.java
                 )
 
-                startActivity(intent)
-            }
-
-            R.id.btnGoogle -> {
-
-                mostrarMensaje(
-                    "Inicio con Google pendiente."
+                registro.putExtra(
+                    "desde_navegacion",
+                    intent.getBooleanExtra(
+                        "desde_navegacion",
+                        false
+                    )
                 )
-            }
 
-            R.id.btnApple -> {
-
-                mostrarMensaje(
-                    "Inicio con Apple pendiente."
-                )
+                startActivity(registro)
             }
         }
     }
 
-    // Obtener los datos ingresados
+    // Iniciar sesión tradicional
     private fun iniciarSesion() {
 
         txtCorreo.error = null
         txtContrasena.error = null
 
-        val correo = txtCorreo.text.toString()
-
-        val contrasena = txtContrasena.text.toString()
-
         presentador.iniciarSesion(
-            correo,
-            contrasena
+            txtCorreo.text.toString(),
+            txtContrasena.text.toString()
         )
     }
 
-    // Mostrar u ocultar la contraseña
-    private fun mostrarOcultarContrasena() {
-
-        if (contrasenaVisible) {
-
-            txtContrasena.transformationMethod =
-                PasswordTransformationMethod.getInstance()
-
-            btnVerContrasena.setImageResource(
-                R.drawable.m_login_ic_ojo_cerrado
-            )
-
-            btnVerContrasena.contentDescription =
-                getString(R.string.login_mostrar_contrasena)
-
-            contrasenaVisible = false
-
-        } else {
-
-            txtContrasena.transformationMethod =
-                HideReturnsTransformationMethod.getInstance()
-
-            btnVerContrasena.setImageResource(
-                R.drawable.m_login_ic_ojo
-            )
-
-            btnVerContrasena.contentDescription =
-                "Ocultar contraseña"
-
-            contrasenaVisible = true
-        }
-
-        txtContrasena.setSelection(
-            txtContrasena.text.length
-        )
-    }
-
-    // Mostrar mensajes al usuario
+    // Mostrar mensajes
     override fun mostrarMensaje(mensaje: String) {
 
         Toast.makeText(
@@ -202,62 +168,94 @@ class iniciar_sesion : AppCompatActivity(),
         ).show()
     }
 
-    // Mostrar error en el correo
     override fun errorCorreo(mensaje: String) {
 
-        txtCorreo.error = mensaje
-
-        txtCorreo.requestFocus()
+        clsPantallaVista.mostrarError(
+            txtCorreo,
+            mensaje
+        )
     }
 
-    // Mostrar error en la contraseña
     override fun errorContrasena(mensaje: String) {
 
-        txtContrasena.error = mensaje
-
-        txtContrasena.requestFocus()
+        clsPantallaVista.mostrarError(
+            txtContrasena,
+            mensaje
+        )
     }
 
-    // Controlar el botón durante la petición
+    // Controlar componentes durante la petición
     override fun mostrarCargando(cargando: Boolean) {
 
-        btnIniciarSesion.isEnabled = !cargando
+        for (componente in arrayOf(
+            btnIniciarSesion,
+            btnGoogle,
+            txtRegistrate,
+            txtOlvidasteContrasena,
+            txtCorreo,
+            txtContrasena,
+            btnVerContrasena,
+            btnInvitado
+        )) {
 
-        if (cargando) {
+            componente.isEnabled = !cargando
+        }
 
-            btnIniciarSesion.text = "Iniciando sesión..."
+        btnIniciarSesion.text = if (cargando) {
+
+            "Iniciando sesión..."
 
         } else {
 
-            btnIniciarSesion.setText(
-                R.string.login_iniciar_sesion
-            )
+            getString(R.string.login_iniciar_sesion)
         }
+
+        // Controlar formulario de Google
+        google.mostrarCargando(cargando)
     }
 
-    // Abrir la pantalla principal
+    // Guardar usuario autenticado
     override fun inicioCorrecto(
         usuario: clsUsuarioLoginModelo
     ) {
 
-        val intent = Intent(
+        google.cerrarFormulario()
+
+        txtContrasena.text.clear()
+
+        clsUsuarioSesionModelo.guardar(usuario)
+
+        // Regresar a la pantalla anterior
+        if (intent.getBooleanExtra(
+                "desde_navegacion",
+                false
+            )
+        ) {
+
+            finish()
+
+            return
+        }
+
+        // Abrir pantalla principal
+        val inicio = Intent(
             this,
-            MainActivity::class.java
+            InicioActivity::class.java
         )
 
-        intent.flags =
+        inicio.flags =
             Intent.FLAG_ACTIVITY_NEW_TASK or
                     Intent.FLAG_ACTIVITY_CLEAR_TASK
 
-        startActivity(intent)
+        startActivity(inicio)
 
         finish()
     }
 
-    // Cancelar la petición al cerrar la vista
+    // Cancelar peticiones
     override fun onDestroy() {
 
-        presentador.cancelarPeticion()
+        google.cancelar()
 
         super.onDestroy()
     }

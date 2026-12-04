@@ -5,11 +5,15 @@ import com.example.coffeeshop20.Modelo.AxelModels.Direccion
 import com.example.coffeeshop20.Modelo.AxelModels.PreguntaFrecuente
 import com.example.coffeeshop20.Modelo.AxelModels.RespuestaApi
 import com.example.coffeeshop20.Modelo.AxelModels.Usuario
+import com.example.coffeeshop20.Modelo.MadisonModel.clsDatosCerrarSesion
 import com.example.coffeeshop20.Modelo.MadisonModel.clsDatosFavoritoModelo
 import com.example.coffeeshop20.Modelo.MadisonModel.clsDatosLoginModelo
 import com.example.coffeeshop20.Modelo.MadisonModel.clsDatosRecuperarModelo
 import com.example.coffeeshop20.Modelo.MadisonModel.clsDatosRegistroModelo
 import com.example.coffeeshop20.Modelo.MadisonModel.clsDatosRestablecerModelo
+import com.example.coffeeshop20.Modelo.MadisonModel.clsGoogleModelo
+import com.example.coffeeshop20.Modelo.MadisonModel.clsSolicitudNonceModelo
+import com.example.coffeeshop20.Modelo.MadisonModel.clsRespuestaNonceModelo
 import com.example.coffeeshop20.Modelo.MadisonModel.clsRespuestaFavoritoModelo
 import com.example.coffeeshop20.Modelo.MadisonModel.clsRespuestaFavoritosModelo
 import com.example.coffeeshop20.Modelo.MadisonModel.clsRespuestaLoginModelo
@@ -35,6 +39,10 @@ import com.example.coffeeshop20.Modelo.javi.dataPedido
 import com.example.coffeeshop20.Modelo.javi.dataPedidoCreado
 import com.example.coffeeshop20.Modelo.javi.dataProducto
 import com.example.coffeeshop20.Modelo.javi.dataProductoDetalle
+import com.example.coffeeshop20.Modelo.MadisonModel.clsDatosDireccionModelo
+import com.example.coffeeshop20.Modelo.MadisonModel.clsRespuestaDireccionModelo
+import com.example.coffeeshop20.Modelo.javi.dataSolicitudPedido
+import com.example.coffeeshop20.Modelo.javi.dataEliminarCarrito
 import retrofit2.Call
 import retrofit2.http.Body
 import retrofit2.http.Field
@@ -46,41 +54,45 @@ import retrofit2.http.Query
 interface ApiService {
 
     // ==================== ENDPOINTS JAVI ====================
-    @GET("obtener_categorias.php")
+
+    @GET("apis/obtener_categorias.php")
     suspend fun obtenerCategorias(): List<dataCategoria>
 
-    @GET("obtener_productos.php")
+    @GET("apis/obtener_productos.php")
     suspend fun obtenerProductos(
         @Query("categoria_id") categoriaId: Int,
         @Query("buscar") buscar: String,
         @Query("id_usuario") idUsuario: Int
     ): List<dataProducto>
 
-    @GET("obtener_producto.php")
+
+    @GET("apis/obtener_producto.php")
     suspend fun obtenerProducto(
         @Query("id_producto") idProducto: Int,
         @Query("id_usuario") idUsuario: Int
     ): dataProductoDetalle
 
-    @GET("obtener_busquedas.php")
-    suspend fun obtenerBusquedas(@Query("id_usuario") idUsuario: Int): dataBusquedas
+    @GET("apis/obtener_busquedas.php")
+    suspend fun obtenerBusquedas(
+        @Query("id_usuario") idUsuario: Int
+    ): dataBusquedas
 
     @FormUrlEncoded
-    @POST("guardar_busqueda.php")
+    @POST("apis/guardar_busqueda.php")
     suspend fun guardarBusqueda(
         @Field("id_usuario") idUsuario: Int,
         @Field("termino") termino: String
     ): dataOk
 
     @FormUrlEncoded
-    @POST("alternar_favorito.php")
+    @POST("apis/alternar_favorito.php")
     suspend fun alternarFavorito(
         @Field("id_usuario") idUsuario: Int,
         @Field("id_producto") idProducto: Int
     ): dataFavoritoRespuesta
 
     @FormUrlEncoded
-    @POST("agregar_carrito.php")
+    @POST("apis/agregar_carrito.php")
     suspend fun agregarAlCarrito(
         @Field("id_usuario") idUsuario: Int,
         @Field("id_producto") idProducto: Int,
@@ -88,104 +100,136 @@ interface ApiService {
         @Field("opciones") opciones: String
     ): dataCarritoRespuesta
 
-    @GET("contar_carrito.php")
-    suspend fun contarCarrito(@Query("id_usuario") idUsuario: Int): dataCarritoRespuesta
+    @GET("apis/contar_carrito.php")
+    suspend fun contarCarrito(
+        @Query("id_usuario") idUsuario: Int
+    ): dataCarritoRespuesta
 
-    @GET("obtener_carrito.php")
-    suspend fun obtenerCarrito(@Query("id_usuario") idUsuario: Int): dataCarritoDetalle
+    // Obtener carrito
+    @GET("apis/obtener_carrito.php")
+    fun obtenerCarrito(
+        @Query("id_usuario") idUsuario: Int
+    ): Call<dataCarritoDetalle>
 
-    @FormUrlEncoded
-    @POST("crear_pedido.php")
-    suspend fun crearPedido(
-        @Field("id_usuario") idUsuario: Int,
-        @Field("tipo_entrega") tipoEntrega: String,
-        @Field("direccion") direccion: String,
-        @Field("referencias") referencias: String
-    ): dataPedidoCreado
+    // Crear pedido
+    @POST("apis/crear_pedido.php")
+    fun crearPedido(
+        @Body datos: dataSolicitudPedido
+    ): Call<dataPedidoCreado>
 
-    @GET("obtener_pedidos.php")
-    suspend fun obtenerPedidos(@Query("id_usuario") idUsuario: Int): List<dataPedido>
+    @GET("apis/obtener_pedidos.php")
+    suspend fun obtenerPedidos(
+        @Query("id_usuario") idUsuario: Int
+    ): List<dataPedido>
 
-    // ==================== ENDPOINTS AXEL ===================
-    @GET("perfil.php")
+    // Eliminar producto del carrito
+    @POST("apis/eliminar_carrito.php")
+    fun eliminarProductoCarrito(
+        @Body datos: dataEliminarCarrito
+    ): Call<Void>
+
+
+    // ==================== ENDPOINTS AXEL ====================
+
+    @GET("perfil/obtener_perfil.php")
     fun obtenerPerfil(): Call<RespuestaApi<Usuario>>
 
-    @GET("ubicacion.php")
+    @GET("ubicacion/obtener_ubicacion.php")
     fun obtenerCafeteria(): Call<RespuestaApi<List<Cafeteria>>>
 
-    @GET("preguntas.php")
+    @GET("ayuda/obtener_preguntas.php")
     fun obtenerPreguntas(): Call<RespuestaApi<List<PreguntaFrecuente>>>
 
-    @GET("direcciones.php")
+    @GET("perfil/obtener_direcciones.php")
     fun obtenerDirecciones(): Call<RespuestaApi<List<Direccion>>>
 
+
     // ==================== ENDPOINTS MADISON ====================
-    @POST("iniciar_sesion.php")
+
+    // Iniciar sesión
+    @POST("Login/iniciar_sesion.php")
     fun iniciarSesion(@Body datos: clsDatosLoginModelo): Call<clsRespuestaLoginModelo>
 
-    @POST("crear_cuenta.php")
+    // Crear cuenta
+    @POST("Login/crear_cuenta.php")
     fun crearCuenta(@Body datos: clsDatosRegistroModelo): Call<clsRespuestaRegistroModelo>
 
-    @POST("recuperar_contrasena.php")
+    // Solicitar código de seguridad de Google
+    @POST("Login/iniciar_google.php")
+    fun solicitarNonceGoogle(@Body datos: clsSolicitudNonceModelo): Call<clsRespuestaNonceModelo>
+
+    // Iniciar sesión o registrarse con Google
+    @POST("Login/iniciar_google.php")
+    fun iniciarGoogle(@Body datos: clsGoogleModelo): Call<clsRespuestaLoginModelo>
+
+    // Recuperar contraseña mediante correo
+    @POST("Login/recuperar_contrasena.php")
     fun recuperarContrasena(@Body datos: clsDatosRecuperarModelo): Call<clsRespuestaRecuperarModelo>
 
-    @POST("restablecer_contrasena.php")
+    // Restablecer contraseña
+    @POST("Login/restablecer_contrasena.php")
     fun restablecerContrasena(@Body datos: clsDatosRestablecerModelo): Call<clsRespuestaRestablecerModelo>
 
+    // Cerrar sesión
+    @POST("Login/cerrar_sesion.php")
+    fun cerrarSesion(@Body datos: clsDatosCerrarSesion): Call<clsRespuestaRegistroModelo>
+
+    // Obtener favoritos
     @GET("favoritos/obtener_favoritos.php")
     fun obtenerFavoritos(): Call<clsRespuestaFavoritosModelo>
 
+    // Agregar favorito
     @POST("favoritos/agregar_favoritos.php")
     fun agregarFavorito(@Body datos: clsDatosFavoritoModelo): Call<clsRespuestaFavoritoModelo>
 
+    // Eliminar favorito
     @POST("favoritos/eliminar_favoritos.php")
     fun eliminarFavorito(@Body datos: clsDatosFavoritoModelo): Call<clsRespuestaFavoritoModelo>
 
+
     // ==================== ENDPOINTS YESENIA ====================
-    @GET("productos.php")
+
+    @GET("Inicio/productos.php")
     fun obtenerInicio(
         @Query("accion") accion: String = "inicio",
-        @Query("id_usuario") idUsuario: Int = 1
-    ): Call<InicioRespuesta>
+        @Query("id_usuario") idUsuario: Int = 0): Call<InicioRespuesta>
 
-    @GET("productos.php")
+    @GET("Inicio/productos.php")
     fun obtenerProductosPorCategoria(
         @Query("accion") accion: String = "categoria",
         @Query("id_categoria") idCategoria: Int,
-        @Query("id_usuario") idUsuario: Int = 1
-    ): Call<CategoriaRespuesta>
+        @Query("id_usuario") idUsuario: Int = 0): Call<CategoriaRespuesta>
 
-    @GET("buscar.php")
+    @GET("Inicio/buscar.php")
     fun buscarProductos(
-        @Query("q") query: String = "",
-        @Query("id_usuario") idUsuario: Int = 1
-    ): Call<BusquedaRespuesta>
+        @Query("q") query: String = "", @Query("id_usuario") idUsuario: Int = 0): Call<BusquedaRespuesta>
 
-    @POST("favoritos.php")
-    fun alternarFavorito(
-        @Body datos: FavoritoToggleRequest
-    ): Call<FavoritoToggleRespuesta>
+    @POST("Inicio/favoritos.php")
+    fun alternarFavorito(@Body datos: FavoritoToggleRequest): Call<FavoritoToggleRespuesta>
 
-    @GET("carrito.php")
-    fun obtenerCarritoInicio(
-        @Query("id_usuario") idUsuario: Int = 1
-    ): Call<CarritoGetRespuesta>
+    @GET("Inicio/carrito.php")
+    fun obtenerCarritoInicio(@Query("id_usuario") idUsuario: Int = 0): Call<CarritoGetRespuesta>
 
-    @POST("carrito.php")
-    fun agregarAlCarritoInicio(
-        @Body datos: CarritoPostRequest
-    ): Call<CarritoPostRespuesta>
-    // --- NOTIFICACIONES (notificaciones.php) ---
-    @GET("notificaciones.php")
-    fun obtenerNotificaciones(
-        @Query("id_usuario") idUsuario: Int = 1
-    ): Call<NotificacionesRespuesta>
-    // Ejemplo de referencia — ajusta ruta, anotación y parámetros a tu ApiService real:
-    @GET("carrito.php")
+    @POST("Inicio/carrito.php")
+    fun agregarAlCarritoInicio(@Body datos: CarritoPostRequest): Call<CarritoPostRespuesta>
+
+    @GET("Notificaciones/notificaciones.php")
+    fun obtenerNotificaciones(@Query("id_usuario") idUsuario: Int = 0): Call<NotificacionesRespuesta>
+
+    @GET("Inicio/carrito.php")
     fun obtenerCarritoBadge(@Query("id_usuario") idUsuario: Int): Call<CarritoGetRespuesta>
 
-    @POST("carrito.php")
+    @POST("Inicio/carrito.php")
     fun agregarProductoAlCarrito(@Body request: CarritoPostRequest): Call<CarritoPostRespuesta>
 
+    // Consultar dirección principal
+    @GET("perfil/direccion_principal.php")
+    fun obtenerDireccionPrincipal(): Call<clsRespuestaDireccionModelo>
+
+    // Actualizar dirección principal
+    @POST("perfil/direccion_principal.php")
+    fun actualizarDireccionPrincipal(
+        @Body datos: clsDatosDireccionModelo
+    ): Call<clsRespuestaDireccionModelo>
 
 }

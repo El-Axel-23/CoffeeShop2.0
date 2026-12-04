@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
@@ -14,19 +13,19 @@
         android:layout_height="0dp"
         android:fillViewport="true"
         android:scrollbars="none"
-        app:layout_constraintWidth_max="384dp"
-        app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintWidth_max="384dp">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:paddingStart="16dp"
-            android:paddingEnd="16dp"
             android:paddingTop="15dp"
+            android:paddingEnd="16dp"
             android:paddingBottom="16dp">
 
             <!-- Encabezado -->
@@ -34,20 +33,18 @@
                 android:layout_width="match_parent"
                 android:layout_height="48dp">
 
-                <!-- Regresar -->
                 <ImageButton
                     android:id="@+id/btnRegresar"
                     android:layout_width="48dp"
                     android:layout_height="48dp"
                     android:background="?attr/selectableItemBackgroundBorderless"
-                    android:src="@drawable/m_reg_ic_flecha_atras"
-                    android:padding="12dp"
                     android:contentDescription="@string/m_reg_volver"
+                    android:padding="12dp"
+                    android:src="@drawable/m_reg_ic_flecha_atras"
+                    app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintBottom_toBottomOf="parent"/>
+                    app:layout_constraintTop_toTopOf="parent" />
 
-                <!-- Título -->
                 <TextView
                     android:id="@+id/txtTituloRegistro"
                     android:layout_width="wrap_content"
@@ -56,20 +53,19 @@
                     android:textColor="#422018"
                     android:textSize="21sp"
                     android:textStyle="bold"
-                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintBottom_toBottomOf="parent"/>
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
 
-                <!-- Logo -->
                 <ImageView
                     android:layout_width="28dp"
                     android:layout_height="28dp"
-                    android:src="@drawable/m_login_ic_coffee"
                     android:contentDescription="@string/m_reg_logo"
+                    android:src="@drawable/m_login_ic_coffee"
+                    app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintBottom_toBottomOf="parent"/>
+                    app:layout_constraintTop_toTopOf="parent" />
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -80,7 +76,7 @@
                 android:layout_marginTop="18dp"
                 android:text="@string/m_reg_subtitulo"
                 android:textColor="#422018"
-                android:textSize="15sp"/>
+                android:textSize="15sp" />
 
             <!-- Nombre completo -->
             <LinearLayout
@@ -99,22 +95,23 @@
                     android:labelFor="@id/txtNombreCompleto"
                     android:text="@string/m_reg_nombre"
                     android:textColor="#422018"
-                    android:textSize="12sp"/>
+                    android:textSize="12sp" />
 
                 <EditText
                     android:id="@+id/txtNombreCompleto"
                     android:layout_width="match_parent"
                     android:layout_height="48dp"
+                    android:autofillHints="name"
                     android:background="@null"
                     android:hint="@string/m_reg_hint_nombre"
-                    android:inputType="textPersonName"
-                    android:autofillHints="name"
                     android:imeOptions="actionNext"
-                    android:singleLine="true"
+                    android:inputType="textPersonName|textCapWords"
+                    android:maxLength="120"
                     android:padding="0dp"
+                    android:singleLine="true"
                     android:textColor="#422018"
                     android:textColorHint="#68483A"
-                    android:textSize="15sp"/>
+                    android:textSize="15sp" />
 
             </LinearLayout>
 
@@ -135,24 +132,72 @@
                     android:labelFor="@id/txtCorreoRegistro"
                     android:text="@string/m_reg_correo"
                     android:textColor="#422018"
-                    android:textSize="12sp"/>
+                    android:textSize="12sp" />
 
                 <EditText
                     android:id="@+id/txtCorreoRegistro"
                     android:layout_width="match_parent"
                     android:layout_height="48dp"
+                    android:autofillHints="emailAddress"
                     android:background="@null"
                     android:hint="@string/m_reg_hint_correo"
-                    android:inputType="textEmailAddress"
-                    android:autofillHints="emailAddress"
                     android:imeOptions="actionNext"
-                    android:singleLine="true"
+                    android:inputType="textEmailAddress"
+                    android:maxLength="120"
                     android:padding="0dp"
+                    android:singleLine="true"
                     android:textColor="#422018"
                     android:textColorHint="#68483A"
-                    android:textSize="15sp"/>
+                    android:textSize="15sp" />
 
             </LinearLayout>
+
+            <!-- Número de teléfono -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="65dp"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/m_login_bg_campo"
+                android:orientation="vertical"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:labelFor="@id/txtTelefonoRegistro"
+                    android:text="@string/m_reg_telefono_opcional"
+                    android:textColor="#422018"
+                    android:textSize="12sp" />
+
+                <EditText
+                    android:id="@+id/txtTelefonoRegistro"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:autofillHints="phone"
+                    android:background="@null"
+                    android:hint="@string/m_datos_telefono"
+                    android:imeOptions="actionNext"
+                    android:inputType="phone"
+                    android:maxLength="10"
+                    android:padding="0dp"
+                    android:singleLine="true"
+                    android:textColor="#422018"
+                    android:textColorHint="#68483A"
+                    android:textSize="15sp" />
+
+            </LinearLayout>
+
+            <!-- Domicilio principal -->
+            <!-- Domicilio principal -->
+            <include
+                android:id="@+id/layoutDomicilio"
+                layout="@layout/m_layout_direccion"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:layout_marginBottom="12dp" />
 
             <!-- Contraseña -->
             <androidx.constraintlayout.widget.ConstraintLayout
@@ -173,38 +218,38 @@
                     android:textColor="#422018"
                     android:textSize="12sp"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"/>
+                    app:layout_constraintTop_toTopOf="parent" />
 
                 <EditText
                     android:id="@+id/txtContrasenaRegistro"
                     android:layout_width="0dp"
                     android:layout_height="48dp"
+                    android:autofillHints="newPassword"
                     android:background="@null"
                     android:hint="@string/m_reg_hint_contrasena"
-                    android:inputType="textPassword"
-                    android:autofillHints="newPassword"
                     android:imeOptions="actionNext"
-                    android:singleLine="true"
+                    android:inputType="textPassword"
                     android:padding="0dp"
+                    android:saveEnabled="false"
+                    android:singleLine="true"
                     android:textColor="#422018"
                     android:textColorHint="#68483A"
                     android:textSize="15sp"
-                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toStartOf="@id/btnVerContrasenaRegistro"
-                    app:layout_constraintBottom_toBottomOf="parent"/>
+                    app:layout_constraintStart_toStartOf="parent" />
 
-                <!-- Mostrar contraseña -->
                 <ImageButton
                     android:id="@+id/btnVerContrasenaRegistro"
                     android:layout_width="48dp"
                     android:layout_height="48dp"
                     android:background="?attr/selectableItemBackgroundBorderless"
-                    android:src="@drawable/m_login_ic_ojo_cerrado"
-                    android:padding="12dp"
                     android:contentDescription="@string/m_reg_mostrar_contrasena"
+                    android:padding="12dp"
+                    android:src="@drawable/m_login_ic_ojo_cerrado"
+                    app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintBottom_toBottomOf="parent"/>
+                    app:layout_constraintTop_toTopOf="parent" />
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -216,7 +261,7 @@
                 android:layout_marginTop="6dp"
                 android:text="@string/m_reg_minimo"
                 android:textColor="#422018"
-                android:textSize="12sp"/>
+                android:textSize="12sp" />
 
             <!-- Confirmar contraseña -->
             <androidx.constraintlayout.widget.ConstraintLayout
@@ -237,42 +282,70 @@
                     android:textColor="#422018"
                     android:textSize="12sp"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"/>
+                    app:layout_constraintTop_toTopOf="parent" />
 
                 <EditText
                     android:id="@+id/txtConfirmarContrasena"
                     android:layout_width="0dp"
                     android:layout_height="48dp"
+                    android:autofillHints="newPassword"
                     android:background="@null"
                     android:hint="@string/m_reg_hint_confirmar"
-                    android:inputType="textPassword"
-                    android:autofillHints="newPassword"
                     android:imeOptions="actionDone"
-                    android:singleLine="true"
+                    android:inputType="textPassword"
                     android:padding="0dp"
+                    android:saveEnabled="false"
+                    android:singleLine="true"
                     android:textColor="#422018"
                     android:textColorHint="#68483A"
                     android:textSize="15sp"
-                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toStartOf="@id/btnVerConfirmar"
-                    app:layout_constraintBottom_toBottomOf="parent"/>
+                    app:layout_constraintStart_toStartOf="parent" />
 
-                <!-- Mostrar confirmación -->
                 <ImageButton
                     android:id="@+id/btnVerConfirmar"
                     android:layout_width="48dp"
                     android:layout_height="48dp"
                     android:background="?attr/selectableItemBackgroundBorderless"
-                    android:src="@drawable/m_login_ic_ojo_cerrado"
-                    android:padding="12dp"
                     android:contentDescription="@string/m_reg_mostrar_confirmar"
+                    android:padding="12dp"
+                    android:src="@drawable/m_login_ic_ojo_cerrado"
+                    app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintBottom_toBottomOf="parent"/>
+                    app:layout_constraintTop_toTopOf="parent" />
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 
-            <!-- Términos y condiciones -->
+            <!-- Documentos legales -->
+            <TextView
+                android:id="@+id/txtDatosTerminos"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:minHeight="48dp"
+                android:text="@string/m_datos_terminos"
+                android:textColor="#422018"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/txtDatosPrivacidad"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:minHeight="48dp"
+                android:text="@string/m_datos_privacidad"
+                android:textColor="#422018"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <!-- Aceptación de documentos -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -286,23 +359,23 @@
                     android:layout_height="48dp"
                     android:button="@drawable/m_reg_selector_terminos"
                     android:buttonTint="@null"
-                    app:buttonTint="@null"
                     android:checked="false"
+                    android:contentDescription="@string/m_reg_acepto_documentos"
                     android:gravity="center_vertical"
-                    android:contentDescription="@string/m_reg_aceptar_terminos"/>
+                    app:buttonTint="@null" />
 
                 <TextView
                     android:id="@+id/txtTerminos"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="@string/m_reg_terminos"
+                    android:text="@string/m_reg_acepto_documentos"
                     android:textColor="#422018"
-                    android:textSize="13sp"/>
+                    android:textSize="13sp" />
 
             </LinearLayout>
 
-            <!-- Botón crear cuenta -->
+            <!-- Crear cuenta -->
             <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/btnCrearCuenta"
                 android:layout_width="match_parent"
@@ -310,13 +383,13 @@
                 android:layout_marginTop="12dp"
                 android:background="@drawable/m_login_bg_boton"
                 android:backgroundTint="#422018"
-                app:backgroundTint="#422018"
+                android:elevation="0dp"
                 android:text="@string/m_reg_crear_cuenta"
                 android:textAllCaps="false"
                 android:textColor="#FFFFFF"
                 android:textSize="16sp"
                 android:textStyle="bold"
-                android:elevation="0dp"/>
+                app:backgroundTint="#422018" />
 
             <!-- Separador -->
             <LinearLayout
@@ -330,7 +403,7 @@
                     android:layout_width="0dp"
                     android:layout_height="1dp"
                     android:layout_weight="1"
-                    android:background="#E8CBAE"/>
+                    android:background="#E8CBAE" />
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -339,13 +412,13 @@
                     android:layout_marginEnd="14dp"
                     android:text="@string/m_reg_separador"
                     android:textColor="#422018"
-                    android:textSize="14sp"/>
+                    android:textSize="14sp" />
 
                 <View
                     android:layout_width="0dp"
                     android:layout_height="1dp"
                     android:layout_weight="1"
-                    android:background="#E8CBAE"/>
+                    android:background="#E8CBAE" />
 
             </LinearLayout>
 
@@ -357,8 +430,8 @@
                 android:layout_marginTop="16dp"
                 android:background="@drawable/m_login_bg_social"
                 android:clickable="true"
-                android:focusable="true"
-                android:contentDescription="@string/m_reg_google">
+                android:contentDescription="@string/m_reg_google"
+                android:focusable="true">
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -368,7 +441,7 @@
                     android:text="@string/m_reg_letra_google"
                     android:textColor="#422018"
                     android:textSize="24sp"
-                    android:textStyle="bold"/>
+                    android:textStyle="bold" />
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -376,36 +449,7 @@
                     android:layout_gravity="center"
                     android:text="@string/m_reg_google"
                     android:textColor="#422018"
-                    android:textSize="14sp"/>
-
-            </FrameLayout>
-
-            <!-- Registro con Apple -->
-            <FrameLayout
-                android:id="@+id/btnRegistroApple"
-                android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:layout_marginTop="12dp"
-                android:background="@drawable/m_login_bg_social"
-                android:clickable="true"
-                android:focusable="true"
-                android:contentDescription="@string/m_reg_apple">
-
-                <ImageView
-                    android:layout_width="22dp"
-                    android:layout_height="22dp"
-                    android:layout_gravity="start|center_vertical"
-                    android:layout_marginStart="22dp"
-                    android:src="@drawable/m_login_ic_apple"
-                    android:contentDescription="@null"/>
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center"
-                    android:text="@string/m_reg_apple"
-                    android:textColor="#422018"
-                    android:textSize="14sp"/>
+                    android:textSize="14sp" />
 
             </FrameLayout>
 
@@ -422,21 +466,21 @@
                     android:layout_height="wrap_content"
                     android:text="@string/m_reg_ya_tienes"
                     android:textColor="#422018"
-                    android:textSize="14sp"/>
+                    android:textSize="14sp" />
 
                 <TextView
                     android:id="@+id/txtIrLogin"
                     android:layout_width="wrap_content"
                     android:layout_height="48dp"
-                    android:minWidth="48dp"
                     android:layout_marginStart="8dp"
+                    android:clickable="true"
+                    android:focusable="true"
                     android:gravity="center"
+                    android:minWidth="48dp"
                     android:text="@string/m_reg_inicia_sesion"
                     android:textColor="#422018"
                     android:textSize="14sp"
-                    android:textStyle="bold"
-                    android:clickable="true"
-                    android:focusable="true"/>
+                    android:textStyle="bold" />
 
             </LinearLayout>
 

@@ -29,6 +29,8 @@
     <string name="login_mostrar_contrasena">Mostrar contraseña</string>
     <string name="login_ocultar_contrasena">Ocultar contraseña</string>
 
+    <string name="login_invitado">Continuar como invitado</string>
+
 
     <!-- Strings de crear cuenta -->
     <string name="m_reg_volver">Regresar</string>
@@ -153,5 +155,88 @@
     <string name="m_fav_eliminar">Eliminar de favoritos</string>
     <string name="m_fav_no_disponible">No disponible</string>
 
+    <!-- Documentos legales -->
+    <string name="google_terminos_url">https://madison.4buthh.com/coffee_shop_api/legal/terminos_condiciones.html</string>
+    <string name="google_privacidad_url">https://madison.4buthh.com/coffee_shop_api/legal/aviso_privacidad.html</string>
+
+    <!-- Datos personales -->
+    <string name="m_datos_titulo">Completa tu perfil</string>
+    <string name="m_datos_consulta">Datos personales</string>
+    <string name="m_datos_descripcion">Completa tu información personal.</string>
+    <string name="m_datos_nombre">Nombre completo</string>
+    <string name="m_datos_correo">Correo electrónico</string>
+    <string name="m_datos_correo_verificado">Correo verificado por Google</string>
+    <string name="m_datos_telefono">Número de teléfono</string>
+    <string name="m_datos_contrasena">Crear contraseña</string>
+    <string name="m_datos_confirmar">Confirmar contraseña</string>
+    <string name="m_datos_requisitos">Mínimo 8 caracteres, una mayúscula, una minúscula, un número y un símbolo.</string>
+    <string name="m_datos_mostrar">Mostrar contraseña</string>
+    <string name="m_datos_ocultar">Ocultar contraseña</string>
+    <string name="m_datos_terminos">Términos y condiciones</string>
+    <string name="m_datos_privacidad">Aviso de privacidad</string>
+    <string name="m_datos_aceptar">Acepto los términos y condiciones.</string>
+    <string name="m_datos_leer_privacidad">He leído el aviso de privacidad.</string>
+    <string name="m_datos_guardar">Guardar y continuar</string>
+    <string name="m_datos_cancelar">Cancelar</string>
+    <string name="m_datos_cerrar">Cerrar</string>
+    <string name="m_datos_sin_telefono">No registrado</string>
+
+    <!-- Domicilio -->
+    <string name="m_direccion_titulo">Domicilio principal</string>
+    <string name="m_direccion_campo">Dirección</string>
+    <string name="m_direccion_hint">Calle, número, colonia, municipio y código postal</string>
+    <string name="m_direccion_referencias">Referencias</string>
+    <string name="m_direccion_referencias_hint">Color de la casa, entre calles o lugares cercanos</string>
+    <string name="m_direccion_descripcion">Esta dirección se utilizará en tus pedidos a domicilio.</string>
+
+    <!-- Acciones de domicilio -->
+    <string name="m_direccion_editar">Editar dirección de entrega</string>
+    <string name="m_direccion_actualizar">Actualizar dirección principal</string>
+    <string name="m_direccion_usar_principal">Usar dirección principal</string>
+    <string name="m_direccion_guardar">Guardar dirección</string>
+    <string name="m_direccion_temporal">El cambio se aplicará únicamente a este pedido.</string>
+    <string name="m_direccion_permanente">La nueva dirección se utilizará en tus próximas compras.</string>
+    <string name="m_direccion_no_registrada">No tienes una dirección registrada.</string>
+
+    <!-- Validaciones -->
+    <string name="m_error_nombre">Ingresa únicamente letras y espacios.</string>
+    <string name="m_error_telefono">Ingresa un número de teléfono válido.</string>
+    <string name="m_error_direccion">Ingresa una dirección válida.</string>
+    <string name="m_error_referencias">Ingresa referencias válidas.</string>
+
+    <!-- Teléfono del registro tradicional -->
+    <string name="m_reg_telefono_opcional">Número de teléfono (opcional)</string>
+
+    <!-- Aceptación de documentos -->
+    <string name="m_reg_acepto_documentos">Acepto los términos y condiciones y he leído el aviso de privacidad.</string>
+
+    <!-- Perfil -->
+    <string name="m_perfil_datos_personales">Datos personales</string>
+
+    <!-- Domicilio de entrega -->
+    <string name="m_carrito_editar_temporal">Cambiar solo para este pedido</string>
+    <string name="m_carrito_domicilio_cargando">Consultando domicilio...</string>
+    <string name="m_carrito_domicilio_principal">Domicilio principal</string>
+    <string name="m_carrito_domicilio_temporal">Domicilio temporal</string>
+    <string name="m_carrito_domicilio_incompleto">Registra una dirección y referencias válidas.</string>
+    <string name="m_carrito_domicilio_error">No se pudo consultar el domicilio.</string>
+    <string name="m_carrito_sin_datos">Sin registrar</string>
+
+    <!-- Cantidad del producto -->
+    <string name="m_producto_cantidad">Cantidad</string>
+    <string name="m_producto_total">Total del producto:</string>
+    <string name="m_producto_disminuir">Disminuir cantidad</string>
+    <string name="m_producto_aumentar">Aumentar cantidad</string>
+    <string name="m_producto_cantidad_invalida">La cantidad debe estar entre 1 y 99.</string>
+
+    <!-- Eliminar producto del carrito -->
+    <string name="m_carrito_eliminar">Eliminar producto</string>
+    <string name="m_carrito_confirmar_eliminar">¿Deseas eliminar este producto de tu carrito?</string>
+    <string name="m_carrito_eliminado">Producto eliminado correctamente.</string>
+    <string name="m_carrito_error_eliminar">No fue posible eliminar el producto.</string>
+    <string name="m_carrito_foto_producto">Foto del producto</string>
+    <string name="m_carrito_cancelar_eliminar">Cancelar</string>
+
+    <string name="m_carrito_eliminar_producto">Eliminar %1$s del carrito</string>
     <!---->
 </resources>

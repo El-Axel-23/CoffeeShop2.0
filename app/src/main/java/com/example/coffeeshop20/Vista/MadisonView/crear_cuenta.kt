@@ -1,9 +1,8 @@
 package com.example.coffeeshop20.Vista.MadisonView
 
 import android.content.Intent
+import android.graphics.Paint
 import android.os.Bundle
-import android.text.method.HideReturnsTransformationMethod
-import android.text.method.PasswordTransformationMethod
 import android.view.View
 import android.widget.Button
 import android.widget.CheckBox
@@ -11,48 +10,62 @@ import android.widget.EditText
 import android.widget.ImageButton
 import android.widget.TextView
 import android.widget.Toast
+import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import com.example.coffeeshop20.R
+import com.example.coffeeshop20.Modelo.MadisonModel.clsUsuarioLoginModelo
+import com.example.coffeeshop20.Modelo.MadisonModel.clsUsuarioSesionModelo
 import com.example.coffeeshop20.Presentador.MadisonPresenter.clsRegistroPresentador
+import com.example.coffeeshop20.Presentador.MadisonPresenter.clsLoginPresentador
+import com.example.coffeeshop20.Vista.YeseniaActivity.InicioActivity
 
 class crear_cuenta : AppCompatActivity(),
     clsRegistroPresentador.VistaRegistro,
+    clsLoginPresentador.VistaLogin,
     View.OnClickListener {
 
     private lateinit var btnRegresar: ImageButton
     private lateinit var txtNombreCompleto: EditText
     private lateinit var txtCorreoRegistro: EditText
+    private lateinit var txtTelefonoRegistro: EditText
+    private lateinit var txtDireccion: EditText
+    private lateinit var txtReferencias: EditText
     private lateinit var txtContrasenaRegistro: EditText
     private lateinit var txtConfirmarContrasena: EditText
+
     private lateinit var btnVerContrasenaRegistro: ImageButton
     private lateinit var btnVerConfirmar: ImageButton
     private lateinit var chkTerminos: CheckBox
     private lateinit var btnCrearCuenta: Button
     private lateinit var btnRegistroGoogle: View
-    private lateinit var btnRegistroApple: View
     private lateinit var txtIrLogin: TextView
 
     private lateinit var presentador: clsRegistroPresentador
-
-    private var contrasenaVisible = false
-
-    private var confirmarVisible = false
+    private lateinit var loginPresentador: clsLoginPresentador
+    private lateinit var google: clsGoogleVista
 
     override fun onCreate(savedInstanceState: Bundle?) {
 
         super.onCreate(savedInstanceState)
 
+        enableEdgeToEdge()
+
         setContentView(R.layout.activity_crear_cuenta)
 
-        // Inicializar el presentador
+        clsPantallaVista.ajustar(this)
+
         presentador = clsRegistroPresentador(this)
+
+        loginPresentador = clsLoginPresentador(this)
+
+        google = clsGoogleVista(this, loginPresentador)
 
         inicializarComponentes()
 
         configurarEventos()
     }
 
-    // Obtener los componentes del XML
+    // Inicializar componentes
     private fun inicializarComponentes() {
 
         btnRegresar = findViewById(R.id.btnRegresar)
@@ -61,13 +74,17 @@ class crear_cuenta : AppCompatActivity(),
 
         txtCorreoRegistro = findViewById(R.id.txtCorreoRegistro)
 
+        txtTelefonoRegistro = findViewById(R.id.txtTelefonoRegistro)
+
+        txtDireccion = findViewById(R.id.txtDatosDireccion)
+
+        txtReferencias = findViewById(R.id.txtDatosReferencias)
+
         txtContrasenaRegistro = findViewById(R.id.txtContrasenaRegistro)
 
         txtConfirmarContrasena = findViewById(R.id.txtConfirmarContrasena)
 
-        btnVerContrasenaRegistro = findViewById(
-            R.id.btnVerContrasenaRegistro
-        )
+        btnVerContrasenaRegistro = findViewById(R.id.btnVerContrasenaRegistro)
 
         btnVerConfirmar = findViewById(R.id.btnVerConfirmar)
 
@@ -77,180 +94,100 @@ class crear_cuenta : AppCompatActivity(),
 
         btnRegistroGoogle = findViewById(R.id.btnRegistroGoogle)
 
-        btnRegistroApple = findViewById(R.id.btnRegistroApple)
-
         txtIrLogin = findViewById(R.id.txtIrLogin)
     }
 
-    // Configurar los eventos
+    // Configurar eventos
     private fun configurarEventos() {
 
-        btnRegresar.setOnClickListener(this)
+        // Permitir únicamente letras en el nombre
+        clsPantallaVista.filtrarNombre(txtNombreCompleto)
 
-        btnCrearCuenta.setOnClickListener(this)
+        // Configurar contraseñas
+        clsPantallaVista.configurarContrasena(
+            txtContrasenaRegistro,
+            btnVerContrasenaRegistro
+        )
 
-        btnVerContrasenaRegistro.setOnClickListener(this)
+        clsPantallaVista.configurarContrasena(
+            txtConfirmarContrasena,
+            btnVerConfirmar
+        )
 
-        btnVerConfirmar.setOnClickListener(this)
+        // Configurar documentos legales
+        clsPantallaVista.configurarDocumentos(
+            this,
+            findViewById<View>(R.id.main)
+        )
 
-        btnRegistroGoogle.setOnClickListener(this)
+        // Subrayar enlace
+        txtIrLogin.paintFlags =
+            txtIrLogin.paintFlags or Paint.UNDERLINE_TEXT_FLAG
 
-        btnRegistroApple.setOnClickListener(this)
+        // Conectar botones
+        for (componente in arrayOf(
+            btnRegresar,
+            btnCrearCuenta,
+            btnRegistroGoogle,
+            txtIrLogin
+        )) {
 
-        txtIrLogin.setOnClickListener(this)
+            componente.setOnClickListener(this)
+        }
     }
 
-    // Eventos de los botones
     override fun onClick(v: View) {
 
         when (v.id) {
 
-            R.id.btnRegresar -> {
+            R.id.btnRegresar -> finish()
 
-                finish()
-            }
+            R.id.btnCrearCuenta -> registrarUsuario()
 
-            R.id.btnCrearCuenta -> {
+            R.id.txtIrLogin -> irInicioSesion()
 
-                registrarUsuario()
-            }
-
-            R.id.btnVerContrasenaRegistro -> {
-
-                mostrarOcultarContrasena()
-            }
-
-            R.id.btnVerConfirmar -> {
-
-                mostrarOcultarConfirmacion()
-            }
-
-            R.id.btnRegistroGoogle -> {
-
-                mostrarMensaje(
-                    "Registro con Google pendiente."
-                )
-            }
-
-            R.id.btnRegistroApple -> {
-
-                mostrarMensaje(
-                    "Registro con Apple pendiente."
-                )
-            }
-
-            R.id.txtIrLogin -> {
-
-                irInicioSesion()
-            }
+            R.id.btnRegistroGoogle -> registrarGoogle()
         }
     }
 
-    // Obtener los datos ingresados
+    // Registro tradicional
     private fun registrarUsuario() {
 
-        txtNombreCompleto.error = null
+        // Limpiar errores anteriores
+        for (campo in arrayOf(
+            txtNombreCompleto,
+            txtCorreoRegistro,
+            txtTelefonoRegistro,
+            txtDireccion,
+            txtReferencias,
+            txtContrasenaRegistro,
+            txtConfirmarContrasena
+        )) {
 
-        txtCorreoRegistro.error = null
-
-        txtContrasenaRegistro.error = null
-
-        txtConfirmarContrasena.error = null
+            campo.error = null
+        }
 
         chkTerminos.error = null
 
-        val nombre = txtNombreCompleto.text.toString()
-
-        val correo = txtCorreoRegistro.text.toString()
-
-        val contrasena = txtContrasenaRegistro.text.toString()
-
-        val confirmarContrasena =
-            txtConfirmarContrasena.text.toString()
-
-        val aceptoTerminos = chkTerminos.isChecked
-
+        // Enviar información al presentador
         presentador.crearCuenta(
-            nombre,
-            correo,
-            contrasena,
-            confirmarContrasena,
-            aceptoTerminos
+            nombreCompleto = txtNombreCompleto.text.toString(),
+            correo = txtCorreoRegistro.text.toString(),
+            telefono = txtTelefonoRegistro.text.toString(),
+            direccion = txtDireccion.text.toString(),
+            referencias = txtReferencias.text.toString(),
+            contrasena = txtContrasenaRegistro.text.toString(),
+            confirmarContrasena = txtConfirmarContrasena.text.toString(),
+            aceptoTerminos = chkTerminos.isChecked
         )
     }
 
-    // Mostrar u ocultar la contraseña
-    private fun mostrarOcultarContrasena() {
+    // Registro mediante Google
+    private fun registrarGoogle() {
 
-        if (contrasenaVisible) {
+        chkTerminos.error = null
 
-            txtContrasenaRegistro.transformationMethod =
-                PasswordTransformationMethod.getInstance()
-
-            btnVerContrasenaRegistro.setImageResource(
-                R.drawable.m_login_ic_ojo_cerrado
-            )
-
-            btnVerContrasenaRegistro.contentDescription =
-                getString(R.string.m_reg_mostrar_contrasena)
-
-            contrasenaVisible = false
-
-        } else {
-
-            txtContrasenaRegistro.transformationMethod =
-                HideReturnsTransformationMethod.getInstance()
-
-            btnVerContrasenaRegistro.setImageResource(
-                R.drawable.m_login_ic_ojo
-            )
-
-            btnVerContrasenaRegistro.contentDescription =
-                getString(R.string.m_reg_ocultar_contrasena)
-
-            contrasenaVisible = true
-        }
-
-        txtContrasenaRegistro.setSelection(
-            txtContrasenaRegistro.text.length
-        )
-    }
-
-    // Mostrar u ocultar la confirmación
-    private fun mostrarOcultarConfirmacion() {
-
-        if (confirmarVisible) {
-
-            txtConfirmarContrasena.transformationMethod =
-                PasswordTransformationMethod.getInstance()
-
-            btnVerConfirmar.setImageResource(
-                R.drawable.m_login_ic_ojo_cerrado
-            )
-
-            btnVerConfirmar.contentDescription =
-                getString(R.string.m_reg_mostrar_confirmar)
-
-            confirmarVisible = false
-
-        } else {
-
-            txtConfirmarContrasena.transformationMethod =
-                HideReturnsTransformationMethod.getInstance()
-
-            btnVerConfirmar.setImageResource(
-                R.drawable.m_login_ic_ojo
-            )
-
-            btnVerConfirmar.contentDescription =
-                getString(R.string.m_reg_ocultar_confirmar)
-
-            confirmarVisible = true
-        }
-
-        txtConfirmarContrasena.setSelection(
-            txtConfirmarContrasena.text.length
-        )
+        google.iniciar()
     }
 
     // Mostrar mensajes
@@ -263,100 +200,185 @@ class crear_cuenta : AppCompatActivity(),
         ).show()
     }
 
-    // Mostrar error en el nombre
+    // Error de nombre
     override fun errorNombre(mensaje: String) {
 
-        txtNombreCompleto.error = mensaje
-
-        txtNombreCompleto.requestFocus()
+        clsPantallaVista.mostrarError(
+            txtNombreCompleto,
+            mensaje
+        )
     }
 
-    // Mostrar error en el correo
+    // Error de correo
     override fun errorCorreo(mensaje: String) {
 
-        txtCorreoRegistro.error = mensaje
-
-        txtCorreoRegistro.requestFocus()
+        clsPantallaVista.mostrarError(
+            txtCorreoRegistro,
+            mensaje
+        )
     }
 
-    // Mostrar error en la contraseña
+    // Error de teléfono
+    override fun errorTelefono(mensaje: String) {
+
+        clsPantallaVista.mostrarError(
+            txtTelefonoRegistro,
+            mensaje
+        )
+    }
+
+    // Error de dirección
+    override fun errorDireccion(mensaje: String) {
+
+        clsPantallaVista.mostrarError(
+            txtDireccion,
+            mensaje
+        )
+    }
+
+    // Error de referencias
+    override fun errorReferencias(mensaje: String) {
+
+        clsPantallaVista.mostrarError(
+            txtReferencias,
+            mensaje
+        )
+    }
+
+    // Error de contraseña
     override fun errorContrasena(mensaje: String) {
 
-        txtContrasenaRegistro.error = mensaje
-
-        txtContrasenaRegistro.requestFocus()
+        clsPantallaVista.mostrarError(
+            txtContrasenaRegistro,
+            mensaje
+        )
     }
 
-    // Mostrar error en la confirmación
-    override fun errorConfirmarContrasena(mensaje: String) {
+    // Error de confirmación
+    override fun errorConfirmarContrasena(
+        mensaje: String
+    ) {
 
-        txtConfirmarContrasena.error = mensaje
-
-        txtConfirmarContrasena.requestFocus()
+        clsPantallaVista.mostrarError(
+            txtConfirmarContrasena,
+            mensaje
+        )
     }
 
-    // Mostrar error en los términos
+    // Error de documentos legales
     override fun errorTerminos(mensaje: String) {
+
+        chkTerminos.requestFocus()
 
         chkTerminos.error = mensaje
 
         mostrarMensaje(mensaje)
     }
 
-    // Controlar el botón durante la petición
+    // Controlar componentes durante la petición
     override fun mostrarCargando(cargando: Boolean) {
 
-        btnCrearCuenta.isEnabled = !cargando
+        for (componente in arrayOf(
+            btnRegresar,
+            btnCrearCuenta,
+            btnRegistroGoogle,
+            txtIrLogin,
+            txtNombreCompleto,
+            txtCorreoRegistro,
+            txtTelefonoRegistro,
+            txtDireccion,
+            txtReferencias,
+            txtContrasenaRegistro,
+            txtConfirmarContrasena,
+            btnVerContrasenaRegistro,
+            btnVerConfirmar,
+            chkTerminos
+        )) {
 
-        txtNombreCompleto.isEnabled = !cargando
-
-        txtCorreoRegistro.isEnabled = !cargando
-
-        txtContrasenaRegistro.isEnabled = !cargando
-
-        txtConfirmarContrasena.isEnabled = !cargando
-
-        chkTerminos.isEnabled = !cargando
-
-        if (cargando) {
-
-            btnCrearCuenta.setText(
-                R.string.m_reg_cargando
-            )
-
-        } else {
-
-            btnCrearCuenta.setText(
-                R.string.m_reg_crear_cuenta
-            )
+            componente.isEnabled = !cargando
         }
+
+        btnCrearCuenta.setText(
+            if (cargando)
+                R.string.m_reg_cargando
+            else
+                R.string.m_reg_crear_cuenta
+        )
+
+        // Controlar formulario de Google
+        google.mostrarCargando(cargando)
     }
 
-    // Registro correcto
+    // Registro tradicional correcto
     override fun registroCorrecto() {
+
+        limpiarContrasenas()
 
         irInicioSesion()
     }
 
-    // Regresar al inicio de sesión
-    private fun irInicioSesion() {
+    // Registro con Google correcto
+    override fun inicioCorrecto(
+        usuario: clsUsuarioLoginModelo
+    ) {
 
-        val intent = Intent(
+        google.cerrarFormulario()
+
+        limpiarContrasenas()
+
+        clsUsuarioSesionModelo.guardar(usuario)
+
+        val inicio = Intent(
             this,
-            iniciar_sesion::class.java
+            InicioActivity::class.java
         )
 
-        intent.flags =
-            Intent.FLAG_ACTIVITY_CLEAR_TOP or
-                    Intent.FLAG_ACTIVITY_SINGLE_TOP
+        inicio.flags =
+            Intent.FLAG_ACTIVITY_NEW_TASK or
+                    Intent.FLAG_ACTIVITY_CLEAR_TASK
 
-        startActivity(intent)
+        startActivity(inicio)
 
         finish()
     }
 
-    // Cancelar la petición al cerrar la vista
+    // Limpiar contraseñas
+    private fun limpiarContrasenas() {
+
+        txtContrasenaRegistro.text.clear()
+
+        txtConfirmarContrasena.text.clear()
+    }
+
+    // Regresar al Login
+    private fun irInicioSesion() {
+
+        val login = Intent(
+            this,
+            iniciar_sesion::class.java
+        )
+
+        login.putExtra(
+            "desde_navegacion",
+            intent.getBooleanExtra(
+                "desde_navegacion",
+                false
+            )
+        )
+
+        login.flags =
+            Intent.FLAG_ACTIVITY_CLEAR_TOP or
+                    Intent.FLAG_ACTIVITY_SINGLE_TOP
+
+        startActivity(login)
+
+        finish()
+    }
+
+    // Cancelar peticiones
     override fun onDestroy() {
+
+        google.cancelar()
 
         presentador.cancelarPeticion()
 

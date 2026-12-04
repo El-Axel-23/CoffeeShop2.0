@@ -12,75 +12,55 @@ class clsRecuperarPresentador(
     private val modelo = clsRecuperarModelo()
 
     private var correoSolicitado = ""
-
     private var ultimoCorreo = ""
-
     private var ultimoEnvio = 0L
-
     private var cargando = false
 
+    private val tiempoEspera = 60_000L
+
     interface VistaRecuperar {
-
         fun mostrarMensaje(mensaje: String)
-
         fun errorCorreo(mensaje: String)
-
         fun mostrarCargando(cargando: Boolean)
-
         fun mostrarCorreoEnviado()
     }
 
-    // Validar el correo electrónico
+    // Validar correo electrónico
     fun recuperarContrasena(correo: String) {
 
         val correoUsuario = correo.trim()
 
-        if (correoUsuario.isEmpty()) {
+        when {
 
-            vista.errorCorreo(
-                "Ingresa tu correo electrónico."
-            )
+            correoUsuario.isEmpty() ->
+                vista.errorCorreo("Ingresa tu correo electrónico.")
 
-            return
+            correoUsuario.toByteArray(Charsets.UTF_8).size > 120 ||
+                    !Patterns.EMAIL_ADDRESS.matcher(correoUsuario).matches() ->
+                vista.errorCorreo("Ingresa un correo electrónico válido.")
+
+            else -> enviarSolicitud(correoUsuario)
         }
-
-        if (
-            !Patterns.EMAIL_ADDRESS.matcher(correoUsuario).matches() ||
-            correoUsuario.toByteArray(Charsets.UTF_8).size > 120
-        ) {
-
-            vista.errorCorreo(
-                "Ingresa un correo electrónico válido."
-            )
-
-            return
-        }
-
-        enviarSolicitud(correoUsuario)
     }
 
-    // Enviar la solicitud de recuperación
+    // Enviar solicitud
     private fun enviarSolicitud(correo: String) {
 
-        if (cargando) {
-            return
-        }
+        if (cargando) return
 
-        val tiempoActual = SystemClock.elapsedRealtime()
+        val transcurrido =
+            SystemClock.elapsedRealtime() - ultimoEnvio
 
-        val tiempoTranscurrido = tiempoActual - ultimoEnvio
-
-        // Evitar solicitudes repetidas
         if (
             correo.equals(ultimoCorreo, ignoreCase = true) &&
-            tiempoTranscurrido < 60000
+            transcurrido < tiempoEspera
         ) {
 
-            val segundosRestantes =
-                (60000 - tiempoTranscurrido + 999) / 1000
+            val segundos =
+                (tiempoEspera - transcurrido + 999) / 1000
 
             vista.mostrarMensaje(
-                "Espera $segundosRestantes segundos para reenviar el código."
+                "Espera $segundos segundos para reenviar el código."
             )
 
             return
@@ -88,62 +68,53 @@ class clsRecuperarPresentador(
 
         correoSolicitado = correo
 
-        cargando = true
-
-        vista.mostrarCargando(true)
-
-        modelo.recuperarContrasena(
-            correoSolicitado,
-            this
-        )
+        cambiarCarga(true)
+        modelo.recuperarContrasena(correo, this)
     }
 
-    // Reenviar el código al mismo correo
+    // Reenviar código
     fun reenviarCodigo() {
 
         if (ultimoCorreo.isEmpty()) {
-
-            vista.mostrarMensaje(
-                "Primero debes solicitar un código."
-            )
-
+            vista.mostrarMensaje("Primero debes solicitar un código.")
             return
         }
 
         enviarSolicitud(ultimoCorreo)
     }
 
-    // Solicitud procesada correctamente
+    // Solicitud correcta
     override fun recuperacionCorrecta(
         respuesta: clsRespuestaRecuperarModelo
     ) {
 
-        cargando = false
-
         ultimoCorreo = correoSolicitado
-
         ultimoEnvio = SystemClock.elapsedRealtime()
 
-        vista.mostrarCargando(false)
+        cambiarCarga(false)
 
         vista.mostrarCorreoEnviado()
-
         vista.mostrarMensaje(respuesta.message)
     }
 
     // Solicitud incorrecta
     override fun recuperacionIncorrecta(mensaje: String) {
 
-        cargando = false
-
-        vista.mostrarCargando(false)
-
+        cambiarCarga(false)
         vista.mostrarMensaje(mensaje)
     }
 
-    // Cancelar la petición
+    // Controlar carga
+    private fun cambiarCarga(estado: Boolean) {
+
+        cargando = estado
+        vista.mostrarCargando(estado)
+    }
+
+    // Cancelar petición
     fun cancelarPeticion() {
 
         modelo.cancelarPeticion()
+        cargando = false
     }
 }

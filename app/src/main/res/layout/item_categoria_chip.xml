@@ -1,22 +1,30 @@
-<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/cardChip"
     android:layout_width="wrap_content"
-    android:layout_height="40dp"
+    android:layout_height="wrap_content"
     android:layout_marginEnd="8dp"
     android:clickable="true"
     android:focusable="true"
-    app:cardBackgroundColor="#F7E9DA"
-    app:cardCornerRadius="20dp"
-    app:cardElevation="0dp">
+    app:cardBackgroundColor="@color/tarjeta"
+    app:cardCornerRadius="24dp"
+    app:cardElevation="0dp"
+    app:strokeWidth="0dp">
 
     <TextView
         android:id="@+id/txtChip"
         android:layout_width="wrap_content"
-        android:layout_height="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="48dp"
         android:gravity="center"
-        android:paddingHorizontal="16dp"
-        android:textColor="#3B1F14"
+        android:paddingHorizontal="18dp"
+        android:paddingVertical="10dp"
+        android:textColor="@color/cafe"
         android:textSize="14sp"
-        android:textStyle="bold" />
+        android:textStyle="bold"
+        tools:text="Cafés"/>
+
 </com.google.android.material.card.MaterialCardView>

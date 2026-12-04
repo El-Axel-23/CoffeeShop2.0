@@ -1,6 +1,5 @@
 package com.example.coffeeshop20.Presentador.MadisonPresenter
 
-import android.util.Patterns
 import com.example.coffeeshop20.Modelo.MadisonModel.clsDatosRegistroModelo
 import com.example.coffeeshop20.Modelo.MadisonModel.clsRegistroModelo
 import com.example.coffeeshop20.Modelo.MadisonModel.clsRespuestaRegistroModelo
@@ -10,173 +9,117 @@ class clsRegistroPresentador(
 ) : clsRegistroModelo.RespuestaRegistro {
 
     private val modelo = clsRegistroModelo()
+    private val validar = ValidacionesPresentador
+
+    private var cargando = false
 
     interface VistaRegistro {
 
         fun mostrarMensaje(mensaje: String)
-
         fun errorNombre(mensaje: String)
-
         fun errorCorreo(mensaje: String)
-
+        fun errorTelefono(mensaje: String)
+        fun errorDireccion(mensaje: String)
+        fun errorReferencias(mensaje: String)
         fun errorContrasena(mensaje: String)
-
         fun errorConfirmarContrasena(mensaje: String)
-
         fun errorTerminos(mensaje: String)
-
         fun mostrarCargando(cargando: Boolean)
-
         fun registroCorrecto()
     }
 
-    // Validar los datos del registro
+    // Validar y registrar usuario
     fun crearCuenta(
         nombreCompleto: String,
         correo: String,
+        telefono: String,
+        direccion: String,
+        referencias: String,
         contrasena: String,
         confirmarContrasena: String,
         aceptoTerminos: Boolean
     ) {
 
+        if (cargando) return
+
+        // Preparar datos
         val nombre = nombreCompleto.trim()
-
         val correoUsuario = correo.trim()
+        val telefonoUsuario = telefono.trim()
 
-        // Validar el nombre
-        if (nombre.isEmpty()) {
+        val domicilio = validar.limpiarDomicilio(direccion)
+        val referencia = validar.limpiarDomicilio(referencias)
 
-            vista.errorNombre(
-                "Ingresa tu nombre completo."
-            )
+        // Validar campos
+        val errorNombre = validar.errorNombre(nombre)
 
-            return
-        }
+        val errorCorreo = validar.errorCorreo(correoUsuario)
 
-        if (Character.codePointCount(nombre, 0, nombre.length) > 120) {
-
-            vista.errorNombre(
-                "El nombre completo es demasiado largo."
-            )
-
-            return
-        }
-
-        // Validar el correo
-        if (correoUsuario.isEmpty()) {
-
-            vista.errorCorreo(
-                "Ingresa tu correo electrónico."
-            )
-
-            return
-        }
-
-        if (
-            !Patterns.EMAIL_ADDRESS.matcher(correoUsuario).matches() ||
-            correoUsuario.toByteArray(Charsets.UTF_8).size > 120
-        ) {
-
-            vista.errorCorreo(
-                "Ingresa un correo electrónico válido."
-            )
-
-            return
-        }
-
-        // Validar la contraseña
-        if (contrasena.isEmpty()) {
-
-            vista.errorContrasena(
-                "Ingresa tu contraseña."
-            )
-
-            return
-        }
-
-        if (
-            Character.codePointCount(
-                contrasena,
-                0,
-                contrasena.length
-            ) < 8
-        ) {
-
-            vista.errorContrasena(
-                "La contraseña debe contener al menos 8 caracteres."
-            )
-
-            return
-        }
-
-        // Validar el límite de bcrypt
-        if (
-            contrasena.toByteArray(Charsets.UTF_8).size > 72 ||
-            contrasena.contains('\u0000')
-        ) {
-
-            vista.errorContrasena(
-                "La longitud o el contenido de la contraseña no son válidos."
-            )
-
-            return
-        }
-
-        // Validar mayúsculas, minúsculas, números y símbolos
-        if (
-            !Regex("\\p{Lu}").containsMatchIn(contrasena) ||
-            !Regex("\\p{Ll}").containsMatchIn(contrasena) ||
-            !Regex("\\p{Nd}").containsMatchIn(contrasena) ||
-            !Regex("[\\p{P}\\p{S}]").containsMatchIn(contrasena)
-        ) {
-
-            vista.errorContrasena(
-                "Incluye una mayúscula, una minúscula, un número y un símbolo."
-            )
-
-            return
-        }
-
-        // Validar la confirmación
-        if (confirmarContrasena.isEmpty()) {
-
-            vista.errorConfirmarContrasena(
-                "Confirma tu contraseña."
-            )
-
-            return
-        }
-
-        if (contrasena != confirmarContrasena) {
-
-            vista.errorConfirmarContrasena(
-                "Las contraseñas no coinciden."
-            )
-
-            return
-        }
-
-        // Validar términos y condiciones
-        if (!aceptoTerminos) {
-
-            vista.errorTerminos(
-                "Debes aceptar los términos y condiciones."
-            )
-
-            return
-        }
-
-        // Preparar los datos
-        val datos = clsDatosRegistroModelo(
-            nombre_completo = nombre,
-            correo = correoUsuario,
-            contrasena = contrasena,
-            acepto_terminos = aceptoTerminos
+        val errorTelefono = validar.errorTelefono(
+            telefonoUsuario,
+            obligatorio = false
         )
 
-        vista.mostrarCargando(true)
+        val errorDireccion = validar.errorDireccion(domicilio)
 
-        modelo.crearCuenta(datos, this)
+        val errorReferencias = validar.errorReferencias(referencia)
+
+        val errorClave = validar.errorContrasena(contrasena)
+
+        val errorConfirmar = validar.errorConfirmacion(
+            contrasena,
+            confirmarContrasena
+        )
+
+        when {
+
+            errorNombre != null ->
+                vista.errorNombre(errorNombre)
+
+            errorCorreo != null ->
+                vista.errorCorreo(errorCorreo)
+
+            errorTelefono != null ->
+                vista.errorTelefono(errorTelefono)
+
+            errorDireccion != null ->
+                vista.errorDireccion(errorDireccion)
+
+            errorReferencias != null ->
+                vista.errorReferencias(errorReferencias)
+
+            errorClave != null ->
+                vista.errorContrasena(errorClave)
+
+            errorConfirmar != null ->
+                vista.errorConfirmarContrasena(errorConfirmar)
+
+            !aceptoTerminos ->
+                vista.errorTerminos(
+                    "Debes aceptar los términos y confirmar la lectura del aviso de privacidad."
+                )
+
+            else -> {
+
+                // Preparar datos del usuario
+                val datos = clsDatosRegistroModelo(
+                    nombre_completo = nombre,
+                    correo = correoUsuario,
+                    contrasena = contrasena,
+                    acepto_terminos = aceptoTerminos,
+
+                    telefono = if (telefonoUsuario.isEmpty())
+                        null else telefonoUsuario,
+
+                    direccion = domicilio,
+                    referencias = referencia
+                )
+
+                cambiarCarga(true)
+
+                modelo.crearCuenta(datos, this)
+            }
+        }
     }
 
     // Registro correcto
@@ -184,7 +127,7 @@ class clsRegistroPresentador(
         respuesta: clsRespuestaRegistroModelo
     ) {
 
-        vista.mostrarCargando(false)
+        cambiarCarga(false)
 
         vista.mostrarMensaje(respuesta.message)
 
@@ -194,14 +137,24 @@ class clsRegistroPresentador(
     // Registro incorrecto
     override fun registroIncorrecto(mensaje: String) {
 
-        vista.mostrarCargando(false)
+        cambiarCarga(false)
 
         vista.mostrarMensaje(mensaje)
     }
 
-    // Cancelar la petición
+    // Controlar carga
+    private fun cambiarCarga(estado: Boolean) {
+
+        cargando = estado
+
+        vista.mostrarCargando(estado)
+    }
+
+    // Cancelar petición
     fun cancelarPeticion() {
 
         modelo.cancelarPeticion()
+
+        cargando = false
     }
 }

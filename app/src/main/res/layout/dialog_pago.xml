@@ -1,8 +1,12 @@
-<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@drawable/bg_bottom_sheet">
+    android:background="@drawable/bg_bottom_sheet"
+    android:fillViewport="true"
+    android:scrollbars="none">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -10,22 +14,24 @@
         android:orientation="vertical"
         android:paddingHorizontal="12dp"
         android:paddingBottom="18dp">
-        <!--  INDICADOR SUPERIOR  -->
+
+        <!-- Indicador superior -->
         <View
             android:layout_width="32dp"
             android:layout_height="3dp"
             android:layout_gravity="center"
             android:layout_marginTop="8dp"
             android:layout_marginBottom="14dp"
-            android:background="#EBD8C3" />
-        <!--  TITULO  -->
+            android:background="#EBD8C3"/>
+
+        <!-- Título -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="¿Cómo quieres pagar?"
             android:textColor="#3B1F14"
             android:textSize="18sp"
-            android:textStyle="bold" />
+            android:textStyle="bold"/>
 
         <TextView
             android:layout_width="wrap_content"
@@ -33,12 +39,14 @@
             android:layout_marginTop="6dp"
             android:text="Elige una opción para tu pedido"
             android:textColor="#6B5144"
-            android:textSize="12sp" />
-        <!--  OPCION 1  -->
+            android:textSize="12sp"/>
+
+        <!-- Pagar en cafetería -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/opcionCafeteria"
             android:layout_width="match_parent"
-            android:layout_height="58dp"
+            android:layout_height="wrap_content"
+            android:minHeight="58dp"
             android:layout_marginTop="12dp"
             android:clickable="true"
             android:focusable="true"
@@ -50,17 +58,19 @@
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="58dp"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
-                android:paddingHorizontal="10dp">
+                android:paddingHorizontal="10dp"
+                android:paddingVertical="8dp">
 
                 <ImageView
                     android:layout_width="22dp"
                     android:layout_height="22dp"
                     android:contentDescription="Cafetería"
                     android:src="@drawable/ic_store"
-                    app:tint="#3B1F14" />
+                    app:tint="#3B1F14"/>
 
                 <LinearLayout
                     android:layout_width="0dp"
@@ -75,7 +85,7 @@
                         android:text="Pagar en la cafetería"
                         android:textColor="#3B1F14"
                         android:textSize="12sp"
-                        android:textStyle="bold" />
+                        android:textStyle="bold"/>
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -83,24 +93,29 @@
                         android:layout_marginTop="3dp"
                         android:text="Efectivo al recoger tu pedido"
                         android:textColor="#6B5144"
-                        android:textSize="10sp" />
+                        android:textSize="10sp"/>
+
                 </LinearLayout>
 
                 <RadioButton
                     android:id="@+id/rbCafeteria"
-                    android:layout_width="24dp"
-                    android:layout_height="24dp"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
                     android:buttonTint="#3B1F14"
                     android:checked="true"
-                    android:clickable="false"
-                    android:focusable="false" />
+                    android:clickable="true"
+                    android:focusable="true"/>
+
             </LinearLayout>
+
         </com.google.android.material.card.MaterialCardView>
-        <!--  OPCION 2  -->
+
+        <!-- Entrega a domicilio -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/opcionDomicilio"
             android:layout_width="match_parent"
-            android:layout_height="58dp"
+            android:layout_height="wrap_content"
+            android:minHeight="58dp"
             android:layout_marginTop="8dp"
             android:clickable="true"
             android:focusable="true"
@@ -112,17 +127,19 @@
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="58dp"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
-                android:paddingHorizontal="10dp">
+                android:paddingHorizontal="10dp"
+                android:paddingVertical="8dp">
 
                 <ImageView
                     android:layout_width="22dp"
                     android:layout_height="22dp"
                     android:contentDescription="Entrega"
                     android:src="@drawable/ic_delivery"
-                    app:tint="#3B1F14" />
+                    app:tint="#3B1F14"/>
 
                 <LinearLayout
                     android:layout_width="0dp"
@@ -137,7 +154,7 @@
                         android:text="Entrega a domicilio"
                         android:textColor="#3B1F14"
                         android:textSize="12sp"
-                        android:textStyle="bold" />
+                        android:textStyle="bold"/>
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -145,30 +162,46 @@
                         android:layout_marginTop="3dp"
                         android:text="Efectivo al recibir tu pedido"
                         android:textColor="#6B5144"
-                        android:textSize="10sp" />
+                        android:textSize="10sp"/>
+
                 </LinearLayout>
 
                 <RadioButton
                     android:id="@+id/rbDomicilio"
-                    android:layout_width="24dp"
-                    android:layout_height="24dp"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
                     android:buttonTint="#3B1F14"
-                    android:clickable="false"
-                    android:focusable="false" />
+                    android:checked="false"
+                    android:clickable="true"
+                    android:focusable="true"/>
+
             </LinearLayout>
+
         </com.google.android.material.card.MaterialCardView>
-        <!--  DIRECCION Y REFERENCIAS (solo con entrega a domicilio)  -->
+
+        <!-- Dirección de entrega -->
         <LinearLayout
             android:id="@+id/camposDomicilio"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
             android:orientation="vertical"
             android:visibility="gone">
 
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/cardDireccion"
+            <!-- Estado del domicilio -->
+            <TextView
+                android:id="@+id/tvEstadoDomicilio"
                 android:layout_width="match_parent"
-                android:layout_height="56dp"
+                android:layout_height="wrap_content"
+                android:textColor="#3B1F14"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:accessibilityLiveRegion="polite"/>
+
+            <!-- Dirección y referencias registradas -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 app:cardBackgroundColor="#F7E9DA"
                 app:cardCornerRadius="12dp"
@@ -178,80 +211,100 @@
 
                 <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent"
+                    android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:paddingHorizontal="12dp"
-                    android:paddingVertical="6dp">
+                    android:padding="12dp">
+
+                    <!-- Dirección -->
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/m_direccion_campo"
+                        android:textColor="#6B5144"
+                        android:textSize="12sp"
+                        android:textStyle="bold"/>
 
                     <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Dirección de entrega"
-                        android:textColor="#6B5144"
-                        android:textSize="10sp" />
-
-                    <EditText
-                        android:id="@+id/etDireccion"
+                        android:id="@+id/tvDireccionEntrega"
                         android:layout_width="match_parent"
-                        android:layout_height="0dp"
-                        android:layout_weight="1"
-                        android:background="@null"
-                        android:hint="Escribe tu dirección"
-                        android:importantForAutofill="no"
-                        android:inputType="textPostalAddress"
-                        android:maxLength="200"
-                        android:padding="0dp"
-                        android:singleLine="true"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="@string/m_carrito_sin_datos"
                         android:textColor="#3B1F14"
-                        android:textColorHint="#4A2E22"
-                        android:textSize="12sp" />
+                        android:textSize="14sp"/>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginVertical="12dp"
+                        android:background="#EBD8C3"/>
+
+                    <!-- Referencias -->
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/m_direccion_referencias"
+                        android:textColor="#6B5144"
+                        android:textSize="12sp"
+                        android:textStyle="bold"/>
+
+                    <TextView
+                        android:id="@+id/tvReferenciasEntrega"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="@string/m_carrito_sin_datos"
+                        android:textColor="#3B1F14"
+                        android:textSize="14sp"/>
+
                 </LinearLayout>
+
             </com.google.android.material.card.MaterialCardView>
 
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/cardReferencias"
+            <!-- Utilizar domicilio principal -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnUsarPrincipal"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
                 android:layout_width="match_parent"
-                android:layout_height="56dp"
+                android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                app:cardBackgroundColor="#F7E9DA"
-                app:cardCornerRadius="12dp"
-                app:cardElevation="0dp"
-                app:strokeColor="#EBD8C3"
-                app:strokeWidth="1dp">
+                android:minHeight="48dp"
+                android:text="@string/m_direccion_usar_principal"
+                android:textAllCaps="false"
+                android:textColor="#3B1F14"
+                android:textSize="13sp"
+                app:cornerRadius="10dp"
+                app:strokeColor="#3B1F14"/>
 
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:orientation="vertical"
-                    android:paddingHorizontal="12dp"
-                    android:paddingVertical="6dp">
+            <!-- Cambiar dirección temporalmente -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnEditarTemporal"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:text="@string/m_carrito_editar_temporal"
+                android:textAllCaps="false"
+                android:textColor="#3B1F14"
+                android:textSize="13sp"
+                app:cornerRadius="10dp"
+                app:strokeColor="#3B1F14"/>
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Referencias (opcional)"
-                        android:textColor="#6B5144"
-                        android:textSize="10sp" />
+            <!-- Actualizar domicilio permanente -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnActualizarPrincipal"
+                style="@style/Widget.MaterialComponents.Button.TextButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:text="@string/m_direccion_actualizar"
+                android:textAllCaps="false"
+                android:textColor="#3B1F14"
+                android:textSize="13sp"/>
 
-                    <EditText
-                        android:id="@+id/etReferencias"
-                        android:layout_width="match_parent"
-                        android:layout_height="0dp"
-                        android:layout_weight="1"
-                        android:background="@null"
-                        android:hint="Piso, local o indicaciones"
-                        android:importantForAutofill="no"
-                        android:inputType="text"
-                        android:maxLength="200"
-                        android:padding="0dp"
-                        android:singleLine="true"
-                        android:textColor="#3B1F14"
-                        android:textColorHint="#4A2E22"
-                        android:textSize="12sp" />
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
         </LinearLayout>
-        <!--  TOTAL  -->
+
+        <!-- Total a pagar -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -265,7 +318,7 @@
                 android:layout_weight="1"
                 android:text="Total a pagar:"
                 android:textColor="#4A2E22"
-                android:textSize="11sp" />
+                android:textSize="11sp"/>
 
             <TextView
                 android:id="@+id/tvTotalPago"
@@ -273,29 +326,40 @@
                 android:layout_height="wrap_content"
                 android:textColor="#3B1F14"
                 android:textSize="13sp"
-                android:textStyle="bold" />
+                android:textStyle="bold"/>
+
         </LinearLayout>
-        <!--  CONFIRMAR PEDIDO  -->
+
+        <!-- Confirmar pedido -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnConfirmarPedido"
             android:layout_width="match_parent"
-            android:layout_height="44dp"
+            android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
+            android:minHeight="48dp"
             android:backgroundTint="#3B1F14"
-            android:text="CONFIRMAR PEDIDO"
+            android:text="@string/btn_confirmar_pedido"
             android:textColor="#FFFFFF"
             android:textSize="12sp"
-            app:cornerRadius="10dp" />
-        <!--  CANCELAR  -->
+            app:cornerRadius="10dp"/>
+
+        <!-- Cancelar -->
         <TextView
             android:id="@+id/tvCancelar"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
-            android:layout_marginTop="12dp"
-            android:padding="4dp"
+            android:layout_marginTop="8dp"
+            android:minHeight="48dp"
+            android:gravity="center"
+            android:paddingHorizontal="16dp"
             android:text="Cancelar"
             android:textColor="#6B5144"
-            android:textSize="11sp" />
+            android:textSize="12sp"
+            android:clickable="true"
+            android:focusable="true"
+            android:background="?attr/selectableItemBackground"/>
+
     </LinearLayout>
+
 </androidx.core.widget.NestedScrollView>

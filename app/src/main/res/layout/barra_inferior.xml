@@ -1,12 +1,155 @@
 <?xml version="1.0" encoding="utf-8"?>
-<com.google.android.material.bottomnavigation.BottomNavigationView
+<LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/barraInferior"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:background="@color/tarjeta"
-    app:itemIconTint="@color/cafe"
-    app:itemTextColor="@color/cafe"
-    app:labelVisibilityMode="labeled"
-    app:menu="@menu/menu_inferior" />
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:paddingHorizontal="4dp"
+    android:paddingVertical="4dp">
+
+    <!-- Inicio -->
+    <LinearLayout
+        android:id="@+id/navInicio"
+        style="@style/CoffeeNavItem">
+
+        <FrameLayout
+            style="@style/CoffeeNavIndicator">
+
+            <ImageView
+                style="@style/CoffeeNavIcon"
+                android:src="@drawable/ic_home"/>
+
+        </FrameLayout>
+
+        <TextView
+            style="@style/CoffeeNavText"
+            android:text="@string/m_fav_nav_inicio"/>
+
+    </LinearLayout>
+
+    <!-- Menú -->
+    <LinearLayout
+        android:id="@+id/navMenu"
+        style="@style/CoffeeNavItem">
+
+        <FrameLayout
+            style="@style/CoffeeNavIndicator">
+
+            <ImageView
+                style="@style/CoffeeNavIcon"
+                android:src="@drawable/ic_coffee"/>
+
+        </FrameLayout>
+
+        <TextView
+            style="@style/CoffeeNavText"
+            android:text="@string/m_fav_nav_menu"/>
+
+    </LinearLayout>
+
+    <!-- Carrito -->
+    <LinearLayout
+        android:id="@+id/navCarrito"
+        style="@style/CoffeeNavItem">
+
+        <FrameLayout
+            style="@style/CoffeeNavIndicator">
+
+            <ImageView
+                style="@style/CoffeeNavIcon"
+                android:src="@drawable/ic_shopping_cart"/>
+
+            <TextView
+                android:id="@+id/tvBadgeCarrito"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minWidth="16dp"
+                android:minHeight="16dp"
+                android:paddingHorizontal="2dp"
+                android:layout_gravity="top|end"
+                android:background="@drawable/bg_add_button"
+                android:gravity="center"
+                android:textColor="@color/white"
+                android:textSize="9sp"
+                android:textStyle="bold"
+                android:visibility="gone"/>
+
+            <!-- Compatibilidad con MenuActivity -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardBadgeNav"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="top|end"
+                android:visibility="gone"
+                app:cardBackgroundColor="@color/cafe"
+                app:cardCornerRadius="10dp"
+                app:cardElevation="0dp"
+                app:strokeWidth="0dp">
+
+                <TextView
+                    android:id="@+id/txtBadgeNav"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:minWidth="16dp"
+                    android:minHeight="16dp"
+                    android:paddingHorizontal="2dp"
+                    android:gravity="center"
+                    android:textColor="@color/white"
+                    android:textSize="9sp"
+                    android:textStyle="bold"/>
+
+            </com.google.android.material.card.MaterialCardView>
+
+        </FrameLayout>
+
+        <TextView
+            style="@style/CoffeeNavText"
+            android:text="@string/m_fav_nav_carrito"/>
+
+    </LinearLayout>
+
+    <!-- Favoritos -->
+    <LinearLayout
+        android:id="@+id/navFavoritos"
+        style="@style/CoffeeNavItem">
+
+        <FrameLayout
+            style="@style/CoffeeNavIndicator">
+
+            <ImageView
+                style="@style/CoffeeNavIcon"
+                android:src="@drawable/ic_favorite_border"/>
+
+        </FrameLayout>
+
+        <TextView
+            style="@style/CoffeeNavText"
+            android:text="@string/m_fav_nav_favoritos"/>
+
+    </LinearLayout>
+
+    <!-- Perfil -->
+    <LinearLayout
+        android:id="@+id/navPerfil"
+        style="@style/CoffeeNavItem">
+
+        <FrameLayout
+            style="@style/CoffeeNavIndicator">
+
+            <ImageView
+                style="@style/CoffeeNavIcon"
+                android:src="@drawable/ic_person"/>
+
+        </FrameLayout>
+
+        <TextView
+            style="@style/CoffeeNavText"
+            android:text="@string/m_fav_nav_perfil"/>
+
+    </LinearLayout>
+
+</LinearLayout>

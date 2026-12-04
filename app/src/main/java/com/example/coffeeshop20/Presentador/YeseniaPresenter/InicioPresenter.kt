@@ -18,43 +18,54 @@ class InicioPresenter(
     private val apiService: ApiService
 ) {
 
-    fun cargarInicio(idUsuario: Int = 1) {
-        apiService.obtenerInicio(accion = "inicio", idUsuario = idUsuario)
-            .enqueue(object : Callback<InicioRespuesta> {
-                override fun onResponse(
-                    call: Call<InicioRespuesta>,
-                    response: Response<InicioRespuesta>
-                ) {
-                    val body = response.body()
-                    if (response.isSuccessful && body != null && body.success) {
-                        vista.mostrarDatosInicio(
-                            categorias = body.categorias,
-                            populares = body.destacados,
-                            recomendados = body.menuCompleto
-                        )
-                    } else {
-                        vista.mostrarMensaje(body?.error ?: "No se pudo cargar el inicio")
-                    }
-                }
+    private var inicio: Call<InicioRespuesta>? = null
+    private var filtro: Call<CategoriaRespuesta>? = null
+    fun cancelarFiltro() { filtro?.cancel() }
+    fun cancelar() { inicio?.cancel(); cancelarFiltro() }
 
-                override fun onFailure(call: Call<InicioRespuesta>, t: Throwable) {
-                    vista.mostrarMensaje(
-                        "Error de red al cargar inicio: ${t.localizedMessage ?: "sin conexión"}"
+    fun cargarInicio(idUsuario: Int = 0) {
+        inicio?.cancel()
+        inicio = apiService.obtenerInicio(accion = "inicio", idUsuario = idUsuario)
+        inicio?.enqueue(object : Callback<InicioRespuesta> {
+            override fun onResponse(
+                call: Call<InicioRespuesta>,
+                response: Response<InicioRespuesta>
+            ) {
+                if (call.isCanceled || vista.isFinishing || vista.isDestroyed) return
+                val body = response.body()
+                if (response.isSuccessful && body != null && body.success) {
+                    vista.mostrarDatosInicio(
+                        categorias = body.categorias,
+                        populares = body.destacados,
+                        recomendados = body.menuCompleto
                     )
+                } else {
+                    vista.mostrarErrorInicio(body?.error ?: "No se pudo cargar el inicio (${response.code()}).")
                 }
-            })
+            }
+
+            override fun onFailure(call: Call<InicioRespuesta>, t: Throwable) {
+                if (call.isCanceled || vista.isFinishing || vista.isDestroyed) return
+                vista.mostrarErrorInicio(
+                    "No se pudo cargar el catálogo. Comprueba la conexión e inténtalo de nuevo."
+                )
+            }
+        })
     }
 
-    fun filtrarPorCategoria(idCategoria: Int, idUsuario: Int = 1) {
-        apiService.obtenerProductosPorCategoria(
+    fun filtrarPorCategoria(idCategoria: Int, idUsuario: Int = 0) {
+        cancelarFiltro()
+        filtro = apiService.obtenerProductosPorCategoria(
             accion = "categoria",
             idCategoria = idCategoria,
             idUsuario = idUsuario
-        ).enqueue(object : Callback<CategoriaRespuesta> {
+        )
+        filtro?.enqueue(object : Callback<CategoriaRespuesta> {
             override fun onResponse(
                 call: Call<CategoriaRespuesta>,
                 response: Response<CategoriaRespuesta>
             ) {
+                if (call.isCanceled || vista.isFinishing || vista.isDestroyed) return
                 val body = response.body()
                 if (response.isSuccessful && body != null && body.success) {
                     vista.mostrarProductosCategoria(body.productos)
@@ -66,6 +77,7 @@ class InicioPresenter(
             }
 
             override fun onFailure(call: Call<CategoriaRespuesta>, t: Throwable) {
+                if (call.isCanceled || vista.isFinishing || vista.isDestroyed) return
                 vista.mostrarMensaje(
                     "Error de red al filtrar: ${t.localizedMessage ?: "sin conexión"}"
                 )
@@ -73,13 +85,15 @@ class InicioPresenter(
         })
     }
 
-    fun cargarCantidadCarrito(idUsuario: Int = 1) {
+    fun cargarCantidadCarrito(idUsuario: Int = 0) {
+        if (idUsuario <= 0) return
         apiService.obtenerCarritoBadge(idUsuario = idUsuario)
             .enqueue(object : Callback<CarritoGetRespuesta> {
                 override fun onResponse(
                     call: Call<CarritoGetRespuesta>,
                     response: Response<CarritoGetRespuesta>
                 ) {
+                    if (call.isCanceled || vista.isFinishing || vista.isDestroyed) return
                     val body = response.body()
                     if (response.isSuccessful && body != null && body.success) {
                         vista.actualizarBadgeCarrito(body.cantidadBadge)
@@ -95,7 +109,8 @@ class InicioPresenter(
             })
     }
 
-    fun agregarProducto(idProducto: Int, cantidad: Int = 1, idUsuario: Int = 1) {
+    fun agregarProducto(idProducto: Int, cantidad: Int = 1, idUsuario: Int = 0) {
+        if (idUsuario <= 0) return
         val request = CarritoPostRequest(
             idUsuario = idUsuario,
             idProducto = idProducto,
@@ -107,6 +122,7 @@ class InicioPresenter(
                     call: Call<CarritoPostRespuesta>,
                     response: Response<CarritoPostRespuesta>
                 ) {
+                    if (call.isCanceled || vista.isFinishing || vista.isDestroyed) return
                     val body = response.body()
                     if (response.isSuccessful && body != null && body.success) {
                         vista.mostrarMensaje(body.mensaje ?: "Producto agregado al carrito")
@@ -117,6 +133,7 @@ class InicioPresenter(
                 }
 
                 override fun onFailure(call: Call<CarritoPostRespuesta>, t: Throwable) {
+                    if (call.isCanceled || vista.isFinishing || vista.isDestroyed) return
                     vista.mostrarMensaje(
                         "Error al agregar al carrito: ${t.localizedMessage ?: "sin conexión"}"
                     )
@@ -124,7 +141,8 @@ class InicioPresenter(
             })
     }
 
-    fun alternarFavorito(idProducto: Int, idUsuario: Int = 1) {
+    fun alternarFavorito(idProducto: Int, idUsuario: Int = 0) {
+        if (idUsuario <= 0) return
         val request = FavoritoToggleRequest(
             idUsuario = idUsuario,
             idProducto = idProducto
@@ -135,6 +153,7 @@ class InicioPresenter(
                     call: Call<FavoritoToggleRespuesta>,
                     response: Response<FavoritoToggleRespuesta>
                 ) {
+                    if (call.isCanceled || vista.isFinishing || vista.isDestroyed) return
                     val body = response.body()
                     if (response.isSuccessful && body != null && body.success) {
                         cargarInicio(idUsuario)
@@ -144,6 +163,7 @@ class InicioPresenter(
                 }
 
                 override fun onFailure(call: Call<FavoritoToggleRespuesta>, t: Throwable) {
+                    if (call.isCanceled || vista.isFinishing || vista.isDestroyed) return
                     vista.mostrarMensaje(
                         "Error al actualizar favorito: ${t.localizedMessage ?: "sin conexión"}"
                     )
